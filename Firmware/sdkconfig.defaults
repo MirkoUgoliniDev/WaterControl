@@ -1,0 +1,152 @@
+CONFIG_IDF_TARGET="esp32s3"
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_FREERTOS_HZ=1000
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=12288
+CONFIG_ESPTOOLPY_FLASHMODE_DIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+CONFIG_COMPILER_OPTIMIZATION_SIZE=y
+# Auto-suspend della flash disattivato (default IDF). ESP-IDF 6.1 lo supporta
+# solo su XM25xxD, GD25QxxE e FM25Q32 e avverte di crash gravi su altri chip e
+# di "CPU starve"/TWDT con interrupt frequenti come il Wi-Fi; il chip del
+# WROOM-1U-N16R8 non e' verificato. Riattivarlo solo dopo aver letto l'ID
+# (esptool flash_id) e confrontato il datasheet. Senza, una cancellazione di
+# settore (NVS, OTA) ferma la cache per ~45 ms: innocuo per la valvola.
+# CONFIG_SPI_FLASH_AUTO_SUSPEND is not set
+CONFIG_LWIP_LOCAL_HOSTNAME="watercontrol"
+# httpd (4 + 3 interni), client MQTT, download OTA e DNS con margine.
+CONFIG_LWIP_MAX_SOCKETS=16
+CONFIG_MQTT_PROTOCOL_311=y
+CONFIG_MQTT_TRANSPORT_SSL=n
+# Un evento di teardown applicativo e uno SDK devono poter coesistere.
+# ha_mqtt limita lo shutdown a un solo evento pendente e verifica il minimo.
+CONFIG_MQTT_USE_CUSTOM_CONFIG=y
+CONFIG_MQTT_EVENT_QUEUE_SIZE=2
+CONFIG_MQTT_TRANSPORT_WEBSOCKET=n
+CONFIG_MBEDTLS_PSK_MODES=n
+
+# --- Contenimento del picco di memoria durante l'OTA su TLS ---
+# Il percorso OTA verifica la catena con esp_crt_bundle_attach: apre una
+# sessione TLS completa mentre Wi-Fi, httpd e MQTT sono gia' attivi. Con i
+# valori di default mbedTLS chiede 45-55 KB di DRAM interna in un colpo solo
+# (CONFIG_MBEDTLS_INTERNAL_MEM_ALLOC obbliga l'allocazione in RAM interna),
+# su un heap che a regime ne ha 70-110 KB: e' il punto in cui il firmware
+# esaurisce la memoria.
+#
+# DYNAMIC_BUFFER alloca i buffer TLS solo per il tempo in cui servono e li
+# libera; riduce anche il picco di handshake. Incompatibile solo con DTLS,
+# qui non usato.
+CONFIG_MBEDTLS_DYNAMIC_BUFFER=y
+#
+# Record TLS in ingresso: 16384 e' il massimo di protocollo, 8192 basta per un
+# host LAN o GitHub. CONFIG_MBEDTLS_ASYMMETRIC_CONTENT_LEN e' gia' attivo,
+# quindi IN e OUT sono dimensionati separatamente (OUT resta a 4096).
+# ATTENZIONE: un server che invia record piu' grandi di questo limite fa
+# fallire l'handshake. MAX_FRAGMENT_LENGTH lo negozia, ma non tutti i server
+# lo onorano: se un OTA inizia a fallire in handshake, questo e' il sospetto.
+CONFIG_MBEDTLS_SSL_IN_CONTENT_LEN=8192
+
+# --- PSRAM (Waveshare ESP32-S3-DEV-KIT-N16R8-U, SKU 34549) ---
+# Modulo ESP32-S3-WROOM-1U-N16R8: 16 MB Flash Quad SPI e 8 MB PSRAM OCTAL.
+# La PSRAM ospita anche buffer Wi-Fi/lwIP e riduce la pressione sulla DRAM interna.
+# La variante scelta richiede MODE_OCT; non passare a QUAD per aggirare errori.
+# GPIO35/36/37 sono riservati alla PSRAM; GPIO26-34 non sono esposti sulla devkit.
+# Mappa GPIO e verifica della memoria al boot: docs/hardware.md.
+
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_TYPE_AUTO=y
+CONFIG_SPIRAM_SPEED_80M=y
+CONFIG_SPIRAM_BOOT_INIT=y
+CONFIG_SPIRAM_USE_MALLOC=y
+#
+# Preferisci la PSRAM per i buffer di rete: e' il grosso del guadagno.
+CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP=y
+#
+# Riserva di DRAM interna che malloc() non puo' consumare dalla PSRAM: serve a
+# lasciare spazio alle allocazioni che DEVONO stare interne (DMA, mbedTLS con
+# CONFIG_MBEDTLS_INTERNAL_MEM_ALLOC, codice in IRAM).
+CONFIG_SPIRAM_MALLOC_RESERVE_INTERNAL=32768
+
+# --- Tabella partizioni con due slot applicativi per l'OTA ---
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+CONFIG_PARTITION_TABLE_FILENAME="partitions.csv"
+
+# --- Rollback automatico ---
+# Il firmware appena installato parte in stato "pending verify". Se non chiama
+# esp_ota_mark_app_valid_cancel_rollback() il bootloader ripristina la versione
+# precedente al riavvio successivo. Indispensabile su un dispositivo che chiude
+# l'acqua: un aggiornamento andato male non deve lasciare la valvola senza
+# controllo.
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
+
+# --- OTA su HTTP semplice ---
+# Il firmware viene servito dalla LAN (cartella www/ di Home Assistant, un NAS,
+# python -m http.server). Senza questo esp_https_ota accetta solo https://.
+#
+# ATTENZIONE, questo e' un abbassamento di sicurezza consapevole:
+# il bootloader verifica solo il CHECKSUM dell'immagine, non una firma. Senza
+# Secure Boot (non attivo in questo progetto) "immagine valida" significa
+# soltanto "non corrotta", non "proveniente da chi dice di essere". Un
+# attaccante in man-in-the-middle sulla LAN puo' sostituire il binario in
+# transito e il dispositivo lo installa.
+# Accettabile su rete domestica fidata; NON accettabile se il dispositivo e'
+# raggiungibile da segmenti non fidati. Vedi docs/OTA.md sezione 10.
+CONFIG_ESP_HTTPS_OTA_ALLOW_HTTP=y
+
+# --- Versione applicativa, esposta a Home Assistant ---
+# Definita da PROJECT_VER in CMakeLists.txt, non da Kconfig.
+# CONFIG_APP_PROJECT_VER_FROM_CONFIG is not set
+
+# --- Priorita' del ciclo di sicurezza ---
+# app_main ospita il drenaggio dei comandi valvola, leak.tick() (unico
+# rilevatore del criterio "contatore muto"), la verifica/rollback OTA e
+# update_led(). Con la priorita' di default (1) era il task MENO prioritario del
+# firmware: sotto status_led (2), ota_update (3), meter_panda e telemetria (4),
+# valve_3point, MQTT e httpd (5). Durante un upload di firmware dal browser il
+# suo periodo degradava da 250 ms a diversi secondi, e in quella finestra i
+# comandi di chiusura restavano in coda non eseguiti.
+#
+# A 6 sta sopra a tutti i task applicativi. Non affama nessuno: il ciclo finisce
+# con vTaskDelay(250 ms) e ogni attesa interna e' bloccante.
+# ESP-IDF 6.1 non espone un Kconfig per questa priorita'.
+# app_main chiama vTaskPrioritySet(nullptr, 6) prima di avviare i componenti.
+
+# --- Task watchdog sul ciclo di sicurezza ---
+# Il task main non era sorvegliato da nulla: poteva fermarsi per minuti -- o per
+# sempre, bloccato sul mutex di un componente -- senza produrre ne' un reset ne'
+# una riga di log. Il dispositivo restava acceso, con il LED sull'ultimo pattern
+# e la telemetria che ripubblicava l'ultimo snapshot: un guasto silenzioso su un
+# apparecchio la cui unica ragione d'essere e' chiudere l'acqua.
+#
+# 30 s e' molto piu' del periodo nominale di 250 ms: serve a non scattare per il
+# jitter di una scrittura in flash durante l'OTA, e a scattare davvero quando il
+# ciclo e' bloccato.
+CONFIG_ESP_TASK_WDT_INIT=y
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=30
+CONFIG_ESP_TASK_WDT_CHECK_IDLE_TASK_CPU0=n
+CONFIG_ESP_TASK_WDT_CHECK_IDLE_TASK_CPU1=n
+
+# Un timeout deve attivare il panic handler, non limitarsi a scrivere un log.
+CONFIG_ESP_TASK_WDT_PANIC=y
+# Rileva sovrascritture dello stack nelle funzioni che manipolano buffer.
+CONFIG_COMPILER_STACK_CHECK_MODE_STRONG=y
+
+# --- Latenza di invio MQTT ---
+# Il task del client esp-mqtt invia UN solo messaggio dell'outbox per giro e poi
+# attende sul poll di lettura della socket per CONFIG_MQTT_POLL_READ_TIMEOUT_MS.
+# Dopo un messaggio QoS 1 il PUBACK lo sveglia subito; dopo un QoS 0 non arriva
+# nulla e il giro successivo parte solo allo scadere del poll. Con il default di
+# 1000 ms ogni messaggio QoS 0 costava un secondo: la raffica di telemetria
+# (11 QoS 0 ogni 10 s) impiegava oltre dieci secondi a svuotarsi, e lo stato
+# della valvola dopo un comando finiva in coda dietro, con Home Assistant che
+# mostrava il toggle "tornare indietro". A 50 ms il costo e' un risveglio del
+# task client ogni 50 ms a outbox vuota, trascurabile.
+CONFIG_MQTT_POLL_READ_TIMEOUT_MS=50
+
+# --- Stack del task eventi di sistema (sys_evt) ---
+# Gli handler di wifi_manager eseguono su questo task esp_netif_new, attach,
+# esp_wifi_set_mode/set_config/start e log con stringhe. Con i 2304 byte di
+# default il margine non e' misurato, e CONFIG_COMPILER_STACK_CHECK_MODE_STRONG
+# trasforma un overflow in panic (e in rollback con immagine PENDING_VERIFY).
+CONFIG_ESP_SYSTEM_EVENT_TASK_STACK_SIZE=4096

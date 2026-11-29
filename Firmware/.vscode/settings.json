@@ -1,0 +1,12 @@
+{
+  "idf.currentSetup": "C:\\esp\\v6.1.1\\esp-idf",
+  "idf.flashType": "UART",
+  "idf.port": "COM8",
+  "files.associations": {
+    "*.md": "markdown",
+    "*.c": "c",
+    "*.h": "c"
+  },
+  "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
+  "terminal.integrated.cwd": "${workspaceFolder}"
+}

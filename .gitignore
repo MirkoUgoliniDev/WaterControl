@@ -1,0 +1,23 @@
+# Claude Code: impostazioni locali per utente, mai versionate
+**/.claude/settings.local.json
+
+# Segreti e materiale privato
+.env
+**/.env
+Firmware/Private/
+
+# Build e dipendenze scaricate (anche in Firmware/.gitignore)
+Firmware/build/
+Firmware/managed_components/
+
+# Storico locale KiCad (contiene un repository git annidato)
+PCB/.history/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Sistema operativo ed editor
+.DS_Store
+Thumbs.db
+desktop.ini

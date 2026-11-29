@@ -1,0 +1,28 @@
+# KiCad local state
+*.kicad_prl
+*.lck
+*.bak
+*-bak
+~*
+
+# Generated reports and temporary outputs
+*.net
+*.net.xml
+*.rpt
+*.drc
+*.erc
+*.log
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Historical snapshots and workflow artifacts
+.history/
+backups/
+*-20??-??-??/
+
+# Keep the active KiCad project, libraries, tools and documentation tracked.
+
+# Recoverable local archive
+_archive-to-delete/
+

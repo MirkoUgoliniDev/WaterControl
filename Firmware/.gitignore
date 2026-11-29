@@ -1,0 +1,18 @@
+build/
+*.log
+*.bin
+*.elf
+*.map
+*.db
+*.old
+*.tmp
+.vscode/settings.json.user
+.vscode/*.code-workspace
+**/.DS_Store
+sdkconfig
+sdkconfig.old
+managed_components/
+
+# Materiale privato locale, mai versionato
+Private/
+/mqtt-capture.jsonl

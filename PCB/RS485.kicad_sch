@@ -1,0 +1,1389 @@
+(kicad_sch (version 20250114) (generator "eeschema") (generator_version "10.0")
+(uuid "2c443bfb-7a42-43f7-aa0e-a0bcbebd27d8")
+(paper "A4")
+(title_block (title "WaterControl") (rev "0.1") (comment 1 "RS485 isolato") (comment 2 "Scheletro generato 2026-09-07 - da completare"))
+(lib_symbols
+(symbol "Waveshare_TTL_TO_RS485_C:Waveshare_TTL_TO_RS485_C"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "U"
+			(at -10.16 12.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Waveshare_TTL_TO_RS485_C"
+			(at -5.08 -12.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Waveshare_TTL_TO_RS485_C:Waveshare_TTL_TO_RS485_C"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.waveshare.com/wiki/TTL_TO_RS485_(C)"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Isolated TTL to RS485 module; copper keepout under body, verify physical fit before fabrication"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Waveshare"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TTL TO RS485 (C)"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "SKU" "27479"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "Waveshare RS485 TTL isolated transceiver module SP3485"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Waveshare?TTL?TO?RS485?C*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "Waveshare_TTL_TO_RS485_C_0_1"
+			(rectangle
+				(start -20.32 7.62)
+				(end 20.32 -7.62)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 7.62) (xy 0 -7.62)
+				)
+				(stroke
+					(width 0.15)
+					(type dash)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(text "RS485 isolated"
+				(at -10.16 6.6 0)
+				(effects
+					(font
+						(size 1 1)
+					)
+				)
+			)
+			(text "TTL / power"
+				(at 10.16 6.6 0)
+				(effects
+					(font
+						(size 1 1)
+					)
+				)
+			)
+		)
+		(symbol "Waveshare_TTL_TO_RS485_C_1_1"
+			(pin passive line
+				(at -22.86 5.08 0)
+				(length 2.54)
+				(name "PE"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at -22.86 0 0)
+				(length 2.54)
+				(name "B-"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at -22.86 -5.08 0)
+				(length 2.54)
+				(name "A+"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 -10.16 90)
+				(length 2.54)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at 22.86 2.54 180)
+				(length 2.54)
+				(name "RXD"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 22.86 -2.54 180)
+				(length 2.54)
+				(name "TXD"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 10.16 270)
+				(length 2.54)
+				(name "VCC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "power:GND"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#PWR"
+			(at 0 -6.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 0 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "GND_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "GND_1_1"
+			(pin power_in line
+				(at 0 0 270)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "power:+5V"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#PWR"
+			(at 0 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 0 3.556 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "+5V_0_1"
+			(polyline
+				(pts
+					(xy -0.762 1.27) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 2.54) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "+5V_1_1"
+			(pin power_in line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Connector:Screw_Terminal_01x03"
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "J"
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Screw_Terminal_01x03"
+			(at 0 -5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic screw terminal, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "screw terminal"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "TerminalBlock*:*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "Screw_Terminal_01x03_1_1"
+			(rectangle
+				(start -1.27 3.81)
+				(end 1.27 -3.81)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.5334 2.8702) (xy 0.3302 2.032)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.5334 0.3302) (xy 0.3302 -0.508)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.5334 -2.2098) (xy 0.3302 -3.048)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.3556 3.048) (xy 0.508 2.2098)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.3556 0.508) (xy 0.508 -0.3302)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.3556 -2.032) (xy 0.508 -2.8702)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 0 2.54)
+				(radius 0.635)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 0 0)
+				(radius 0.635)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 0 -2.54)
+				(radius 0.635)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -5.08 2.54 0)
+				(length 3.81)
+				(name "Pin_1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 3.81)
+				(name "Pin_2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -2.54 0)
+				(length 3.81)
+				(name "Pin_3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Connector:Screw_Terminal_01x05"
+	(pin_names
+		(offset 1.016)
+		(hide yes))
+	(exclude_from_sim no)
+	(in_bom yes)
+	(on_board yes)
+	(in_pos_files yes)
+	(duplicate_pin_numbers_are_jumpers no)
+	(property "Reference" "J"
+		(at 0 7.62 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(effects
+			(font
+				(size 1.27 1.27))))
+	(property "Value" "Screw_Terminal_01x05"
+		(at 0 -7.62 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(effects
+			(font
+				(size 1.27 1.27))))
+	(property "Footprint" ""
+		(at 0 0 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(hide yes)
+		(effects
+			(font
+				(size 1.27 1.27))))
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(hide yes)
+		(effects
+			(font
+				(size 1.27 1.27))))
+	(property "Description" "Generic screw terminal, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(at 0 0 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(hide yes)
+		(effects
+			(font
+				(size 1.27 1.27))))
+	(property "ki_keywords" "screw terminal"
+		(at 0 0 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(hide yes)
+		(effects
+			(font
+				(size 1.27 1.27))))
+	(property "ki_fp_filters" "TerminalBlock*:*"
+		(at 0 0 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(hide yes)
+		(effects
+			(font
+				(size 1.27 1.27))))
+	(symbol "Screw_Terminal_01x05_1_1"
+		(rectangle
+			(start -1.27 6.35)
+			(end 1.27 -6.35)
+			(stroke
+				(width 0.254)
+				(type default))
+			(fill
+				(type background)))
+		(polyline
+			(pts
+				(xy -0.5334 5.4102)
+				(xy 0.3302 4.572))
+			(stroke
+				(width 0.1524)
+				(type default))
+			(fill
+				(type none)))
+		(polyline
+			(pts
+				(xy -0.5334 2.8702)
+				(xy 0.3302 2.032))
+			(stroke
+				(width 0.1524)
+				(type default))
+			(fill
+				(type none)))
+		(polyline
+			(pts
+				(xy -0.5334 0.3302)
+				(xy 0.3302 -0.508))
+			(stroke
+				(width 0.1524)
+				(type default))
+			(fill
+				(type none)))
+		(polyline
+			(pts
+				(xy -0.5334 -2.2098)
+				(xy 0.3302 -3.048))
+			(stroke
+				(width 0.1524)
+				(type default))
+			(fill
+				(type none)))
+		(polyline
+			(pts
+				(xy -0.5334 -4.7498)
+				(xy 0.3302 -5.588))
+			(stroke
+				(width 0.1524)
+				(type default))
+			(fill
+				(type none)))
+		(polyline
+			(pts
+				(xy -0.3556 5.588)
+				(xy 0.508 4.7498))
+			(stroke
+				(width 0.1524)
+				(type default))
+			(fill
+				(type none)))
+		(polyline
+			(pts
+				(xy -0.3556 3.048)
+				(xy 0.508 2.2098))
+			(stroke
+				(width 0.1524)
+				(type default))
+			(fill
+				(type none)))
+		(polyline
+			(pts
+				(xy -0.3556 0.508)
+				(xy 0.508 -0.3302))
+			(stroke
+				(width 0.1524)
+				(type default))
+			(fill
+				(type none)))
+		(polyline
+			(pts
+				(xy -0.3556 -2.032)
+				(xy 0.508 -2.8702))
+			(stroke
+				(width 0.1524)
+				(type default))
+			(fill
+				(type none)))
+		(polyline
+			(pts
+				(xy -0.3556 -4.572)
+				(xy 0.508 -5.4102))
+			(stroke
+				(width 0.1524)
+				(type default))
+			(fill
+				(type none)))
+		(circle
+			(center 0 5.08)
+			(radius 0.635)
+			(stroke
+				(width 0.1524)
+				(type default))
+			(fill
+				(type none)))
+		(circle
+			(center 0 2.54)
+			(radius 0.635)
+			(stroke
+				(width 0.1524)
+				(type default))
+			(fill
+				(type none)))
+		(circle
+			(center 0 0)
+			(radius 0.635)
+			(stroke
+				(width 0.1524)
+				(type default))
+			(fill
+				(type none)))
+		(circle
+			(center 0 -2.54)
+			(radius 0.635)
+			(stroke
+				(width 0.1524)
+				(type default))
+			(fill
+				(type none)))
+		(circle
+			(center 0 -5.08)
+			(radius 0.635)
+			(stroke
+				(width 0.1524)
+				(type default))
+			(fill
+				(type none)))
+		(pin passive line
+			(at -5.08 5.08 0)
+			(length 3.81)
+			(name "Pin_1"
+				(effects
+					(font
+						(size 1.27 1.27))))
+			(number "1"
+				(effects
+					(font
+						(size 1.27 1.27)))))
+		(pin passive line
+			(at -5.08 2.54 0)
+			(length 3.81)
+			(name "Pin_2"
+				(effects
+					(font
+						(size 1.27 1.27))))
+			(number "2"
+				(effects
+					(font
+						(size 1.27 1.27)))))
+		(pin passive line
+			(at -5.08 0 0)
+			(length 3.81)
+			(name "Pin_3"
+				(effects
+					(font
+						(size 1.27 1.27))))
+			(number "3"
+				(effects
+					(font
+						(size 1.27 1.27)))))
+		(pin passive line
+			(at -5.08 -2.54 0)
+			(length 3.81)
+			(name "Pin_4"
+				(effects
+					(font
+						(size 1.27 1.27))))
+			(number "4"
+				(effects
+					(font
+						(size 1.27 1.27)))))
+		(pin passive line
+			(at -5.08 -5.08 0)
+			(length 3.81)
+			(name "Pin_5"
+				(effects
+					(font
+						(size 1.27 1.27))))
+			(number "5"
+				(effects
+					(font
+						(size 1.27 1.27))))))
+	(embedded_fonts no))
+(symbol "power:+12V"
+	(power global)
+	(pin_numbers
+		(hide yes))
+	(pin_names
+		(offset 0)
+		(hide yes))
+	(exclude_from_sim no)
+	(in_bom yes)
+	(on_board yes)
+	(in_pos_files yes)
+	(duplicate_pin_numbers_are_jumpers no)
+	(property "Reference" "#PWR"
+		(at 0 -3.81 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(hide yes)
+		(effects
+			(font
+				(size 1.27 1.27))))
+	(property "Value" "+12V"
+		(at 0 3.556 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(effects
+			(font
+				(size 1.27 1.27))))
+	(property "Footprint" ""
+		(at 0 0 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(hide yes)
+		(effects
+			(font
+				(size 1.27 1.27))))
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(hide yes)
+		(effects
+			(font
+				(size 1.27 1.27))))
+	(property "Description" "Power symbol creates a global label with name \"+12V\""
+		(at 0 0 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(hide yes)
+		(effects
+			(font
+				(size 1.27 1.27))))
+	(property "ki_keywords" "global power"
+		(at 0 0 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(hide yes)
+		(effects
+			(font
+				(size 1.27 1.27))))
+	(symbol "+12V_0_1"
+		(polyline
+			(pts
+				(xy -0.762 1.27)
+				(xy 0 2.54))
+			(stroke
+				(width 0)
+				(type default))
+			(fill
+				(type none)))
+		(polyline
+			(pts
+				(xy 0 2.54)
+				(xy 0.762 1.27))
+			(stroke
+				(width 0)
+				(type default))
+			(fill
+				(type none)))
+		(polyline
+			(pts
+				(xy 0 0)
+				(xy 0 2.54))
+			(stroke
+				(width 0)
+				(type default))
+			(fill
+				(type none))))
+	(symbol "+12V_1_1"
+		(pin power_in line
+			(at 0 0 90)
+			(length 0)
+			(name ""
+				(effects
+					(font
+						(size 1.27 1.27))))
+			(number "1"
+				(effects
+					(font
+						(size 1.27 1.27))))))
+	(embedded_fonts no))
+(symbol "power:GNDPWR"
+	(power global)
+	(pin_numbers
+		(hide yes))
+	(pin_names
+		(offset 0)
+		(hide yes))
+	(exclude_from_sim no)
+	(in_bom yes)
+	(on_board yes)
+	(in_pos_files yes)
+	(duplicate_pin_numbers_are_jumpers no)
+	(property "Reference" "#PWR"
+		(at 0 -5.08 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(hide yes)
+		(effects
+			(font
+				(size 1.27 1.27))))
+	(property "Value" "GNDPWR"
+		(at 0 -3.302 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(effects
+			(font
+				(size 1.27 1.27))))
+	(property "Footprint" ""
+		(at 0 -1.27 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(hide yes)
+		(effects
+			(font
+				(size 1.27 1.27))))
+	(property "Datasheet" ""
+		(at 0 -1.27 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(hide yes)
+		(effects
+			(font
+				(size 1.27 1.27))))
+	(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
+		(at 0 0 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(hide yes)
+		(effects
+			(font
+				(size 1.27 1.27))))
+	(property "ki_keywords" "global ground"
+		(at 0 0 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(hide yes)
+		(effects
+			(font
+				(size 1.27 1.27))))
+	(symbol "GNDPWR_0_1"
+		(polyline
+			(pts
+				(xy -1.016 -1.27)
+				(xy -1.27 -2.032)
+				(xy -1.27 -2.032))
+			(stroke
+				(width 0.2032)
+				(type default))
+			(fill
+				(type none)))
+		(polyline
+			(pts
+				(xy -0.508 -1.27)
+				(xy -0.762 -2.032)
+				(xy -0.762 -2.032))
+			(stroke
+				(width 0.2032)
+				(type default))
+			(fill
+				(type none)))
+		(polyline
+			(pts
+				(xy 0 -1.27)
+				(xy 0 0))
+			(stroke
+				(width 0)
+				(type default))
+			(fill
+				(type none)))
+		(polyline
+			(pts
+				(xy 0 -1.27)
+				(xy -0.254 -2.032)
+				(xy -0.254 -2.032))
+			(stroke
+				(width 0.2032)
+				(type default))
+			(fill
+				(type none)))
+		(polyline
+			(pts
+				(xy 0.508 -1.27)
+				(xy 0.254 -2.032)
+				(xy 0.254 -2.032))
+			(stroke
+				(width 0.2032)
+				(type default))
+			(fill
+				(type none)))
+		(polyline
+			(pts
+				(xy 1.016 -1.27)
+				(xy -1.016 -1.27)
+				(xy -1.016 -1.27))
+			(stroke
+				(width 0.2032)
+				(type default))
+			(fill
+				(type none)))
+		(polyline
+			(pts
+				(xy 1.016 -1.27)
+				(xy 0.762 -2.032)
+				(xy 0.762 -2.032)
+				(xy 0.762 -2.032))
+			(stroke
+				(width 0.2032)
+				(type default))
+			(fill
+				(type none))))
+	(symbol "GNDPWR_1_1"
+		(pin power_in line
+			(at 0 0 270)
+			(length 0)
+			(name ""
+				(effects
+					(font
+						(size 1.27 1.27))))
+			(number "1"
+				(effects
+					(font
+						(size 1.27 1.27))))))
+	(embedded_fonts no))
+)
+(symbol (lib_id "Waveshare_TTL_TO_RS485_C:Waveshare_TTL_TO_RS485_C") (at 101.60 88.90 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "d33e9f3f-3d65-4600-847e-ca3077aacd22")
+(property "Reference" "U2" (at 91.44 76.20 0) (effects (font (size 1.27 1.27))))
+(property "Value" "Waveshare_TTL_TO_RS485_C" (at 96.52 111.76 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "Waveshare_TTL_TO_RS485_C:Waveshare_TTL_TO_RS485_C" (at 101.60 88.90 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "https://www.waveshare.com/wiki/TTL_TO_RS485_(C)" (at 101.60 88.90 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Manufacturer" "Waveshare" (at 101.60 88.90 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "MPN" "TTL TO RS485 (C)" (at 101.60 88.90 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "71158ca2-32c1-48c3-8943-0e5ec7cff52d"))
+(pin "2" (uuid "0cdf6718-b2d8-4933-956f-d58ecad4381e"))
+(pin "3" (uuid "0ea06e2a-1d93-4876-8793-5ae3112a49dd"))
+(pin "4" (uuid "03b9b278-aa22-496d-933f-1ab7fa5a9d90"))
+(pin "5" (uuid "e282609f-64a5-4192-a706-3c27e2cc8dde"))
+(pin "6" (uuid "45b539ae-38e7-40bc-af6b-a725ea8df931"))
+(pin "7" (uuid "16a1b63c-dd48-4893-95a3-294447946389"))
+(instances (project "WaterControl-PCB" (path "/042799f4-6386-4410-ba07-9959dfcce331/590eafcd-f8c1-4e10-82a2-dbcd008248a0" (reference "U2") (unit 1))))
+)
+(wire (pts (xy 78.74 83.82) (xy 73.66 83.82)) (stroke (width 0) (type default)) (uuid "ce96577e-de04-4696-ace4-18bdb176af6b"))
+(label "PE" (at 73.66 83.82 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "51651499-4598-42da-acc8-483c3b2c42e9"))
+(wire (pts (xy 78.74 88.90) (xy 73.66 88.90)) (stroke (width 0) (type default)) (uuid "2184127a-acf9-4807-a1f7-c699e93dc641"))
+(label "B-" (at 73.66 88.90 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "f101e147-6e2b-4ad9-8d52-222518a36d11"))
+(wire (pts (xy 78.74 93.98) (xy 73.66 93.98)) (stroke (width 0) (type default)) (uuid "edbdc603-fd1a-4c89-82ee-adc8d99b56e7"))
+(label "A+" (at 73.66 93.98 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "51c1d32b-e0a6-4700-aa86-2e27ac5ffc7f"))
+(wire (pts (xy 101.60 99.06) (xy 101.60 104.14)) (stroke (width 0) (type default)) (uuid "12fd8885-4779-497e-8421-3d3b24e024c4"))
+(symbol (lib_id "power:GND") (at 101.60 104.14 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "acf3cf69-1c47-4aa8-ba48-12f1c736d921")
+(property "Reference" "#PWR08" (at 101.60 101.14 0) (hide yes) (effects (font (size 1.27 1.27))))
+(property "Value" "GND" (at 101.60 107.14 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 101.60 104.14 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 101.60 104.14 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "f29fe651-1ddf-4e43-ac96-f8399ce94bfa"))
+(instances (project "WaterControl-PCB" (path "/042799f4-6386-4410-ba07-9959dfcce331/590eafcd-f8c1-4e10-82a2-dbcd008248a0" (reference "#PWR08") (unit 1))))
+)
+(wire (pts (xy 124.46 86.36) (xy 129.54 86.36)) (stroke (width 0) (type default)) (uuid "7bc89aa1-1a94-470c-9708-772fcd18fe6c"))
+(hierarchical_label "RS485_TX" (shape input) (at 129.54 86.36 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "15c25da1-0647-43db-9081-fc3b81859a3e"))
+(wire (pts (xy 124.46 91.44) (xy 129.54 91.44)) (stroke (width 0) (type default)) (uuid "99106c83-f659-4b02-9d37-04ee197af543"))
+(hierarchical_label "RS485_RX" (shape output) (at 129.54 91.44 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "10277c51-0a19-437b-9345-e07d19f8c5f6"))
+(wire (pts (xy 101.60 78.74) (xy 101.60 73.66)) (stroke (width 0) (type default)) (uuid "628f2197-0271-41e1-8531-537a4c113361"))
+(symbol (lib_id "power:+5V") (at 101.60 73.66 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "76102a3a-ff39-433f-8f30-60fce1d57d72")
+(property "Reference" "#PWR09" (at 101.60 70.66 0) (hide yes) (effects (font (size 1.27 1.27))))
+(property "Value" "+5V" (at 101.60 76.66 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 101.60 73.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 101.60 73.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "c90d47ea-be86-41bd-aae2-e0ad0a86cc07"))
+(instances (project "WaterControl-PCB" (path "/042799f4-6386-4410-ba07-9959dfcce331/590eafcd-f8c1-4e10-82a2-dbcd008248a0" (reference "#PWR09") (unit 1))))
+)
+(symbol (lib_id "Connector:Screw_Terminal_01x05") (at 177.80 88.90 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced no) (uuid "f480a100-8db8-5549-8133-0e6d5ce7678c")
+(property "Reference" "J2" (at 177.80 78.74 0) (effects (font (size 1.27 1.27))))
+(property "Value" "RS485_BUS_12V" (at 177.80 99.06 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "Connector_Phoenix_MC:PhoenixContact_MC_1,5_5-G-3.5_1x05_P3.50mm_Horizontal" (at 177.80 88.90 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 177.80 88.90 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Note" "1 = A+, 2 = B-, 3 = PE (rif. isolato RS485), 4 = +12V contatore (rosso), 5 = 0V contatore (nero)" (at 177.80 88.90 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "5df75579-33d9-52e0-b1a4-eb4e6a475206"))
+(pin "2" (uuid "fecf7ec8-20f9-5428-bf60-ee379970a86a"))
+(pin "3" (uuid "b80bf9eb-65db-58ea-97f1-63ca229eb92e"))
+(pin "4" (uuid "6a902231-620f-517b-84d3-3a6dd5da3fd7"))
+(pin "5" (uuid "65804747-cbb9-53ff-b071-2a24f3ecfe7f"))
+(instances (project "WaterControl-PCB" (path "/042799f4-6386-4410-ba07-9959dfcce331/590eafcd-f8c1-4e10-82a2-dbcd008248a0" (reference "J2") (unit 1))))
+)
+(wire (pts (xy 172.72 83.82) (xy 167.64 83.82)) (stroke (width 0) (type default)) (uuid "0de2e2bc-3976-5908-a105-2350cbbd7841"))
+(label "A+" (at 167.64 83.82 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "13896bab-1b32-5f68-9a89-95c6a9bbe0ca"))
+(wire (pts (xy 172.72 86.36) (xy 167.64 86.36)) (stroke (width 0) (type default)) (uuid "8bd861f3-4f68-5f26-85d6-120f6196c6b7"))
+(label "B-" (at 167.64 86.36 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "2130e9cc-91d8-524e-adb0-bdb8d39b4db8"))
+(wire (pts (xy 172.72 88.90) (xy 167.64 88.90)) (stroke (width 0) (type default)) (uuid "86b3ccb5-b201-56e7-99c8-c1aed0c4b4b2"))
+(label "PE" (at 167.64 88.90 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "0b7c146e-e71d-58e3-93b5-2ae3ccbed5ad"))
+(wire (pts (xy 172.72 91.44) (xy 157.48 91.44)) (stroke (width 0) (type default)) (uuid "8b590c16-0a27-5a1e-ac63-151135b95402"))
+(symbol (lib_id "power:+12V") (at 157.48 91.44 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "437f767f-e418-541f-9116-f4ba74e6885c")
+(property "Reference" "#PWR118" (at 157.48 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "+12V" (at 152.40 91.44 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 157.48 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 157.48 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "8736e60d-370a-5869-9720-88023a2e96f3"))
+(instances (project "WaterControl-PCB" (path "/042799f4-6386-4410-ba07-9959dfcce331/590eafcd-f8c1-4e10-82a2-dbcd008248a0" (reference "#PWR118") (unit 1))))
+)
+(wire (pts (xy 172.72 93.98) (xy 165.10 93.98)) (stroke (width 0) (type default)) (uuid "c52c4b7d-4e22-5c3d-a10a-98aba6160520"))
+(symbol (lib_id "power:GNDPWR") (at 165.10 93.98 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "11221197-e436-54ff-8e5b-61c987658ada")
+(property "Reference" "#PWR119" (at 165.10 93.98 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "GNDPWR" (at 165.10 99.06 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 165.10 93.98 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 165.10 93.98 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "c029bdb5-4255-507c-a13b-86aca57e3da8"))
+(instances (project "WaterControl-PCB" (path "/042799f4-6386-4410-ba07-9959dfcce331/590eafcd-f8c1-4e10-82a2-dbcd008248a0" (reference "#PWR119") (unit 1))))
+)
+(text "J2: 1=A+ 2=B- 3=PE (rif. isolato, NON il GND logica) 4=+12V 5=0V contatore (GNDPWR = ritorno 12V, isolato dal GND logica dal DC/DC). Coppia twistata + coppia alimentazione." (exclude_from_sim no) (at 60.00 130.00 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "3789af6e-ca3d-427f-a6ba-2d4560b75ca3"))
+(text "Sulla scheda madre: nessun rame sotto il modulo (keepout nel footprint). Terminazione 120R: ponticello sul modulo." (exclude_from_sim no) (at 60.00 135.00 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "0b2f11bc-2077-40a8-a3cb-a0be07f2f511"))
+)

@@ -1,0 +1,7 @@
+dependencies:
+  # In ESP-IDF 6.0 il componente MQTT e' stato rimosso dal core ed e' diventato
+  # un managed component scaricato dal registro Espressif.
+  # Gli header e le API restano gli stessi (mqtt_client.h).
+  espressif/mqtt: "^1.0.0"
+  idf:
+    version: ">=6.0"

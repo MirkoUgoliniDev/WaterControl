@@ -1,0 +1,31 @@
+# Tabella partizioni WaterControl -- ESP32-S3, flash 16 MB, con supporto OTA
+#
+# Layout della flash:
+#   0x000000 - 0x008000  bootloader
+#   0x008000 - 0x009000  questa tabella
+#   0x009000 - 0x00F000  nvs         24 KB  configurazione (config_store)
+#   0x00F000 - 0x011000  otadata      8 KB  quale slot avviare + stato rollback
+#   0x011000 - 0x012000  phy_init     4 KB  taratura radio
+#   0x020000 - 0x420000  ota_0     4096 KB  slot applicativo A
+#   0x420000 - 0x820000  ota_1     4096 KB  slot applicativo B
+#   0x820000 - 0x1000000 storage   8064 KB  LittleFS/SPIFFS (log, pagine web)
+#
+# Le partizioni di tipo app devono partire su multipli di 0x10000: per questo
+# ota_0 inizia a 0x20000 e non subito dopo phy_init.
+#
+# Dimensionamento: l'immagine attuale e' ~1,0 MB, quindi 4 MB per slot sono
+# abbondanti. La scelta e' deliberata: lo spazio in eccesso non costa nulla su
+# una flash da 16 MB, mentre allargare uno slot dopo il collaudo costerebbe un
+# altro erase-flash sul campo. Il resto va a storage, che prima era 128 KB.
+#
+# ATTENZIONE: cambiare la tabella sposta la mappa della flash. Al primo flash
+# dopo questa modifica serve "idf.py erase-flash": la configurazione salvata in
+# NVS viene persa e il dispositivo riparte in modalita' provisioning.
+#
+# Name,     Type, SubType,  Offset,   Size,     Flags
+nvs,        data, nvs,      0x9000,   0x6000,
+otadata,    data, ota,      0xF000,   0x2000,
+phy_init,   data, phy,      0x11000,  0x1000,
+ota_0,      app,  ota_0,    0x20000,  0x400000,
+ota_1,      app,  ota_1,    0x420000, 0x400000,
+storage,    data, spiffs,   0x820000, 0x7E0000,

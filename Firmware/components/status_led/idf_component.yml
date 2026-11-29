@@ -1,0 +1,8 @@
+dependencies:
+  # LED RGB onboard (WS2812) della scheda di sviluppo. Il pilotaggio e' un
+  # protocollo a temporizzazione stretta su un solo filo: si usa il componente
+  # ufficiale Espressif, che lo genera con la periferica RMT senza occupare la
+  # CPU e senza dipendere dai tempi di scheduling del task.
+  espressif/led_strip: "^3.0.0"
+  idf:
+    version: ">=6.0"

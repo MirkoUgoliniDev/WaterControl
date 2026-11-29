@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(idf.py build)",
+      "Bash(idf.py size:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(\"C:/Program Files/KiCad/10.0/bin/kicad-cli.exe\" sch erc:*)",
+      "Bash(\"C:/Program Files/KiCad/10.0/bin/kicad-cli.exe\" pcb drc:*)",
+      "Bash(\"C:/Program Files/KiCad/10.0/bin/kicad-cli.exe\" sch export netlist:*)"
+    ],
+    "deny": [
+      "Read(./Firmware/Private/**)"
+    ]
+  }
+}
