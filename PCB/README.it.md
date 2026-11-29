@@ -46,14 +46,14 @@ sono i due lati dell'isolamento di PS1.
 |---|---|
 | `Net-(J1-Pin_1)`, `+12V` | J1.1↔F2.1; F2.2, D4.K, C6.1, C7.1, PS1.16 (+Vin), J2.4 |
 | `GNDPWR` | J1.2, D4.A, C6.2, C7.2, PS1.1 (−Vin), J2.5 |
-| `+5V` | PS1.9 (+Vout), C8.1, C9.1, U1.21, U2.7, U3.9, C1.1, C2.1, K1.A1, K2.A1 |
-| `+3V3` | U1.1, U1.2, R2.1, R4.1, R6.1 |
-| `GND` | PS1.10 (−Vout), C8.2, C9.2, U1.22/23/43/44, U2.4, U3.8, C1.2, C2.2, C3.2, C4.2, C5.2, SW1.1, U4.3, U5.3 |
-| `/UART_TX`, `/UART_RX` | U1.10 (IO17)↔U2.5, U1.11 (IO18)↔U2.6 |
-| `Net-(U1-GPIO15)` | U1.8, R6.2, C5.1, SW1.2 |
+| `+5V` | PS1.9 (+Vout), C8.1, C9.1, U1.43, U2.7, U3.9, C1.1, C2.1, K1.A1, K2.A1 |
+| `+3V3` | U1.23, U1.24, R2.1, R4.1, R6.1 |
+| `GND` | PS1.10 (−Vout), C8.2, C9.2, U1.1/2/22/44, U2.4, U3.8, C1.2, C2.2, C3.2, C4.2, C5.2, SW1.1, U4.3, U5.3 |
+| `/UART_TX`, `/UART_RX` | U1.32 (IO17)↔U2.5, U1.33 (IO18)↔U2.6 |
+| `Net-(U1-GPIO15)` | U1.30, R6.2, C5.1, SW1.2 |
 | `/RS485/A+`, `/RS485/B-`, `/RS485/PE` | U2.3↔J2.1, U2.2↔J2.2, U2.1↔J2.3 |
 
-| `/RELAY_K1`, `/RELAY_K2` | U1.5 (IO5)↔U3.1, U1.6 (IO6)↔U3.2 |
+| `/RELAY_K1`, `/RELAY_K2` | U1.27 (IO5)↔U3.1, U1.28 (IO6)↔U3.2 |
 | `Net-(U3-O1)`, `Net-(U3-O2)` | U3.16↔K1.A2, U3.15↔K2.A2 (bobine; A1 a +5V) |
 | `/Control/L_FUS` | F1.1, K2.13 (COM), RV1.1 |
 | `/Control/MOTORE` | K2.14 (NO), K1.11 (COM), RV2.1 |
@@ -64,12 +64,12 @@ sono i due lati dell'isolamento di PS1.
 | `/Control/FB1_IN`, `/Control/FB2_IN` | J5.2↔R1.1, J5.3↔R3.1 |
 | `Net-(D1-K)`, `Net-(D2-K)` | R1.2, D1.K, U4.1 / R3.2, D2.K, U5.1 (anodo LED opto) |
 | `/Control/N` (segue) | anche U4.2, U5.2, D1.A, D2.A |
-| `/FB_APERTA`, `/FB_CHIUSA` | U4.4, R2.2, C3.1, U1.7 (IO7) / U5.4, R4.2, C4.1, U1.12 (IO8) |
+| `/FB_APERTA`, `/FB_CHIUSA` | U4.4, R2.2, C3.1, U1.29 (IO7) / U5.4, R4.2, C4.1, U1.34 (IO8) |
 | `+3V3` (segue) | anche R2.1, R4.1 |
 
 `PE` è il riferimento del lato RS485 **isolato**: non va mai unito a `GND`. Tutti i GPIO
-non collegati esternamente della devkit portano un flag "non connesso". Il pad 32
-(GPIO38) raggiunge già il LED integrato; i pad 33/34/35 sono NC per la PSRAM
+non collegati esternamente della devkit portano un flag "non connesso". Il pad 13
+(GPIO38) raggiunge già il LED integrato; i pad 12/11/10 sono NC per la PSRAM
 e non vanno riutilizzati. Per gli altri pin verificare prima i vincoli USB/console/strapping.
 
 ## Blocco di controllo valvola (`Control.kicad_sch`)

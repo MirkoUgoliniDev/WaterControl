@@ -1,798 +1,270 @@
-(kicad_sch (version 20250114) (generator "eeschema") (generator_version "10.0")
+(kicad_sch (version 20251024) (generator "eeschema") (generator_version "10.0")
 (uuid "cd906d31-f99e-47fd-83cc-bec5fc9b237f")
 (paper "A4")
 (title_block (title "WaterControl") (rev "0.1") (comment 1 "MCU - ESP32-S3") (comment 2 "Scheletro generato 2026-09-07 - da completare"))
 (lib_symbols
-(symbol
-    "Waveshare_ESP32-S3-DEV-KIT-N16R8-U:Waveshare_ESP32-S3-DEV-KIT-N16R8-U"
-    (exclude_from_sim no)
-    (in_bom yes)
-    (on_board yes)
-    (in_pos_files yes)
+(symbol "KiCadGen:ESP32-S3-DEVKIT-NXRX"
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes)
     (duplicate_pin_numbers_are_jumpers no)
-    (property
-      "Reference"
-      "U"
-      (at -20.32 34.29 0)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property
-      "Value"
-      "Waveshare ESP32-S3-DEV-KIT-N16R8-U"
-      (at -20.32 36.83 0)
-      (show_name no)
-      (do_not_autoplace no)
-      (effects
-        (font
-          (size 1.0 1.0))))
-    (property
-      "Footprint"
-      "Waveshare_ESP32-S3-DEV-KIT-N16R8-U:Waveshare_ESP32-S3-DEV-KIT-N16R8-U"
-      (at -5.08 31.75 0)
-      (show_name no)
-      (do_not_autoplace no)
-      (hide yes)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property
-      "Datasheet"
-      "https://docs.waveshare.com/ESP32-S3-DEV-KIT-N8R8"
-      (at 0 0 0)
-      (show_name no)
-      (do_not_autoplace no)
-      (hide yes)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property
-      "Description"
-      "Waveshare ESP32-S3 development board, ESP32-S3-WROOM-1U-N16R8, 16MB Flash, 8MB PSRAM, external antenna"
-      (at 0 0 0)
-      (show_name no)
-      (do_not_autoplace no)
-      (hide yes)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property
-      "Manufacturer"
-      "Waveshare"
-      (at 0 0 0)
-      (show_name yes)
-      (do_not_autoplace no)
-      (hide yes)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property
-      "MPN"
-      "ESP32-S3-DEV-KIT-N16R8-U"
-      (at 0 0 0)
-      (show_name yes)
-      (do_not_autoplace no)
-      (hide yes)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property
-      "SKU"
-      "34549"
-      (at 0 0 0)
-      (show_name yes)
-      (do_not_autoplace no)
-      (hide yes)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property
-      "ki_keywords"
-      "Waveshare ESP32-S3 WROOM-1U N16R8 external antenna development board"
-      (at 0 0 0)
-      (show_name no)
-      (do_not_autoplace no)
-      (hide yes)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property
-      "ki_fp_filters"
-      "Waveshare_ESP32-S3-DEV-KIT-N16R8-U*"
-      (at 0 0 0)
-      (show_name no)
-      (do_not_autoplace no)
-      (hide yes)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (symbol
-      "Waveshare_ESP32-S3-DEV-KIT-N16R8-U_0_1"
-      (rectangle
-        (start -20.32 26.67)
-        (end 20.32 -29.21)
-        (stroke
-          (width 0.254)
-          (type default))
-        (fill
-          (type background)))
-      (text
-        "P1 / LEFT"
-        (at -15.24 29.21 0)
-        (effects
-          (font
-            (size 1 1))))
-      (text
-        "P2 / RIGHT"
-        (at 15.24 29.21 0)
-        (effects
-          (font
-            (size 1 1)))))
-    (symbol
-      "Waveshare_ESP32-S3-DEV-KIT-N16R8-U_1_1"
-      (pin
-        passive
-        line
-        (at -22.86 25.4 0)
-        (length 2.54)
-        (name
-          "3V3"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "1"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        passive
-        line
-        (at -22.86 22.86 0)
-        (length 2.54)
-        (name
-          "3V3"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "2"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        input
-        line
-        (at -22.86 20.32 0)
-        (length 2.54)
-        (name
-          "EN/RESET"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "3"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        bidirectional
-        line
-        (at -22.86 17.78 0)
-        (length 2.54)
-        (name
-          "GPIO4"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "4"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        bidirectional
-        line
-        (at -22.86 15.24 0)
-        (length 2.54)
-        (name
-          "GPIO5"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "5"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        bidirectional
-        line
-        (at -22.86 12.7 0)
-        (length 2.54)
-        (name
-          "GPIO6"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "6"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        bidirectional
-        line
-        (at -22.86 10.16 0)
-        (length 2.54)
-        (name
-          "GPIO7"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "7"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        bidirectional
-        line
-        (at -22.86 7.62 0)
-        (length 2.54)
-        (name
-          "GPIO15"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "8"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        bidirectional
-        line
-        (at -22.86 5.08 0)
-        (length 2.54)
-        (name
-          "GPIO16"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "9"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        bidirectional
-        line
-        (at -22.86 2.54 0)
-        (length 2.54)
-        (name
-          "GPIO17"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "10"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        bidirectional
-        line
-        (at -22.86 0 0)
-        (length 2.54)
-        (name
-          "GPIO18"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "11"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        bidirectional
-        line
-        (at -22.86 -2.54 0)
-        (length 2.54)
-        (name
-          "GPIO8"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "12"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        bidirectional
-        line
-        (at -22.86 -5.08 0)
-        (length 2.54)
-        (name
-          "GPIO3"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "13"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        bidirectional
-        line
-        (at -22.86 -7.62 0)
-        (length 2.54)
-        (name
-          "GPIO46"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "14"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        bidirectional
-        line
-        (at -22.86 -10.16 0)
-        (length 2.54)
-        (name
-          "GPIO9"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "15"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        bidirectional
-        line
-        (at -22.86 -12.7 0)
-        (length 2.54)
-        (name
-          "GPIO10"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "16"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        bidirectional
-        line
-        (at -22.86 -15.24 0)
-        (length 2.54)
-        (name
-          "GPIO11"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "17"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        bidirectional
-        line
-        (at -22.86 -17.78 0)
-        (length 2.54)
-        (name
-          "GPIO12"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "18"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        bidirectional
-        line
-        (at -22.86 -20.32 0)
-        (length 2.54)
-        (name
-          "GPIO13"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "19"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        bidirectional
-        line
-        (at -22.86 -22.86 0)
-        (length 2.54)
-        (name
-          "GPIO14"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "20"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        passive
-        line
-        (at -22.86 -25.4 0)
-        (length 2.54)
-        (name
-          "5V"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "21"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        power_in
-        line
-        (at -22.86 -27.94 0)
-        (length 2.54)
-        (name
-          "GND"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "22"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        power_in
-        line
-        (at 22.86 25.4 180)
-        (length 2.54)
-        (name
-          "GND"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "23"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        bidirectional
-        line
-        (at 22.86 22.86 180)
-        (length 2.54)
-        (name
-          "GPIO43/U0TXD"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "24"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        bidirectional
-        line
-        (at 22.86 20.32 180)
-        (length 2.54)
-        (name
-          "GPIO44/U0RXD"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "25"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        bidirectional
-        line
-        (at 22.86 17.78 180)
-        (length 2.54)
-        (name
-          "GPIO1"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "26"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        bidirectional
-        line
-        (at 22.86 15.24 180)
-        (length 2.54)
-        (name
-          "GPIO2"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "27"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        bidirectional
-        line
-        (at 22.86 12.7 180)
-        (length 2.54)
-        (name
-          "GPIO42"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "28"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        bidirectional
-        line
-        (at 22.86 10.16 180)
-        (length 2.54)
-        (name
-          "GPIO41"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "29"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        bidirectional
-        line
-        (at 22.86 7.62 180)
-        (length 2.54)
-        (name
-          "GPIO40"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "30"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        bidirectional
-        line
-        (at 22.86 5.08 180)
-        (length 2.54)
-        (name
-          "GPIO39"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "31"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        bidirectional
-        line
-        (at 22.86 2.54 180)
-        (length 2.54)
-        (name
-          "GPIO38/RGB_CTRL"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "32"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        no_connect
-        line
-        (at 22.86 0 180)
-        (length 2.54)
-        (name
-          "NC"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "33"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        no_connect
-        line
-        (at 22.86 -2.54 180)
-        (length 2.54)
-        (name
-          "NC"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "34"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        no_connect
-        line
-        (at 22.86 -5.08 180)
-        (length 2.54)
-        (name
-          "NC"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "35"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        bidirectional
-        line
-        (at 22.86 -7.62 180)
-        (length 2.54)
-        (name
-          "GPIO0/BOOT"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "36"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        bidirectional
-        line
-        (at 22.86 -10.16 180)
-        (length 2.54)
-        (name
-          "GPIO45"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "37"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        bidirectional
-        line
-        (at 22.86 -12.7 180)
-        (length 2.54)
-        (name
-          "GPIO48"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "38"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        bidirectional
-        line
-        (at 22.86 -15.24 180)
-        (length 2.54)
-        (name
-          "GPIO47"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "39"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        bidirectional
-        line
-        (at 22.86 -17.78 180)
-        (length 2.54)
-        (name
-          "GPIO21"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "40"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        bidirectional
-        line
-        (at 22.86 -20.32 180)
-        (length 2.54)
-        (name
-          "GPIO20/USB_D+"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "41"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        bidirectional
-        line
-        (at 22.86 -22.86 180)
-        (length 2.54)
-        (name
-          "GPIO19/USB_D-"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "42"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        power_in
-        line
-        (at 22.86 -25.4 180)
-        (length 2.54)
-        (name
-          "GND"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "43"
-          (effects
-            (font
-              (size 1.27 1.27)))))
-      (pin
-        power_in
-        line
-        (at 22.86 -27.94 180)
-        (length 2.54)
-        (name
-          "GND"
-          (effects
-            (font
-              (size 1.27 1.27))))
-        (number
-          "44"
-          (effects
-            (font
-              (size 1.27 1.27))))))
-    (embedded_fonts no))
+    (pin_names (offset 0.508))
+    (property "Reference" "U" (at 0 35.56 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "Value" "ESP32-S3-DEVKIT-NXRX" (at 0 33.02 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "KiCadGen:ESP32-S3-DEVKIT-NXRX" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "~" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+    (property "Description" "ESP32-S3 development board with 44 edge contacts, USB Type-C connector, ESP32-S3-WROOM-1U module and two rows of combined castellated half-holes and through holes" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+    (property "ki_keywords" "ESP32 ESP32-S3 DevKit module castellated half-hole through-hole USB-C WiFi Bluetooth" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+    (property "ki_fp_filters" "ESP32-S3-DEVKIT-NXRX*" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+    (symbol "ESP32-S3-DEVKIT-NXRX_0_1"
+      (rectangle (start -10.16 30.48) (end 10.16 -30.48)
+        (stroke (width 0.254) (type default)) (fill (type background)))
+    )
+    (symbol "ESP32-S3-DEVKIT-NXRX_1_1"
+      (pin passive line (at -12.7 27.94 0) (length 2.54)
+        (name "GND" (effects (font (size 1.27 1.27))))
+        (number "1" (effects (font (size 1.27 1.27)))))
+      (pin passive line (at -12.7 25.4 0) (length 2.54)
+        (name "GND" (effects (font (size 1.27 1.27))))
+        (number "2" (effects (font (size 1.27 1.27)))))
+      (pin passive line (at -12.7 22.86 0) (length 2.54)
+        (name "USB_D-" (effects (font (size 1.27 1.27))))
+        (number "3" (effects (font (size 1.27 1.27))))
+        (alternate "ADC2_8" passive line)
+        (alternate "CLK_OUT2" passive line)
+        (alternate "GPIO19" passive line)
+        (alternate "RTC" passive line)
+        (alternate "U1RTS" passive line))
+      (pin passive line (at -12.7 20.32 0) (length 2.54)
+        (name "USB_D+" (effects (font (size 1.27 1.27))))
+        (number "4" (effects (font (size 1.27 1.27))))
+        (alternate "ADC2_9" passive line)
+        (alternate "CLK_OUT1" passive line)
+        (alternate "GPIO20" passive line)
+        (alternate "RTC" passive line)
+        (alternate "U1CTS" passive line))
+      (pin passive line (at -12.7 17.78 0) (length 2.54)
+        (name "GPIO21" (effects (font (size 1.27 1.27))))
+        (number "5" (effects (font (size 1.27 1.27))))
+        (alternate "RTC" passive line))
+      (pin passive line (at -12.7 15.24 0) (length 2.54)
+        (name "GPIO47" (effects (font (size 1.27 1.27))))
+        (number "6" (effects (font (size 1.27 1.27))))
+        (alternate "SPICLK_P" passive line))
+      (pin passive line (at -12.7 12.7 0) (length 2.54)
+        (name "GPIO48" (effects (font (size 1.27 1.27))))
+        (number "7" (effects (font (size 1.27 1.27))))
+        (alternate "SPICLK_N" passive line))
+      (pin passive line (at -12.7 10.16 0) (length 2.54)
+        (name "GPIO45" (effects (font (size 1.27 1.27))))
+        (number "8" (effects (font (size 1.27 1.27))))
+        (alternate "VSPI" passive line))
+      (pin passive line (at -12.7 7.62 0) (length 2.54)
+        (name "GPIO0" (effects (font (size 1.27 1.27))))
+        (number "9" (effects (font (size 1.27 1.27))))
+        (alternate "BOOT" passive line))
+      (pin passive line (at -12.7 5.08 0) (length 2.54)
+        (name "GPIO35" (effects (font (size 1.27 1.27))))
+        (number "10" (effects (font (size 1.27 1.27))))
+        (alternate "FSPID" passive line)
+        (alternate "SPIIO6" passive line)
+        (alternate "SUBSPID" passive line))
+      (pin passive line (at -12.7 2.54 0) (length 2.54)
+        (name "GPIO36" (effects (font (size 1.27 1.27))))
+        (number "11" (effects (font (size 1.27 1.27))))
+        (alternate "FSPICLK" passive line)
+        (alternate "SPIIO7" passive line)
+        (alternate "SUBSPICLK" passive line))
+      (pin passive line (at -12.7 0 0) (length 2.54)
+        (name "GPIO37" (effects (font (size 1.27 1.27))))
+        (number "12" (effects (font (size 1.27 1.27))))
+        (alternate "FSPIQ" passive line)
+        (alternate "SPIDQS" passive line)
+        (alternate "SUBSPIQ" passive line))
+      (pin passive line (at -12.7 -2.54 0) (length 2.54)
+        (name "GPIO38" (effects (font (size 1.27 1.27))))
+        (number "13" (effects (font (size 1.27 1.27))))
+        (alternate "FSPIWP" passive line)
+        (alternate "RGB_LED" passive line)
+        (alternate "SUBSPIWP" passive line))
+      (pin passive line (at -12.7 -5.08 0) (length 2.54)
+        (name "MTCK" (effects (font (size 1.27 1.27))))
+        (number "14" (effects (font (size 1.27 1.27))))
+        (alternate "CLK_OUT3" passive line)
+        (alternate "GPIO39" passive line)
+        (alternate "SUBSPICS1" passive line))
+      (pin passive line (at -12.7 -7.62 0) (length 2.54)
+        (name "MTDO" (effects (font (size 1.27 1.27))))
+        (number "15" (effects (font (size 1.27 1.27))))
+        (alternate "CLK_OUT2" passive line)
+        (alternate "GPIO40" passive line))
+      (pin passive line (at -12.7 -10.16 0) (length 2.54)
+        (name "MTDI" (effects (font (size 1.27 1.27))))
+        (number "16" (effects (font (size 1.27 1.27))))
+        (alternate "CLK_OUT1" passive line)
+        (alternate "GPIO41" passive line))
+      (pin passive line (at -12.7 -12.7 0) (length 2.54)
+        (name "MTMS" (effects (font (size 1.27 1.27))))
+        (number "17" (effects (font (size 1.27 1.27))))
+        (alternate "GPIO42" passive line))
+      (pin passive line (at -12.7 -15.24 0) (length 2.54)
+        (name "GPIO2" (effects (font (size 1.27 1.27))))
+        (number "18" (effects (font (size 1.27 1.27))))
+        (alternate "ADC1_1" passive line)
+        (alternate "RTC" passive line)
+        (alternate "TOUCH2" passive line))
+      (pin passive line (at -12.7 -17.78 0) (length 2.54)
+        (name "GPIO1" (effects (font (size 1.27 1.27))))
+        (number "19" (effects (font (size 1.27 1.27))))
+        (alternate "ADC1_0" passive line)
+        (alternate "RTC" passive line)
+        (alternate "TOUCH1" passive line))
+      (pin passive line (at -12.7 -20.32 0) (length 2.54)
+        (name "U0RXD" (effects (font (size 1.27 1.27))))
+        (number "20" (effects (font (size 1.27 1.27))))
+        (alternate "CLK_OUT2" passive line)
+        (alternate "GPIO44" passive line))
+      (pin passive line (at -12.7 -22.86 0) (length 2.54)
+        (name "U0TXD" (effects (font (size 1.27 1.27))))
+        (number "21" (effects (font (size 1.27 1.27))))
+        (alternate "CLK_OUT1" passive line)
+        (alternate "GPIO43" passive line))
+      (pin passive line (at -12.7 -25.4 0) (length 2.54)
+        (name "GND" (effects (font (size 1.27 1.27))))
+        (number "22" (effects (font (size 1.27 1.27)))))
+      (pin passive line (at 12.7 27.94 180) (length 2.54)
+        (name "3V3" (effects (font (size 1.27 1.27))))
+        (number "23" (effects (font (size 1.27 1.27)))))
+      (pin passive line (at 12.7 25.4 180) (length 2.54)
+        (name "3V3" (effects (font (size 1.27 1.27))))
+        (number "24" (effects (font (size 1.27 1.27)))))
+      (pin passive line (at 12.7 22.86 180) (length 2.54)
+        (name "RST" (effects (font (size 1.27 1.27))))
+        (number "25" (effects (font (size 1.27 1.27)))))
+      (pin passive line (at 12.7 20.32 180) (length 2.54)
+        (name "GPIO4" (effects (font (size 1.27 1.27))))
+        (number "26" (effects (font (size 1.27 1.27))))
+        (alternate "ADC1_3" passive line)
+        (alternate "RTC" passive line)
+        (alternate "TOUCH4" passive line))
+      (pin passive line (at 12.7 17.78 180) (length 2.54)
+        (name "GPIO5" (effects (font (size 1.27 1.27))))
+        (number "27" (effects (font (size 1.27 1.27))))
+        (alternate "ADC1_4" passive line)
+        (alternate "RTC" passive line)
+        (alternate "TOUCH5" passive line))
+      (pin passive line (at 12.7 15.24 180) (length 2.54)
+        (name "GPIO6" (effects (font (size 1.27 1.27))))
+        (number "28" (effects (font (size 1.27 1.27))))
+        (alternate "ADC1_5" passive line)
+        (alternate "RTC" passive line)
+        (alternate "TOUCH6" passive line))
+      (pin passive line (at 12.7 12.7 180) (length 2.54)
+        (name "GPIO7" (effects (font (size 1.27 1.27))))
+        (number "29" (effects (font (size 1.27 1.27))))
+        (alternate "ADC1_6" passive line)
+        (alternate "RTC" passive line)
+        (alternate "TOUCH7" passive line))
+      (pin passive line (at 12.7 10.16 180) (length 2.54)
+        (name "GPIO15" (effects (font (size 1.27 1.27))))
+        (number "30" (effects (font (size 1.27 1.27))))
+        (alternate "ADC2_4" passive line)
+        (alternate "RTC" passive line)
+        (alternate "U0RTS" passive line)
+        (alternate "XTAL_32K_P" passive line))
+      (pin passive line (at 12.7 7.62 180) (length 2.54)
+        (name "GPIO16" (effects (font (size 1.27 1.27))))
+        (number "31" (effects (font (size 1.27 1.27))))
+        (alternate "ADC2_5" passive line)
+        (alternate "RTC" passive line)
+        (alternate "U0CTS" passive line)
+        (alternate "XTAL_32K_N" passive line))
+      (pin passive line (at 12.7 5.08 180) (length 2.54)
+        (name "GPIO17" (effects (font (size 1.27 1.27))))
+        (number "32" (effects (font (size 1.27 1.27))))
+        (alternate "ADC2_6" passive line)
+        (alternate "RTC" passive line)
+        (alternate "U1TXD" passive line))
+      (pin passive line (at 12.7 2.54 180) (length 2.54)
+        (name "GPIO18" (effects (font (size 1.27 1.27))))
+        (number "33" (effects (font (size 1.27 1.27))))
+        (alternate "ADC2_7" passive line)
+        (alternate "CLK_OUT3" passive line)
+        (alternate "RTC" passive line)
+        (alternate "U1RXD" passive line))
+      (pin passive line (at 12.7 0 180) (length 2.54)
+        (name "GPIO8" (effects (font (size 1.27 1.27))))
+        (number "34" (effects (font (size 1.27 1.27))))
+        (alternate "ADC1_7" passive line)
+        (alternate "RTC" passive line)
+        (alternate "TOUCH8" passive line))
+      (pin passive line (at 12.7 -2.54 180) (length 2.54)
+        (name "GPIO3" (effects (font (size 1.27 1.27))))
+        (number "35" (effects (font (size 1.27 1.27))))
+        (alternate "ADC1_2" passive line)
+        (alternate "JTAG" passive line)
+        (alternate "RTC" passive line)
+        (alternate "TOUCH3" passive line))
+      (pin passive line (at 12.7 -5.08 180) (length 2.54)
+        (name "GPIO46" (effects (font (size 1.27 1.27))))
+        (number "36" (effects (font (size 1.27 1.27))))
+        (alternate "LOG" passive line))
+      (pin passive line (at 12.7 -7.62 180) (length 2.54)
+        (name "GPIO9" (effects (font (size 1.27 1.27))))
+        (number "37" (effects (font (size 1.27 1.27))))
+        (alternate "ADC1_8" passive line)
+        (alternate "FSPIHD" passive line)
+        (alternate "RTC" passive line)
+        (alternate "SUBSPIHD" passive line)
+        (alternate "TOUCH9" passive line))
+      (pin passive line (at 12.7 -10.16 180) (length 2.54)
+        (name "GPIO10" (effects (font (size 1.27 1.27))))
+        (number "38" (effects (font (size 1.27 1.27))))
+        (alternate "ADC1_9" passive line)
+        (alternate "FSPICS0" passive line)
+        (alternate "FSPIIO4" passive line)
+        (alternate "RTC" passive line)
+        (alternate "SUBSPICS0" passive line)
+        (alternate "TOUCH10" passive line))
+      (pin passive line (at 12.7 -12.7 180) (length 2.54)
+        (name "GPIO11" (effects (font (size 1.27 1.27))))
+        (number "39" (effects (font (size 1.27 1.27))))
+        (alternate "ADC2_0" passive line)
+        (alternate "FSPID" passive line)
+        (alternate "RTC" passive line)
+        (alternate "SUBSPID" passive line)
+        (alternate "TOUCH11" passive line))
+      (pin passive line (at 12.7 -15.24 180) (length 2.54)
+        (name "GPIO12" (effects (font (size 1.27 1.27))))
+        (number "40" (effects (font (size 1.27 1.27))))
+        (alternate "ADC2_1" passive line)
+        (alternate "FSPICLK" passive line)
+        (alternate "RTC" passive line)
+        (alternate "SUBSPICLK" passive line)
+        (alternate "TOUCH12" passive line))
+      (pin passive line (at 12.7 -17.78 180) (length 2.54)
+        (name "GPIO13" (effects (font (size 1.27 1.27))))
+        (number "41" (effects (font (size 1.27 1.27))))
+        (alternate "ADC2_2" passive line)
+        (alternate "FSPIQ" passive line)
+        (alternate "RTC" passive line)
+        (alternate "SUBSPIQ" passive line)
+        (alternate "TOUCH13" passive line))
+      (pin passive line (at 12.7 -20.32 180) (length 2.54)
+        (name "GPIO14" (effects (font (size 1.27 1.27))))
+        (number "42" (effects (font (size 1.27 1.27))))
+        (alternate "ADC2_3" passive line)
+        (alternate "FSPIDQS" passive line)
+        (alternate "RTC" passive line)
+        (alternate "SUBSPID" passive line)
+        (alternate "TOUCH14" passive line))
+      (pin passive line (at 12.7 -22.86 180) (length 2.54)
+        (name "5V0" (effects (font (size 1.27 1.27))))
+        (number "43" (effects (font (size 1.27 1.27)))))
+      (pin passive line (at 12.7 -25.4 180) (length 2.54)
+        (name "GND" (effects (font (size 1.27 1.27))))
+        (number "44" (effects (font (size 1.27 1.27)))))
+    )
+    (embedded_fonts no)
+  )
 (symbol "power:+3V3"
 		(power global)
 		(pin_numbers
@@ -1625,10 +1097,10 @@
 						(size 1.27 1.27))))))
 	(embedded_fonts no))
 )
-(symbol (lib_id "Waveshare_ESP32-S3-DEV-KIT-N16R8-U:Waveshare_ESP32-S3-DEV-KIT-N16R8-U") (at 127.00 101.60 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "2da3fd2a-d737-4da9-ae46-bfb98c827492")
-(property "Reference" "U1" (at 127 63 0) (effects (font (size 1.27 1.27))))
-(property "Value" "Waveshare ESP32-S3-DEV-KIT-N16R8-U" (at 127 66 0) (effects (font (size 1.27 1.27))))
-(property "Footprint" "Waveshare_ESP32-S3-DEV-KIT-N16R8-U:Waveshare_ESP32-S3-DEV-KIT-N16R8-U" (at 127.00 101.60 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol (lib_id "KiCadGen:ESP32-S3-DEVKIT-NXRX") (at 127.00 104.14 0) (mirror y) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "2da3fd2a-d737-4da9-ae46-bfb98c827492")
+(property "Reference" "U1" (at 127.00 70.36 0) (effects (font (size 1.27 1.27))))
+(property "Value" "Waveshare ESP32-S3-DEV-KIT-N16R8-U" (at 127.00 72.90 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "KiCadGen:ESP32-S3-DEVKIT-NXRX" (at 127.00 101.60 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "https://docs.waveshare.com/ESP32-S3-DEV-KIT-N8R8" (at 127.00 101.60 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Manufacturer" "Waveshare" (at 127.00 101.60 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "MPN" "ESP32-S3-DEV-KIT-N16R8-U" (at 127.00 101.60 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -1678,7 +1150,7 @@
 (pin "44" (uuid "ad505725-7c3c-474a-b998-ca9f1a7452c6"))
 (instances (project "WaterControl-PCB" (path "/042799f4-6386-4410-ba07-9959dfcce331/d07f99e3-6a1f-4f9d-be04-615130d4d4d0" (reference "U1") (unit 1))))
 )
-(wire (pts (xy 104.14 76.20) (xy 99.06 76.20)) (stroke (width 0) (type default)) (uuid "0579b1ab-39d3-4e41-8d87-c77e9feb3f61"))
+(wire (pts (xy 114.3 76.20) (xy 99.06 76.20)) (stroke (width 0) (type default)) (uuid "0579b1ab-39d3-4e41-8d87-c77e9feb3f61"))
 (symbol (lib_id "power:+3V3") (at 99.06 76.20 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "08a7bfb2-dc38-49da-a43e-8d6c13d46dba")
 (property "Reference" "#PWR01" (at 99.06 73.20 0) (effects (font (size 1.27 1.27))) (hide yes))
 (property "Value" "+3V3" (at 99.06 79.20 0) (effects (font (size 1.27 1.27))))
@@ -1687,7 +1159,7 @@
 (pin "1" (uuid "eed99dd3-98cf-46da-8773-ca5e3f681675"))
 (instances (project "WaterControl-PCB" (path "/042799f4-6386-4410-ba07-9959dfcce331/d07f99e3-6a1f-4f9d-be04-615130d4d4d0" (reference "#PWR01") (unit 1))))
 )
-(wire (pts (xy 104.14 78.74) (xy 99.06 78.74)) (stroke (width 0) (type default)) (uuid "b4be5607-5703-41f0-bd26-66af969c7d0a"))
+(wire (pts (xy 114.3 78.74) (xy 99.06 78.74)) (stroke (width 0) (type default)) (uuid "b4be5607-5703-41f0-bd26-66af969c7d0a"))
 (symbol (lib_id "power:+3V3") (at 99.06 78.74 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "ce5ee4d2-a709-4f00-989d-c9dfee73fc2b")
 (property "Reference" "#PWR02" (at 99.06 75.74 0) (effects (font (size 1.27 1.27))) (hide yes))
 (property "Value" "+3V3" (at 99.06 81.74 0) (effects (font (size 1.27 1.27))) (hide yes))
@@ -1696,29 +1168,19 @@
 (pin "1" (uuid "7c2d4c77-cfae-4455-a022-ed453d18e933"))
 (instances (project "WaterControl-PCB" (path "/042799f4-6386-4410-ba07-9959dfcce331/d07f99e3-6a1f-4f9d-be04-615130d4d4d0" (reference "#PWR02") (unit 1))))
 )
-(no_connect (at 104.14 81.28) (uuid "84372fec-8d19-419e-b1a0-f0f14f94f076"))
-(wire (pts (xy 104.14 86.36) (xy 99.06 86.36)) (stroke (width 0) (type default)) (uuid "f4b18533-57f7-587e-b2bc-69117604c3f6"))
+(wire (pts (xy 114.3 86.36) (xy 99.06 86.36)) (stroke (width 0) (type default)) (uuid "f4b18533-57f7-587e-b2bc-69117604c3f6"))
 (hierarchical_label "RELAY_K1" (shape output) (at 99.06 86.36 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "5ad52075-4302-5046-9777-d4e43556d93b"))
-(wire (pts (xy 104.14 88.90) (xy 99.06 88.90)) (stroke (width 0) (type default)) (uuid "75d65945-1f02-5737-99f3-18f1f1ad83d7"))
+(wire (pts (xy 114.3 88.90) (xy 99.06 88.90)) (stroke (width 0) (type default)) (uuid "75d65945-1f02-5737-99f3-18f1f1ad83d7"))
 (hierarchical_label "RELAY_K2" (shape output) (at 99.06 88.90 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "99e7b948-34aa-5fc0-a6d2-bbdb527e3ef5"))
-(wire (pts (xy 104.14 91.44) (xy 99.06 91.44)) (stroke (width 0) (type default)) (uuid "549df999-cb97-53b9-a526-85cba5bd07f2"))
+(wire (pts (xy 114.3 91.44) (xy 99.06 91.44)) (stroke (width 0) (type default)) (uuid "549df999-cb97-53b9-a526-85cba5bd07f2"))
 (hierarchical_label "FB_APERTA" (shape input) (at 99.06 91.44 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "76d22e20-81b1-5c78-bbbc-46a08e78a041"))
-(no_connect (at 104.14 96.52) (uuid "083a24de-7ceb-4cb6-858e-80eeafc00d53"))
-(wire (pts (xy 104.14 99.06) (xy 99.06 99.06)) (stroke (width 0) (type default)) (uuid "1b520638-df37-53da-af20-5f7bcffc0c6f"))
+(wire (pts (xy 114.3 99.06) (xy 99.06 99.06)) (stroke (width 0) (type default)) (uuid "1b520638-df37-53da-af20-5f7bcffc0c6f"))
 (hierarchical_label "RS485_TX" (shape output) (at 99.06 99.06 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "82460083-08ba-5b86-87e2-a6f8802fc36d"))
-(wire (pts (xy 104.14 101.60) (xy 99.06 101.60)) (stroke (width 0) (type default)) (uuid "6ff62874-55fa-54d4-b303-28b63e197b39"))
+(wire (pts (xy 114.3 101.60) (xy 99.06 101.60)) (stroke (width 0) (type default)) (uuid "6ff62874-55fa-54d4-b303-28b63e197b39"))
 (hierarchical_label "RS485_RX" (shape input) (at 99.06 101.60 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "a6edeaf3-2c9d-5083-ae4f-c4ccd6cbbb83"))
-(wire (pts (xy 104.14 104.14) (xy 99.06 104.14)) (stroke (width 0) (type default)) (uuid "ab00c741-15f2-56a6-b7ce-c18e7bf078d1"))
+(wire (pts (xy 114.3 104.14) (xy 99.06 104.14)) (stroke (width 0) (type default)) (uuid "ab00c741-15f2-56a6-b7ce-c18e7bf078d1"))
 (hierarchical_label "FB_CHIUSA" (shape input) (at 99.06 104.14 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "e37fa8f1-a320-5dcf-b4e3-5a6f24b31f2f"))
-(no_connect (at 104.14 106.68) (uuid "b26ee93f-2b6d-46a2-a07b-d6b52f1a89bf"))
-(no_connect (at 104.14 109.22) (uuid "981ee289-2798-4f34-9f34-34a9895e85a5"))
-(no_connect (at 104.14 111.76) (uuid "0df2d6eb-b4a2-4932-b04a-88bbcbcda292"))
-(no_connect (at 104.14 114.30) (uuid "a6242ded-6602-4523-9282-17b71c9b7c2a"))
-(no_connect (at 104.14 116.84) (uuid "12164168-3f23-45d2-af8c-b31f5769a778"))
-(no_connect (at 104.14 119.38) (uuid "5db1dd7a-d399-46f9-9856-9799188f3dfe"))
-(no_connect (at 104.14 121.92) (uuid "938bb62f-ee41-4a28-86fb-50bc378c3d9a"))
-(no_connect (at 104.14 124.46) (uuid "26345a6a-cf1e-41ba-aabe-45c5d0929dc8"))
-(wire (pts (xy 104.14 127.00) (xy 99.06 127.00)) (stroke (width 0) (type default)) (uuid "5faadc43-4fd6-47bc-a4f8-189b5098bade"))
+(wire (pts (xy 114.3 127.00) (xy 99.06 127.00)) (stroke (width 0) (type default)) (uuid "5faadc43-4fd6-47bc-a4f8-189b5098bade"))
 (symbol (lib_id "power:+5V") (at 99.06 127.00 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "74ec9580-85ac-4fe2-8ae0-5d63e5c32a4d")
 (property "Reference" "#PWR03" (at 99.06 124.00 0) (effects (font (size 1.27 1.27))) (hide yes))
 (property "Value" "+5V" (at 99.06 130.00 0) (effects (font (size 1.27 1.27))))
@@ -1727,7 +1189,7 @@
 (pin "1" (uuid "955b9c9a-62cf-41b0-94a5-a09743e13bd2"))
 (instances (project "WaterControl-PCB" (path "/042799f4-6386-4410-ba07-9959dfcce331/d07f99e3-6a1f-4f9d-be04-615130d4d4d0" (reference "#PWR03") (unit 1))))
 )
-(wire (pts (xy 104.14 129.54) (xy 99.06 129.54)) (stroke (width 0) (type default)) (uuid "213d4b58-34cc-4aa0-97e3-46dd7da9417f"))
+(wire (pts (xy 114.3 129.54) (xy 99.06 129.54)) (stroke (width 0) (type default)) (uuid "213d4b58-34cc-4aa0-97e3-46dd7da9417f"))
 (symbol (lib_id "power:GND") (at 99.06 129.54 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "61434e24-00de-4db5-b7d4-77d9b7948831")
 (property "Reference" "#PWR04" (at 99.06 126.54 0) (effects (font (size 1.27 1.27))) (hide yes))
 (property "Value" "GND" (at 99.06 132.54 0) (effects (font (size 1.27 1.27))))
@@ -1736,7 +1198,7 @@
 (pin "1" (uuid "05d722dc-e509-434b-9eb2-79da85b553be"))
 (instances (project "WaterControl-PCB" (path "/042799f4-6386-4410-ba07-9959dfcce331/d07f99e3-6a1f-4f9d-be04-615130d4d4d0" (reference "#PWR04") (unit 1))))
 )
-(wire (pts (xy 149.86 76.20) (xy 154.94 76.20)) (stroke (width 0) (type default)) (uuid "997d8c2f-5a97-448e-96ab-dcd3ed7f6e57"))
+(wire (pts (xy 139.7 76.20) (xy 154.94 76.20)) (stroke (width 0) (type default)) (uuid "997d8c2f-5a97-448e-96ab-dcd3ed7f6e57"))
 (symbol (lib_id "power:GND") (at 154.94 76.20 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "f99b8896-7a0d-4258-ad88-cc82a070eff8")
 (property "Reference" "#PWR05" (at 154.94 73.20 0) (effects (font (size 1.27 1.27))) (hide yes))
 (property "Value" "GND" (at 154.94 79.20 0) (effects (font (size 1.27 1.27))))
@@ -1745,35 +1207,7 @@
 (pin "1" (uuid "abfa9bd7-868a-43a1-a231-e940f69831e2"))
 (instances (project "WaterControl-PCB" (path "/042799f4-6386-4410-ba07-9959dfcce331/d07f99e3-6a1f-4f9d-be04-615130d4d4d0" (reference "#PWR05") (unit 1))))
 )
-(no_connect (at 149.86 78.74) (uuid "419d6de5-ee94-53f4-8352-1a6a75b55a8a"))
-(no_connect (at 149.86 81.28) (uuid "b1ce01c0-6b85-525b-beb1-d80bf3685cb4"))
-(no_connect (at 149.86 83.82) (uuid "cccfd2c7-2bcf-4a96-bf52-56f2700f35d7"))
-(no_connect (at 149.86 86.36) (uuid "e76e5378-b0aa-428c-b6e0-fe3080ddea15"))
-(no_connect (at 149.86 88.90) (uuid "846e649f-7787-42aa-afe7-b61c054279b1"))
-(no_connect (at 149.86 91.44) (uuid "6bfcb90d-984b-48ee-afd0-144d0f59865c"))
-(no_connect (at 149.86 93.98) (uuid "56588195-ca87-4bfa-b426-ea352575f86c"))
-(no_connect (at 149.86 96.52) (uuid "e9f6eac4-e3f8-47a9-95a7-6d97d289d217"))
-(no_connect (at 149.86 99.06) (uuid "ff668e14-0853-4d84-ae8c-8220cc0c2990"))
-(no_connect (at 149.86 101.60) (uuid "e6776b21-b4c6-4ade-8586-8281d7175a5a"))
-(no_connect (at 149.86 104.14) (uuid "2f2c3d2d-ed00-4337-a0e7-ec40e42cb558"))
-(no_connect (at 149.86 106.68) (uuid "bd45bc1a-045f-41c6-8270-d45419ac7cc4"))
-(no_connect (at 149.86 109.22) (uuid "978f93e5-7cb4-4458-b0fd-afda682f054e"))
-(no_connect (at 149.86 111.76) (uuid "54c92dc9-a972-4f2d-820d-5290fc6e494e"))
-(no_connect (at 149.86 114.30) (uuid "341b47cd-74eb-41ac-93a2-6cc9db620322"))
-(no_connect (at 149.86 116.84) (uuid "63569906-630f-4566-aa9d-342d41f9bc19"))
-(no_connect (at 149.86 119.38) (uuid "94ec81d2-45e8-453e-beae-5c3137667c1d"))
-(no_connect (at 149.86 121.92) (uuid "2d98e843-4a7e-4511-9518-569d6a2f8c19"))
-(no_connect (at 149.86 124.46) (uuid "850a6a7c-981e-4c69-adea-b6528649d761"))
-(wire (pts (xy 149.86 127.00) (xy 154.94 127.00)) (stroke (width 0) (type default)) (uuid "8919b726-fd79-4cd0-b693-1844d3373e22"))
-(symbol (lib_id "power:GND") (at 154.94 127.00 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "0a4f719d-22aa-454b-833e-232401e78227")
-(property "Reference" "#PWR06" (at 154.94 124.00 0) (effects (font (size 1.27 1.27))) (hide yes))
-(property "Value" "GND" (at 154.94 130.00 0) (effects (font (size 1.27 1.27))))
-(property "Footprint" "" (at 154.94 127.00 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "Datasheet" "" (at 154.94 127.00 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(pin "1" (uuid "1eafd1f1-d360-47a6-bf25-897412a5b283"))
-(instances (project "WaterControl-PCB" (path "/042799f4-6386-4410-ba07-9959dfcce331/d07f99e3-6a1f-4f9d-be04-615130d4d4d0" (reference "#PWR06") (unit 1))))
-)
-(wire (pts (xy 149.86 129.54) (xy 154.94 129.54)) (stroke (width 0) (type default)) (uuid "aa14b9f7-6b7a-4d7b-9540-643617cbe48c"))
+(wire (pts (xy 139.7 129.54) (xy 154.94 129.54)) (stroke (width 0) (type default)) (uuid "aa14b9f7-6b7a-4d7b-9540-643617cbe48c"))
 (symbol (lib_id "power:GND") (at 154.94 129.54 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "efe3cbb9-e032-49ab-8b52-0d82b15acd70")
 (property "Reference" "#PWR07" (at 154.94 126.54 0) (effects (font (size 1.27 1.27))) (hide yes))
 (property "Value" "GND" (at 154.94 132.54 0) (effects (font (size 1.27 1.27))) (hide yes))
@@ -1808,7 +1242,7 @@
 
 
 
-(wire (pts (xy 104.14 93.98) (xy 59.69 93.98)) (stroke (width 0) (type default)) (uuid "d351752a-128e-5874-bc37-77d757194415"))
+(wire (pts (xy 114.3 93.98) (xy 59.69 93.98)) (stroke (width 0) (type default)) (uuid "d351752a-128e-5874-bc37-77d757194415"))
 (symbol (lib_id "Device:R") (at 64.77 88.90 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced no) (uuid "25ecd4aa-538c-5fac-aa04-dd7fe3b8ff05")
 (property "Reference" "R6" (at 68.27 87.90 0) (effects (font (size 1.27 1.27))))
 (property "Value" "10k" (at 68.27 90.40 0) (effects (font (size 1.27 1.27))))
@@ -1860,6 +1294,38 @@
 (pin "1" (uuid "6c26a331-7b03-5152-b091-19975b1e96c6"))
 (instances (project "WaterControl-PCB" (path "/042799f4-6386-4410-ba07-9959dfcce331/d07f99e3-6a1f-4f9d-be04-615130d4d4d0" (reference "#PWR117") (unit 1))))
 )
-(text "Stato: LED RGB WS2812B onboard su GPIO38 (pad 32); driver firmware dedicato.\nGPIO4 libero. GPIO35/36/37 riservati PSRAM; GPIO19/20 e GPIO43/44 condivisi USB.\nSW1: provisioning attivo basso, pull-up 10k + 100nF." (exclude_from_sim no) (at 40.00 156.00 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "11d32f88-0924-5960-8ca6-355f43d620b8"))
-(no_connect (at 104.14 83.82) (uuid "c2d2c6c1-9f98-48fe-864c-6d6499e8e065"))
+(text "Stato: LED RGB WS2812B onboard su GPIO38 (pin 13 di U1); driver firmware dedicato.\nGPIO4 libero. GPIO35/36/37 riservati PSRAM; GPIO19/20 e GPIO43/44 condivisi USB.\nSW1: provisioning attivo basso, pull-up 10k + 100nF." (exclude_from_sim no) (at 40.00 156.00 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "11d32f88-0924-5960-8ca6-355f43d620b8"))
+(wire (pts (xy 139.7 78.74) (xy 144.78 78.74)) (stroke (width 0) (type default)) (uuid "1e9a09f6-e5a5-5752-9928-f984638e4cb0"))
+(wire (pts (xy 144.78 78.74) (xy 144.78 76.2)) (stroke (width 0) (type default)) (uuid "fcfce1d0-61c2-5670-8391-2fb4f0aabe0c"))
+(junction (at 144.78 76.2) (diameter 0) (color 0 0 0 0) (uuid "d42e9da9-4580-54c9-a550-4f36815f519f"))
+(no_connect (at 114.3 81.28) (uuid "54ef3131-6b95-5c55-98f5-41079055ef09"))
+(no_connect (at 139.7 81.28) (uuid "6bf1515f-54d0-585f-b849-c581bb025005"))
+(no_connect (at 114.3 83.82) (uuid "bb3a6a13-c76e-5b22-a584-af035a48bac2"))
+(no_connect (at 139.7 83.82) (uuid "9d3ef95e-aac4-513c-a15c-ce8e3ffa09aa"))
+(no_connect (at 139.7 86.36) (uuid "c07339e4-64e4-568d-b85d-71b861f50daf"))
+(no_connect (at 139.7 88.9) (uuid "8b2a3514-fcd9-54e2-a663-c899675b4914"))
+(no_connect (at 139.7 91.44) (uuid "f4a6c9e8-09e1-590a-bd4b-778cd6d5f787"))
+(no_connect (at 139.7 93.98) (uuid "f97e9668-65a3-595c-893e-82c0edfcf028"))
+(no_connect (at 114.3 96.52) (uuid "fb6855b2-9691-52b3-a3be-3461672a2ac4"))
+(no_connect (at 139.7 96.52) (uuid "d2787617-ef33-5282-beda-d54189eab185"))
+(no_connect (at 139.7 99.06) (uuid "559b20b5-3ba9-52ba-ad25-b6780df98d13"))
+(no_connect (at 139.7 101.6) (uuid "80a8c350-e57c-505a-922e-8dcf62ec534f"))
+(no_connect (at 139.7 104.14) (uuid "2c3512a4-54ae-5665-967b-5f943e78d08b"))
+(no_connect (at 114.3 106.68) (uuid "23e005aa-7c22-5c08-93f5-4fea1c12ccee"))
+(no_connect (at 139.7 106.68) (uuid "88f5317f-2521-560f-a8fa-725458cb75c1"))
+(no_connect (at 114.3 109.22) (uuid "ced24b9e-c99a-5104-a85b-cf0b05c6a6ba"))
+(no_connect (at 139.7 109.22) (uuid "249113f9-6bcb-5da0-b72b-fbe6637f55fe"))
+(no_connect (at 114.3 111.76) (uuid "8a0618b3-856e-5d42-a47c-99310c421c0c"))
+(no_connect (at 139.7 111.76) (uuid "bceb5460-ab83-5e60-a321-0e46fc5e014b"))
+(no_connect (at 114.3 114.3) (uuid "8901f288-358b-5142-8905-e2871d13edbe"))
+(no_connect (at 139.7 114.3) (uuid "c57c6e10-9561-5117-bd24-872ef9de04a5"))
+(no_connect (at 114.3 116.84) (uuid "4b3a6be5-0f74-52fe-9bc5-c84719b09f7a"))
+(no_connect (at 139.7 116.84) (uuid "1f65bf34-1363-5c19-bb9f-ce4a4c8c96b0"))
+(no_connect (at 114.3 119.38) (uuid "95ab41e0-0dc3-5ca8-8268-27ee6486fbdb"))
+(no_connect (at 139.7 119.38) (uuid "8c5efab4-25ab-5a39-b968-38591d6fc9f3"))
+(no_connect (at 114.3 121.92) (uuid "3ccc8b9b-a09e-508e-934f-6f0d9573dda5"))
+(no_connect (at 139.7 121.92) (uuid "186af12e-702c-5a8d-a8cc-fac0167b166b"))
+(no_connect (at 114.3 124.46) (uuid "880192ca-7b73-52bc-b0bd-ea060e1c219e"))
+(no_connect (at 139.7 124.46) (uuid "87416411-cd51-5c3e-84be-f1c1f75f6dc9"))
+(no_connect (at 139.7 127.0) (uuid "1589a611-dcee-5f21-a626-ba80452c761a"))
 )

@@ -111,7 +111,7 @@ acceso/spento e colore: un ritardo di scheduling non può corrompere il segnale,
 cosa tutt'altro che teorica in un firmware con sei task attivi.
 
 GPIO4 è libero. Il PCB portante usa la devkit Waveshare completa e il suo
-WS2812B integrato: non occorre aggiungere un LED esterno. Il pad U1.32
+WS2812B integrato: non occorre aggiungere un LED esterno. Il pad U1.13 (GPIO38)
 (P2.10, GPIO38) può restare senza collegamenti sulla scheda portante;
 il percorso GPIO38-R5-LED è già presente nella devkit. Vedere [hardware.md](hardware.md).
 

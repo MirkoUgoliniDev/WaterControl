@@ -185,7 +185,7 @@ Each sub-project keeps its own detailed documentation:
 
 | Ref | Part | Role |
 |---|---|---|
-| U1 | **Waveshare ESP32-S3-DEV-KIT-N16R8-U** (SKU 34549) — WROOM-1U-N16R8, 16 MB Flash QSPI, 8 MB PSRAM Octal, external antenna | controller, plugs in as a complete dev-kit |
+| U1 | **Waveshare ESP32-S3-DEV-KIT-N16R8-U** (SKU 34549) — WROOM-1U-N16R8, 16 MB Flash QSPI, 8 MB PSRAM Octal, external antenna | controller, plugs in as a complete dev-kit; KiCad part `KiCadGen:ESP32-S3-DEVKIT-NXRX` (pads 23–44 = P1, 1–22 = P2 reversed) |
 | U2 | **Waveshare TTL TO RS485 (C)** | galvanically isolated RS485 transceiver, automatic direction control |
 | PS1 | **Traco TEL 8-2411WI** | isolated DC/DC 9–36 V → 5 V / 1.6 A, 1500 VDC |
 | U3 | ULN2003A | relay coil driver, internal flyback diodes (COM → +5 V) |
@@ -247,15 +247,15 @@ This table is the contract between [`Firmware/main/main.cpp`](Firmware/main/main
 
 | GPIO | Header | U1 pad | Direction | Function | Firmware |
 |:-:|:-:|:-:|:-:|---|:-:|
-| 5 | P1.5 | 5 | out | K1 valve direction (high = OPEN) via ULN2003A IN1 | ✅ |
-| 6 | P1.6 | 6 | out | K2 motor enable (high = powered) via ULN2003A IN2 | ✅ |
-| 7 | P1.7 | 7 | in | `FB_APERTA` — valve open side, PC817 U4, active low | ✅ |
-| 8 | P1.12 | 12 | in | `FB_CHIUSA` — valve *not open* side, PC817 U5, active low | ✅ |
-| 15 | P1.8 | 8 | in | SW1 provisioning button, 10 kΩ pull-up + 100 nF, pressed = low | ⏳ wired, not handled |
-| 17 | P1.10 | 10 | out | UART2 TX → RS485 module RXD | ✅ |
-| 18 | P1.11 | 11 | in | UART2 RX ← RS485 module TXD | ✅ |
-| 38 | P2.10 | 32 | out | on-board WS2812B RGB LED (RMT) | ✅ |
-| 4 | P1.4 | 4 | — | free | — |
+| 5 | P1.5 | 27 | out | K1 valve direction (high = OPEN) via ULN2003A IN1 | ✅ |
+| 6 | P1.6 | 28 | out | K2 motor enable (high = powered) via ULN2003A IN2 | ✅ |
+| 7 | P1.7 | 29 | in | `FB_APERTA` — valve open side, PC817 U4, active low | ✅ |
+| 8 | P1.12 | 34 | in | `FB_CHIUSA` — valve *not open* side, PC817 U5, active low | ✅ |
+| 15 | P1.8 | 30 | in | SW1 provisioning button, 10 kΩ pull-up + 100 nF, pressed = low | ⏳ wired, not handled |
+| 17 | P1.10 | 32 | out | UART2 TX → RS485 module RXD | ✅ |
+| 18 | P1.11 | 33 | in | UART2 RX ← RS485 module TXD | ✅ |
+| 38 | P2.10 | 13 | out | on-board WS2812B RGB LED (RMT) | ✅ |
+| 4 | P1.4 | 26 | — | free | — |
 
 **Reserved — do not use:** GPIO19/20 (native USB via CH334F) · GPIO35/36/37 (Octal PSRAM) ·
 GPIO43/44 (UART0 console via CH343P) · GPIO0/3/45/46 (strapping) · GPIO22–25 do not exist on the S3.

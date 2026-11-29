@@ -94,31 +94,32 @@ valvola motorizzata.
 ## Mappa pin di riferimento
 
 Verificata il 10 settembre 2026 contro `main/main.cpp`, schematico Waveshare e
-netlist del PCB `C:\Lavori\PCB\WaterControl-PCB`:
+netlist del PCB `PCB/`:
 [rapporto di verifica](ESP32-S3/Waweshare/Verifica_pin_WaterControl_2026-09-10.md).
-P1/P2 sono gli header Waveshare; U1 è la devkit nel simbolo KiCad, numerato 1-44.
+P1/P2 sono gli header Waveshare. Dal 2026-11-29 U1 usa il simbolo `KiCadGen:ESP32-S3-DEVKIT-NXRX`:
+pad 23-44 = P1 dall'alto (3V3 … GND), pad 1-22 = P2 dal basso (GND, GND, GPIO19 … U0TXD, GND).
 
 | GPIO | Header | Pad U1 | Funzione | Stato e collegamento |
 |---|---|---|---|---|
-| 5 | P1.5 | 5 | K1 direzione, out | Implementato; ULN2003A IN1; alto = APRI |
-| 6 | P1.6 | 6 | K2 abilitazione, out | Implementato; ULN2003A IN2; alto = motore alimentato |
-| 7 | P1.7 | 7 | Feedback APERTA, in | Implementato; PC817, pull-up 22 kΩ a 3,3 V + 4,7 µF; attivo basso |
-| 17 | P1.10 | 10 | RS485 TX, out | Implementato; UART2 verso RXD del modulo |
-| 18 | P1.11 | 11 | RS485 RX, in | Implementato; UART2 da TXD del modulo |
-| 38 | P2.10 | 32 | LED RGB, out | Implementato; WS2812B integrato nella devkit, pilotato via RMT |
-| 8 | P1.12 | 12 | Feedback CHIUSA / non aperta, in | Implementato; secondo PC817, attivo basso; confronto filtrato con GPIO7 |
-| 15 | P1.8 | 8 | Pulsante provisioning, in | Cablato, non gestito dal firmware; pull-up 10 kΩ + 100 nF, premuto = basso |
-| 4 | P1.4 | 4 | Libero | Nessun LED esterno previsto |
+| 5 | P1.5 | 27 | K1 direzione, out | Implementato; ULN2003A IN1; alto = APRI |
+| 6 | P1.6 | 28 | K2 abilitazione, out | Implementato; ULN2003A IN2; alto = motore alimentato |
+| 7 | P1.7 | 29 | Feedback APERTA, in | Implementato; PC817, pull-up 22 kΩ a 3,3 V + 4,7 µF; attivo basso |
+| 17 | P1.10 | 32 | RS485 TX, out | Implementato; UART2 verso RXD del modulo |
+| 18 | P1.11 | 33 | RS485 RX, in | Implementato; UART2 da TXD del modulo |
+| 38 | P2.10 | 13 | LED RGB, out | Implementato; WS2812B integrato nella devkit, pilotato via RMT |
+| 8 | P1.12 | 34 | Feedback CHIUSA / non aperta, in | Implementato; secondo PC817, attivo basso; confronto filtrato con GPIO7 |
+| 15 | P1.8 | 30 | Pulsante provisioning, in | Cablato, non gestito dal firmware; pull-up 10 kΩ + 100 nF, premuto = basso |
+| 4 | P1.4 | 26 | Libero | Nessun LED esterno previsto |
 
 GPIO38 è già collegato al LED tramite R5 = 0 ohm all'interno della devkit.
-Il PCB portante non richiede un secondo WS2812B; U1.32 può restare senza
+Il PCB portante non richiede un secondo WS2812B; U1.13 (GPIO38) può restare senza
 collegamenti esterni. I codici luminosi sono in [status_led.md](status_led.md).
 
 ### Pin non assegnabili o condivisi
 
 - GPIO22-25 non esistono sull'ESP32-S3.
 - GPIO26-34 non sono esposti per l'applicazione su questa devkit.
-- GPIO35/36/37 sono riservati alla PSRAM Octal: P2.13/P2.12/P2.11, pad U1 35/34/33, sono NC.
+- GPIO35/36/37 sono riservati alla PSRAM Octal: P2.13/P2.12/P2.11, pad U1 10/11/12, sono NC.
 - GPIO19/20 (P2.20/P2.19) sono collegati alla USB nativa tramite CH334F.
 - GPIO43/44 (P2.2/P2.3) sono collegati al bridge CH343P e riservati alla console UART0.
 - GPIO0/3/45/46 sono pin di strapping; la mappa applicativa li evita.
@@ -143,7 +144,7 @@ accesso al connettore RF e spazio per il pigtail nel contenitore.
 - Un solo alimentatore **12 V DC, ≥ 2 A**, su J1 della scheda.
 - Il 12 V alimenta il contatore Panda (J2 poli 4/5, rosso/nero) e, tramite il DC/DC **isolato**
   Traco TDN 5-2411WI (5 V / 1 A, 1600 VDC), l'ESP32-S3, i relè e il modulo RS485.
-- I 5 V alimentano la devkit su P1.21 (U1.21); il regolatore onboard genera
+- I 5 V alimentano la devkit su P1.21 (U1.43); il regolatore onboard genera
   3,3 V su P1.1/P1.2. I GND della devkit sono P1.22 e P2.1/P2.21/P2.22.
 - Il ritorno del 12 V (`GNDPWR`) e la massa logica (`GND`) sono separati: non vanno mai uniti, altrimenti
   si scavalca l'isolamento del modulo RS485.
