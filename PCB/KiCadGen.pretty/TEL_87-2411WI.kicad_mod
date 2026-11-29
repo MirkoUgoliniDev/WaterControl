@@ -1,0 +1,161 @@
+(footprint "TEL_87-2411WI"
+	(version 20260206)
+	(generator "kicadgen_tool")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "TRACO Power TEL 8 series through-hole DC/DC converter, 6-pin package; hole or land estimated on pads 1, 16, 7, 10, 8, 9: verify against the drawing")
+	(tags "TRACO TEL8 DC-DC converter THT")
+	(property "Reference" "REF**"
+		(at 0 -7.88)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "849d3c5b-56e2-4395-97da-c652f02b30d5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "TEL_87-2411WI"
+		(at 0 7.92)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "48db30a8-dd51-496f-a2b1-8fa627ac8549")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "~"
+		(at 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "7f5a23ad-b89e-4199-8679-a0c6234df56a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "TRACO Power TEL 8 series through-hole DC/DC converter, 6-pin package; hole or land estimated on pads 1, 16, 7, 10, 8, 9: verify against the drawing"
+		(at 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9989cf1d-eba2-4b7f-8d4e-11f260cd0399")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_rect
+		(start -12.01 -6.96)
+		(end 12.01 6.96)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "7760c12c-d3d2-428b-b464-3856fe88f256")
+	)
+	(fp_rect
+		(start -11.9 -6.85)
+		(end 11.9 6.85)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "41fd619d-054f-4527-8469-60b984e9e205")
+	)
+	(fp_circle
+		(center 10.286113 -5.871174)
+		(end 10.536113 -5.871174)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "71bcfe1e-97c2-481a-9fa0-bd3af605ce01")
+	)
+	(fp_rect
+		(start -12.15 -7.1)
+		(end 12.15 7.1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "e62ec6be-5e23-4f87-a756-e0558d56b3e0")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0)
+		(layer "F.Fab")
+		(uuid "5045b7d0-1ce1-44c7-bb10-32ecd1c0c724")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole circle
+		(at 8.9 -5.08)
+		(size 1.55 1.55)
+		(drill 0.75)
+		(layers "*.Cu" "*.Mask")
+		(uuid "34e594b8-3cdb-490d-afd2-5b42a46c0c19")
+	)
+	(pad "16" thru_hole circle
+		(at 8.9 5.08)
+		(size 1.55 1.55)
+		(drill 0.75)
+		(layers "*.Cu" "*.Mask")
+		(uuid "985303d0-977e-4877-8d7f-2cb6cdf68912")
+	)
+	(pad "7" thru_hole circle
+		(at -6.34 -5.08)
+		(size 1.55 1.55)
+		(drill 0.75)
+		(layers "*.Cu" "*.Mask")
+		(uuid "e84e8da3-da38-4072-a89f-87e57db1ef58")
+	)
+	(pad "10" thru_hole circle
+		(at -6.34 5.08)
+		(size 1.55 1.55)
+		(drill 0.75)
+		(layers "*.Cu" "*.Mask")
+		(uuid "b6e663da-6a94-4034-95a3-2dd184b6149b")
+	)
+	(pad "8" thru_hole circle
+		(at -8.88 -5.08)
+		(size 1.55 1.55)
+		(drill 0.75)
+		(layers "*.Cu" "*.Mask")
+		(uuid "d0858c7a-36da-420e-9f45-d7ed28e17307")
+	)
+	(pad "9" thru_hole circle
+		(at -8.88 5.08)
+		(size 1.55 1.55)
+		(drill 0.75)
+		(layers "*.Cu" "*.Mask")
+		(uuid "3ec686e8-e4bf-4de7-b39f-9d05db8e9738")
+	)
+	(model "${KIPRJMOD}/KiCadGen.3dshapes/TEL_87-2411WI.step"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+)

@@ -1,0 +1,154 @@
+(footprint "VE12H-K"
+	(version 20260206)
+	(generator "kicadgen_tool")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Takamisawa VE-type single-pole changeover through-hole relay, five terminals; hole or land estimated on pads 1, 2, 4, 5, 3: verify against the drawing")
+	(tags "relay SPDT THT Takamisawa VE")
+	(property "Reference" "REF**"
+		(at 0.05 -6.31)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "19da0d82-e9c0-47ec-8cb6-da0edf835e7b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "VE12H-K"
+		(at 0.05 6.29)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "0f49a3cb-afac-4c19-bee9-2590baeb534a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "~"
+		(at 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "86b90440-dfdb-4980-8a8f-f8cd0b2f8063")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Takamisawa VE-type single-pole changeover through-hole relay, five terminals; hole or land estimated on pads 1, 2, 4, 5, 3: verify against the drawing"
+		(at 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "3729f9c7-062a-4f32-8038-039988b75909")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_rect
+		(start -10.36 -5.36)
+		(end 10.36 5.36)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "9ec1c512-dfa1-4480-b91f-a96e8b85f62d")
+	)
+	(fp_rect
+		(start -10.25 -5.25)
+		(end 10.25 5.25)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "9628e6a1-53ea-4e10-860e-7ae73d228a13")
+	)
+	(fp_circle
+		(center 7.991425 -4.794855)
+		(end 8.241425 -4.794855)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "14ddc73d-ece4-49b5-a4a4-7c2498e1daff")
+	)
+	(fp_rect
+		(start -10.5 -5.5)
+		(end 10.5 5.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "905a5b56-4c95-4493-a3eb-25daf9dc3a0f")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0)
+		(layer "F.Fab")
+		(uuid "1adefd94-35f6-439c-afdd-5c2c754318a5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole circle
+		(at 6.35 -3.81)
+		(size 2 2)
+		(drill 1.2)
+		(layers "*.Cu" "*.Mask")
+		(uuid "0655b7dd-7e13-4ec4-9731-c519f81a27aa")
+	)
+	(pad "2" thru_hole circle
+		(at -8.89 -3.81)
+		(size 1.8 1.8)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(uuid "23f73fbf-6559-447e-80ef-f948bba310d0")
+	)
+	(pad "4" thru_hole circle
+		(at 8.89 3.81)
+		(size 2 2)
+		(drill 1.2)
+		(layers "*.Cu" "*.Mask")
+		(uuid "60225066-c740-49f8-9bfd-2c884ab9d326")
+	)
+	(pad "5" thru_hole circle
+		(at 3.81 1.27)
+		(size 2 2)
+		(drill 1.2)
+		(layers "*.Cu" "*.Mask")
+		(uuid "db0fc427-8a4d-45e1-a350-00ba416e5b5b")
+	)
+	(pad "3" thru_hole circle
+		(at -8.89 3.81)
+		(size 1.8 1.8)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(uuid "4658b06f-ca54-4769-9f96-d60b8d08951e")
+	)
+	(model "${KIPRJMOD}/KiCadGen.3dshapes/VE12H-K.step"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+)
