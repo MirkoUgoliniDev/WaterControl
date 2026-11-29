@@ -256,6 +256,10 @@ Modello U1 adattato, modulo RF semplificato: misure e ingombro antenna/cavo da v
   L'impronta generata da KiCadGen aveva fori da 0,5 mm: se la si rigenera da KiCadGen la modifica va rifatta.
   Pad da 1,5 mm e non 1,7 mm perché `RELAY_K1`/`RELAY_K2` corrono su B.Cu lungo la fila alta di U1.
 - **PS1**: fori lasciati a 0,75 mm (scelta di Mirko).
+- **PS1, datasheet Traco ("Avoid routing PCB traces under the converter")**, 2026-11-30: sul lato superiore sotto il corpo
+  restano solo i sei pad. Le piste `+12V` e `GNDPWR` verso i pin 16 e 1 sono passate su B.Cu, la pista `GND` verso il pin 10
+  scende su B.Cu con un via in (64,27;65,50), e l'area regola `PS1_no_copper_on_top_under_converter` (F.Cu) vieta piste e
+  riempimento sotto il corpo. Sul lato inferiore i piani restano, separati dalla barriera `PS1_TEL8_isolation_barrier`.
 - Verifica firmware ↔ PCB del 2026-11-29: GPIO 5/6/7/8/15/17/18/38 coincidono con `main.cpp`;
   relè attivi alti, feedback attivi bassi, `settle_ms` 20 ms contro 10 ms di attrazione del VE-12H-K.
 

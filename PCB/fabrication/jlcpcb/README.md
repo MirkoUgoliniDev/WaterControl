@@ -1,6 +1,6 @@
 # WaterControl PCB v0.1 — file di produzione per JLCPCB (solo PCB)
 
-Generati il 2026-11-29 da `PCB/WaterControl-PCB.kicad_pcb` con `kicad-cli` (KiCad 10.0.8).
+Generati il 2026-11-30 da `PCB/WaterControl-PCB.kicad_pcb` con `kicad-cli` (KiCad 10.0.8).
 Prima dell'esportazione: ERC 0, DRC 0 violazioni, 0 collegamenti mancanti, parità schema/PCB 0.
 
 ## Cosa caricare
@@ -16,7 +16,7 @@ Lo zip contiene 9 Gerber (RS-274X, estensioni Protel, senza attributi X2) e 2 fi
 | `WaterControl-PCB-F_Silkscreen.gto` / `-B_Silkscreen.gbo` | serigrafia (già ritagliata sulle aperture della mask) |
 | `WaterControl-PCB-F_Paste.gtp` / `-B_Paste.gbp` | pasta saldante: serve solo per uno stencil, c'è un solo componente SMD (D4) |
 | `WaterControl-PCB-Edge_Cuts.gm1` | contorno 140 x 85 mm, angoli raggiati R 3 mm |
-| `WaterControl-PCB-PTH.drl` | 215 fori metallizzati (200 pad + 15 via) |
+| `WaterControl-PCB-PTH.drl` | 216 fori metallizzati (200 pad + 16 via) |
 | `WaterControl-PCB-NPTH.drl` | 4 fori non metallizzati (2 x 2,7 mm portafusibili, 4 mm passacavo, 8,5 mm antenna) |
 
 `drill-maps/` contiene le mappe di foratura in PDF, solo per consultazione: non vanno caricate.
@@ -69,6 +69,7 @@ Lo zip contiene 9 Gerber (RS-274X, estensioni Protel, senza attributi X2) e 2 fi
 - **U1**: fori da 1,0 mm e pad da 1,5 mm, per strip a passo 2,54 mm (la devkit si inserisce su strip femmina
   o si salda passante). L'impronta KiCadGen originale aveva fori da 0,5 mm, troppo stretti per le strip.
 - **PS1**: fori da 0,75 mm per terminali da 0,5 mm (scelta confermata; il gioco è ridotto).
+  Come chiede il datasheet Traco, sul lato componenti sotto il convertitore non c'è rame: solo i sei pad.
 - **K1/K2 VE-12H-K**: serie fuori produzione dal 2020, verificare la reperibilità dei relè prima di ordinare le schede.
 - **Antenna**: foro da 8,5 mm provvisorio, da confrontare con il connettore reale.
 - La scheda è un prototipo non certificato: collaudare al banco prima dell'installazione.

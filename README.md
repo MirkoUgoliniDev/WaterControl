@@ -209,7 +209,7 @@ The two filled areas are **two different grounds**, never joined:
 The pours keep **2 mm** from each other, from the valve side and from the plated mounting holes, so a
 metal enclosure and its screws cannot bridge the two grounds. There is no copper under the optocouplers
 between their pin rows, none under PS1's isolation barrier, and none on the valve side or on the isolated
-RS485 side. On the top layer the `GND` pour also stays clear of the 12 V bus that crosses the logic area
+RS485 side. Following the Traco datasheet, the top layer has no copper at all under PS1 (pads only). On the top layer the `GND` pour also stays clear of the 12 V bus that crosses the logic area
 on the bottom layer. Through-hole pads and vias have teardrops.
 
 | Property | Value |

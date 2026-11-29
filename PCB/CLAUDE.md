@@ -73,6 +73,7 @@ dopo un'installazione spostare i file in `libraries/` e correggere tabelle e per
 File per JLCPCB (solo PCB) in `fabrication/jlcpcb/`, da rigenerare dopo ogni modifica al PCB.
 U1: fori 1,0 mm e pad 1,5 mm modificati a mano rispetto a KiCadGen (0,5 mm): non sovrascrivere l'impronta
 `libraries/KiCadGen.pretty/ESP32-S3-DEVKIT-NXRX.kicad_mod` senza rifare la modifica. PS1: fori 0,75 mm confermati da Mirko.
+PS1: nessun rame su F.Cu sotto il corpo (datasheet Traco); area regola `PS1_no_copper_on_top_under_converter`, non rimuoverla.
 
 ## Relè K1/K2
 
