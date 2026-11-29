@@ -12,7 +12,15 @@ leak protection and native Home Assistant integration over MQTT. Firmware and PC
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-MQTT%20discovery-41BDF5?logo=homeassistant&logoColor=white)
 ![Status](https://img.shields.io/badge/status-prototype%20v0.1-orange)
 
+[What it does](#what-it-does) · [Hardware](#hardware) · [Firmware](#firmware) · [Home Assistant](#home-assistant-integration) · [Getting started](#getting-started)
+
 <img src="Docs/images/pcb-3d.png" alt="WaterControl PCB, 3D render" width="820">
+
+| 🔧 Hardware | 💻 Firmware | 🏠 Integration |
+|:-:|:-:|:-:|
+| 140 × 85 mm, 2-layer PCB | ESP-IDF 6.1, C++ with RAII | Home Assistant over MQTT discovery |
+| ESP32-S3 with 16 MB flash, 8 MB PSRAM | meter, valve and leak guard run offline | valve, sensors, alarms, firmware update |
+| four isolated electrical domains | OTA with A/B slots and rollback | Wi-Fi setup from a local web portal |
 
 </div>
 
@@ -736,8 +744,8 @@ Regenerate the README images:
 
 ```powershell
 $k = "C:\Program Files\KiCad\10.0\bin\kicad-cli.exe"
-& $k pcb render --side top --quality high -o Docs\images\pcb-top.png PCB\WaterControl-PCB.kicad_pcb
-& $k pcb render --side bottom --quality high -o Docs\images\pcb-bottom.png PCB\WaterControl-PCB.kicad_pcb
+& $k pcb render --side top --quality high --width 1800 --height 1200 --zoom 1.4 -o Docs\images\pcb-top.png PCB\WaterControl-PCB.kicad_pcb
+& $k pcb render --side bottom --quality high --width 1800 --height 1200 --zoom 1.4 -o Docs\images\pcb-bottom.png PCB\WaterControl-PCB.kicad_pcb
 & $k pcb export svg --mode-single --layers "F.Cu,B.Cu,F.Silkscreen,Edge.Cuts" --page-size-mode 2 --exclude-drawing-sheet -o Docs\images\pcb-layout.svg PCB\WaterControl-PCB.kicad_pcb
 & $k sch export svg -o Docs\images\schematic PCB\WaterControl-PCB.kicad_sch
 ```
