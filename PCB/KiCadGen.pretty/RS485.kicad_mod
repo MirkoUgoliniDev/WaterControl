@@ -1,0 +1,282 @@
+(footprint "RS485"
+	(version 20260206)
+	(generator "kicadgen_tool")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "RS485-to-TTL converter module on a PCB with combined edge half-holes and adjacent plated through-holes; left side: half-hole centre 0.61mm from the edge, pad length 3.60mm, half-hole 1.60mm (reduced to fit the pad), drill 1.60mm (reduced to leave an annular ring), annular ring 2.00mm (enlarged around the drill), through-hole centre 2.41mm from the edge (smallest that fits) assumed, not measured (estimate); right side: half-hole centre 0.43mm from the edge, pad length 3.60mm, half-hole 1.13mm (reduced to fit the pad), drill 1.13mm (reduced to leave an annular ring), annular ring 1.53mm (reduced to fit the pad), through-hole centre 1.76mm from the edge (smallest that fits) assumed, not measured (estimate); every side: pad overhang 1.40mm beyond the edge assumed, not measured (estimate) SMD type on purpose despite the drilled pads: the module is placed and reflow-soldered, the holes take no pins.")
+	(tags "RS485 TTL converter module castellated half-hole through-hole")
+	(property "Reference" "REF**"
+		(at -1.696 -11.176)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "ddc96c35-74b1-4128-8969-bf113f0882ec")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left bottom)
+		)
+	)
+	(property "Value" "RS485"
+		(at 0 8.72)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "3d5bdb94-7e87-45a1-a851-ff4f92a0dd94")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "~"
+		(at 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2393eae4-93aa-41f8-9515-78b2d726e968")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "RS485-to-TTL converter module on a PCB with combined edge half-holes and adjacent plated through-holes; left side: half-hole centre 0.61mm from the edge, pad length 3.60mm, half-hole 1.60mm (reduced to fit the pad), drill 1.60mm (reduced to leave an annular ring), annular ring 2.00mm (enlarged around the drill), through-hole centre 2.41mm from the edge (smallest that fits) assumed, not measured (estimate); right side: half-hole centre 0.43mm from the edge, pad length 3.60mm, half-hole 1.13mm (reduced to fit the pad), drill 1.13mm (reduced to leave an annular ring), annular ring 1.53mm (reduced to fit the pad), through-hole centre 1.76mm from the edge (smallest that fits) assumed, not measured (estimate); every side: pad overhang 1.40mm beyond the edge assumed, not measured (estimate) SMD type on purpose despite the drilled pads: the module is placed and reflow-soldered, the holes take no pins."
+		(at 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "c00cf1fe-bf41-4597-8f24-81946f118b49")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -21.51 -7.71)
+		(end 21.51 -7.71)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "44a76d5e-55d0-4544-afb5-2956aeaaad13")
+	)
+	(fp_line
+		(start 21.51 -7.71)
+		(end 21.51 -4.835)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "7c627ecf-1146-4bb0-be14-02ff4c76e2c1")
+	)
+	(fp_line
+		(start 21.51 -2.785)
+		(end 21.51 -2.295)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "99471095-204c-4cd7-a4bf-706c65d1495c")
+	)
+	(fp_line
+		(start 21.51 -0.245)
+		(end 21.51 0.245)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "1a61cc30-fb4d-4a63-95f4-8fac6644b819")
+	)
+	(fp_line
+		(start 21.51 2.295)
+		(end 21.51 2.785)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "b2d2683c-b9ad-4ba4-94a0-665a67bcf7c5")
+	)
+	(fp_line
+		(start 21.51 4.835)
+		(end 21.51 7.71)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "b424086d-7745-4f21-af05-ed57d0ee06d0")
+	)
+	(fp_line
+		(start 21.51 7.71)
+		(end -21.51 7.71)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "ff9d26ea-4a8d-4890-b0c0-0f99ba63bf03")
+	)
+	(fp_line
+		(start -21.51 7.71)
+		(end -21.51 6.34)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "b902a01e-6a4c-4f45-967d-5fe81061fb96")
+	)
+	(fp_line
+		(start -21.51 3.82)
+		(end -21.51 1.26)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "315f6874-1e0b-4afc-8488-36027d32c30b")
+	)
+	(fp_line
+		(start -21.51 -1.26)
+		(end -21.51 -3.82)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "0f902ca9-3e2b-46a2-a323-b7a3d7a6070d")
+	)
+	(fp_line
+		(start -21.51 -6.34)
+		(end -21.51 -7.71)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "e0fcbdf8-237c-446a-819c-135022f2ae12")
+	)
+	(fp_rect
+		(start -21.4 -7.6)
+		(end 21.4 7.6)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "347f66f5-a219-4d82-bab8-0ba308128020")
+	)
+	(fp_rect
+		(start -23.05 -7.85)
+		(end 23.05 7.85)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "71807630-bb26-4dcf-aa1e-a0894a309c97")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0)
+		(layer "F.Fab")
+		(uuid "6b3398b7-ccdb-4751-af96-a5c73a916da2")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_circle
+		(center -21 -6.68)
+		(end -20.75 -6.68)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "1cf05c18-cfb9-4cfb-8f43-b14c61d0331b")
+	)
+	(pad "1" thru_hole oval
+		(at -18.992 -5.08)
+		(size 4.808 2)
+		(drill 1.6
+			(offset -1.404 0)
+		)
+		(layers "*.Cu" "*.Mask" "F.Paste")
+		(uuid "06a0e8ae-7ab7-40ad-ac16-323c7f6413e2")
+	)
+	(pad "2" thru_hole oval
+		(at -18.992 0)
+		(size 4.808 2)
+		(drill 1.6
+			(offset -1.404 0)
+		)
+		(layers "*.Cu" "*.Mask" "F.Paste")
+		(uuid "67cb4038-f36f-462b-afe8-bc389fb54a79")
+	)
+	(pad "3" thru_hole oval
+		(at -18.992 5.08)
+		(size 4.808 2)
+		(drill 1.6
+			(offset -1.404 0)
+		)
+		(layers "*.Cu" "*.Mask" "F.Paste")
+		(uuid "6cec5680-32cc-408d-b7bf-9f4600138e02")
+	)
+	(pad "7" thru_hole oval
+		(at 19.641 -3.81)
+		(size 3.924 1.53)
+		(drill 1.13
+			(offset 1.197 0)
+		)
+		(layers "*.Cu" "*.Mask" "F.Paste")
+		(uuid "ae510b4b-8e4b-4ef8-9b3e-2200dbcd50b9")
+	)
+	(pad "6" thru_hole oval
+		(at 19.641 -1.27)
+		(size 3.924 1.53)
+		(drill 1.13
+			(offset 1.197 0)
+		)
+		(layers "*.Cu" "*.Mask" "F.Paste")
+		(uuid "83f4206d-44c0-4f85-b468-5f53e4dbcc20")
+	)
+	(pad "5" thru_hole oval
+		(at 19.641 1.27)
+		(size 3.924 1.53)
+		(drill 1.13
+			(offset 1.197 0)
+		)
+		(layers "*.Cu" "*.Mask" "F.Paste")
+		(uuid "d0f24267-8983-42d5-8084-ae0cf0c43e3b")
+	)
+	(pad "4" thru_hole oval
+		(at 19.641 3.81)
+		(size 3.924 1.53)
+		(drill 1.13
+			(offset 1.197 0)
+		)
+		(layers "*.Cu" "*.Mask" "F.Paste")
+		(uuid "d409a4b7-62e4-4c5a-a651-6b23380f0121")
+	)
+	(model "${KIPRJMOD}/KiCadGen.3dshapes/RS485.step"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+)
