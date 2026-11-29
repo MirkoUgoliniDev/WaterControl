@@ -151,6 +151,7 @@ WaterControl/
 │   ├── WaterControl-PCB.*    root schematic, PCB, project, design rules
 │   ├── MCU / Power / RS485 / Control .kicad_sch   hierarchical sheets
 │   ├── libraries/            KiCadGen symbols/footprints/3D + WaterControl.pretty
+│   ├── fabrication/jlcpcb/   Gerber + drill files and order notes for JLCPCB (bare PCB)
 │   └── tools/                Python scripts that built the first revisions (historical, see note below)
 ├── Docs/
 │   └── images/               3D renders, copper views and schematic exports used by this README
@@ -225,7 +226,7 @@ on the bottom layer. Through-hole pads and vias have teardrops.
 
 | Ref | Part | Role |
 |---|---|---|
-| U1 | **Waveshare ESP32-S3-DEV-KIT-N16R8-U** (SKU 34549) — WROOM-1U-N16R8, 16 MB Flash QSPI, 8 MB PSRAM Octal, external antenna | controller, plugs in as a complete dev-kit; KiCad part `KiCadGen:ESP32-S3-DEVKIT-NXRX` (pads 23–44 = P1, 1–22 = P2 reversed) |
+| U1 | **Waveshare ESP32-S3-DEV-KIT-N16R8-U** (SKU 34549) — WROOM-1U-N16R8, 16 MB Flash QSPI, 8 MB PSRAM Octal, external antenna | controller, plugs in as a complete dev-kit on 2.54 mm headers (1.0 mm holes); KiCad part `KiCadGen:ESP32-S3-DEVKIT-NXRX` (pads 23–44 = P1, 1–22 = P2 reversed) |
 | U2 | **Waveshare TTL TO RS485 (C)** | galvanically isolated RS485 transceiver, automatic direction control; KiCad part `KiCadGen:RS485` (1 PE, 2 B-, 3 A+, 4 V, 5 T, 6 R, 7 G) |
 | PS1 | **Traco TEL 8-2411WI** | isolated DC/DC 9–36 V → 5 V / 1.6 A, 1500 VDC; KiCad part `KiCadGen:TEL_87-2411WI` |
 | U3 | ULN2003A | relay coil driver on the **12 V side** (`+12V` / `GNDPWR`), internal flyback diodes (COM → +12 V) |
@@ -738,6 +739,8 @@ cd PCB
 ```
 
 After moving tracks, refill the ground pours (key **B** in the PCB editor) before running the DRC.
+Ready-to-upload fabrication files for JLCPCB (bare PCB) and the order parameters are in
+[`PCB/fabrication/jlcpcb`](PCB/fabrication/jlcpcb/README.md); regenerate them after any PCB change.
 The project libraries (symbols, footprints, 3D models) are in `PCB/libraries/`.
 
 Regenerate the README images:

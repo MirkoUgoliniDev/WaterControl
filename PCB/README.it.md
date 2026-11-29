@@ -248,6 +248,17 @@ Modello U1 adattato, modulo RF semplificato: misure e ingombro antenna/cavo da v
   (totale 2052 mm e 15 via, prima 2112 mm e 18 via).
 - Dopo ogni modifica alle piste: riempire le zone (B) e rilanciare il DRC.
 
+## File di produzione (2026-11-29)
+
+- `fabrication/jlcpcb/`: zip con Gerber e forature per JLCPCB (solo PCB) e `README.md` con i parametri d'ordine.
+  Vanno rigenerati dopo ogni modifica al PCB (comandi nel README della cartella).
+- **U1**: fori portati a 1,0 mm e pad a 1,5 mm (impronta di libreria e scheda) per le strip a passo 2,54 mm.
+  L'impronta generata da KiCadGen aveva fori da 0,5 mm: se la si rigenera da KiCadGen la modifica va rifatta.
+  Pad da 1,5 mm e non 1,7 mm perché `RELAY_K1`/`RELAY_K2` corrono su B.Cu lungo la fila alta di U1.
+- **PS1**: fori lasciati a 0,75 mm (scelta di Mirko).
+- Verifica firmware ↔ PCB del 2026-11-29: GPIO 5/6/7/8/15/17/18/38 coincidono con `main.cpp`;
+  relè attivi alti, feedback attivi bassi, `settle_ms` 20 ms contro 10 ms di attrazione del VE-12H-K.
+
 ## Come proseguire
 
 1. Aprire `WaterControl-PCB.kicad_pro`. La libreria di progetto `KiCadGen` compare già nei selettori.

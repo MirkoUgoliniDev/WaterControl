@@ -92,7 +92,7 @@ struct ValveConfig {
     gpio_num_t aux_gpio = GPIO_NUM_NC;     // micro ausiliario (GPIO_NUM_NC se non cablato)
     gpio_num_t aux_complement_gpio = GPIO_NUM_NC; // secondo opto, GPIO8 sulla N16R8-U
 
-    bool relay_active_high = true;  // alto all'ingresso ULN2003 = bobina eccitata
+    bool relay_active_high = true;  // GPIO alto = LED del PC817 acceso = ULN2003 in conduzione = bobina eccitata
     bool aux_active_high = false;   // false: optoisolatore che tira il pin a massa
 
     // --- tempi (default per Caleffi 644248, manovra 10 s) ---

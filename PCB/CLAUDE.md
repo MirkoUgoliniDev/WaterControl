@@ -68,6 +68,12 @@ Tutte in `PCB/libraries/`: `KiCadGen.kicad_sym`, `KiCadGen.pretty`, `KiCadGen.3d
 Tabelle e modelli 3D usano `${KIPRJMOD}/libraries/...`. KiCadGen "Installa nel progetto" scrive nella radice di `PCB/`:
 dopo un'installazione spostare i file in `libraries/` e correggere tabelle e percorsi `(model ...)`.
 
+## Produzione
+
+File per JLCPCB (solo PCB) in `fabrication/jlcpcb/`, da rigenerare dopo ogni modifica al PCB.
+U1: fori 1,0 mm e pad 1,5 mm modificati a mano rispetto a KiCadGen (0,5 mm): non sovrascrivere l'impronta
+`libraries/KiCadGen.pretty/ESP32-S3-DEVKIT-NXRX.kicad_mod` senza rifare la modifica. PS1: fori 0,75 mm confermati da Mirko.
+
 ## Relè K1/K2
 
 Dal 2026-11-29 K1/K2 sono `KiCadGen:VE12H-K` (Fujitsu/Takamisawa VE-12H-K, bobina 12 V DC 400 ohm).
