@@ -72,6 +72,25 @@ WaterControl sits next to the main water meter and keeps watch over the domestic
 
 ## System overview
 
+<p align="center">
+  <img src="Docs/images/system-installation.svg" alt="Typical installation: manual stop valve, Panda water meter, Caleffi motorised valve and the WaterControl controller with its wiring" width="100%">
+</p>
+
+The meter and the motorised valve sit on the main water pipe, downstream of a manual stop valve.
+The WaterControl box reads the meter over RS485 (J2, which also powers the meter with 12 V) and
+reports to Home Assistant over Wi-Fi/MQTT. The electronics run from a 12 V DC supply (J1).
+
+The **motorised valve is powered and driven at 24 V AC** (orange in the drawing), from its own
+230 V → 24 V AC transformer:
+
+| Step | Path |
+|---|---|
+| Supply | transformer 24 V AC → **J3** → fuse **F1** T 500 mA → MOVs RV1/RV2 |
+| Drive | **K2** enables the motor, **K1** selects OPEN or CLOSE → **J4** (common / OPEN / CLOSE) → valve |
+| Position | the valve's micro-switch switches the same 24 V AC back on **J5** → optocouplers U4/U5 → GPIO7/8 |
+
+This 24 V AC circuit is galvanically separate from the 12 V input and from the 5 V / 3.3 V logic.
+
 ```mermaid
 flowchart LR
     subgraph HOME["🏠 Home network"]
