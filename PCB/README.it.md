@@ -13,6 +13,9 @@ Schema aggiornato il 2026-09-10 per Waveshare N16R8-U. Firmware già configurato
 (`+12V`/`GNDPWR`) e comandato dai GPIO tramite i PC817 U6/U7 (R7/R8 680 Ω), C10 100 nF/50 V su U3; PS1 con
 simbolo e impronta KiCadGen (stessi pad). Piste delle reti valvola rifatte con Freerouting rispettando le regole
 di isolamento del `.kicad_dru`. ERC, DRC, connessioni mancanti e parità ancora a zero.
+**Finitura del 2026-11-29**: piani di massa separati `GND` (lato logica) e `GNDPWR` (ingresso 12 V) su F.Cu e B.Cu,
+teardrop su pad passanti e via, angoli della scheda raggiati R 3 mm, serigrafia con sole sigle da 0,9 mm
+(valori nascosti, restano su F.Fab). Dettagli nella sezione "Piani di massa e finitura".
 
 ## Struttura — fogli gerarchici
 
@@ -160,7 +163,7 @@ pad, fori, piste e courtyard invariati. La vecchia misura 24,1 x 14,0 x 8,5 mm a
 ## Scheda e sbroglio corrente: revisione API conclusa
 
 Contorno **140 x 85 mm**, da (10,10) a (150,95). Ingresso a sinistra, I/O a destra,
-USB ESP32 accessibile sul bordo sinistro. Nessun piano di massa; keepout conservati.
+USB ESP32 accessibile sul bordo sinistro. Dal 2026-11-29 ci sono i piani `GND` e `GNDPWR` (vedi sotto); keepout conservati.
 
 - PS1 TEL 8-2411WI con origine (46,11;78,58), ruotato 90 gradi, centro corpo (55;73,5): ingresso a sinistra, uscita a destra.
 - D4 a (27,73), C6 a (34,84), C7 a (35,73), C9 a (74,68): gruppo riposizionato
@@ -227,6 +230,23 @@ Modello U1 adattato, modulo RF semplificato: misure e ingombro antenna/cavo da v
   `python tools/make_box_step.py OUT.step NOME X0 Y0 Z0 X1 Y1 Z1` (quote dal datasheet, coordinate del
   modello 3D: Y invertita rispetto al footprint) e **dirlo all'utente**: è un ingombro, non il modello reale.
 - Ogni modifica: ERC, DRC con `--schematic-parity`, render `pcb render` per il controllo visivo.
+
+## Piani di massa e finitura (2026-11-29)
+
+- Zone `GND_top`/`GND_bottom` (rete `GND`) sul lato logica e `GNDPWR_top`/`GNDPWR_bottom` (rete `GNDPWR`) sull'ingresso 12 V.
+  Distanza zona 0,3 mm, spessore minimo 0,25 mm, collegamento ai pad con scarichi termici (0,4 mm / razze 0,5 mm),
+  isole senza pad rimosse. Nessun piano sul lato valvola né sul lato RS485 isolato.
+- Le distanze fra domini vengono dal `.kicad_dru`: 2 mm fra `GND` e `GNDPWR` e verso il lato valvola.
+  Due regole nuove tengono `GND` e `GNDPWR` a 2 mm dai fori di fissaggio metallizzati H1..H4
+  (`Isolation Mechanical / LogicPower` e `/ Primary12V`): con un contenitore metallico le viti non avvicinano i due lati.
+- Niente rame sotto i fotoaccoppiatori fra le due file di pin (U4/U5: `GND` fino a y 65; U6/U7: `GND` fino a x 97,8).
+- Area regola `Bus12V_no_GND_pour_on_top` su F.Cu: segue il bus `+12V`/`GNDPWR` che corre su B.Cu dentro la zona logica,
+  così il piano `GND` superiore non lo copre. Le piste possono attraversarla. Se si sposta il bus va rigenerata.
+- Teardrop abilitati su 215 pad passanti e via; KiCad li ricalcola con il riempimento delle zone (tasto B).
+- Contorno 140 x 85 mm con angoli raggiati R 3 mm.
+- Piste: `RELAY_K1`/`RELAY_K2`, feedback, `+3V3`, `UART_RX` e reti valvola rifatte con Freerouting
+  (totale 2052 mm e 15 via, prima 2112 mm e 18 via).
+- Dopo ogni modifica alle piste: riempire le zone (B) e rilanciare il DRC.
 
 ## Come proseguire
 

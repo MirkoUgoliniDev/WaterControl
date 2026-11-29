@@ -173,10 +173,10 @@ Each sub-project keeps its own detailed documentation:
 
 | Property | Value |
 |---|---|
-| Size | **140 × 85 mm**, 2 layers, 4 × M3 plated mounting holes |
+| Size | **140 × 85 mm**, 2 layers, corners rounded R 3 mm, 4 × M3 plated mounting holes |
 | Layout | power input on the **left**, all field I/O on the **right**, ESP32 USB-C reachable from the left edge |
-| Track widths | signals 0.40 mm · 3V3 0.50 mm · power 1.00 mm · vias 0.8/0.4 mm |
-| Ground strategy | no copper pour yet; `GND`, `GNDPWR`, `PE` and the valve side are kept separate |
+| Track widths | signals 0.40 mm · 3V3 0.50 mm · power 1.00 mm · vias 0.8/0.4 mm · teardrops on through-hole pads and vias |
+| Ground strategy | two separate copper pours on both layers: `GND` (logic side) and `GNDPWR` (12 V input side), 2 mm apart; no pour on the valve side, under the optocouplers, under PS1's barrier or within 2 mm of the mounting holes. `PE` and the valve side stay separate |
 | Extra holes | Ø 8.5 mm for the external Wi-Fi antenna (provisional), Ø 4 mm cable pass-through |
 | Verification | ERC 0 · DRC 0 · unconnected 0 · schematic/PCB parity 0 · **no DRC exclusions** |
 | 3D models | 40/40 physical parts (U1, U2, PS1, K1, K2 from the project library `KiCadGen`) |

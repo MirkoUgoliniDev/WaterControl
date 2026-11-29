@@ -25,3 +25,5 @@
 (rule "Isolation Primary12V / RS485" (condition "(A.NetClass == 'Primary12V' && B.NetClass == 'RS485') || (A.NetClass == 'RS485' && B.NetClass == 'Primary12V')") (constraint clearance (min 1.5mm)))
 (rule "Isolation ValvePower / RS485" (condition "(A.NetClass == 'ValvePower' && B.NetClass == 'RS485') || (A.NetClass == 'RS485' && B.NetClass == 'ValvePower')") (constraint clearance (min 2.0mm)))
 (rule "Isolation ValveFeedback / RS485" (condition "(A.NetClass == 'ValveFeedback' && B.NetClass == 'RS485') || (A.NetClass == 'RS485' && B.NetClass == 'ValveFeedback')") (constraint clearance (min 2.0mm)))
+(rule "Isolation Mechanical / LogicPower" (condition "(A.NetClass == 'Mechanical' && B.NetClass == 'LogicPower') || (A.NetClass == 'LogicPower' && B.NetClass == 'Mechanical')") (constraint clearance (min 2.0mm)))
+(rule "Isolation Mechanical / Primary12V" (condition "(A.NetClass == 'Mechanical' && B.NetClass == 'Primary12V') || (A.NetClass == 'Primary12V' && B.NetClass == 'Mechanical')") (constraint clearance (min 2.0mm)))

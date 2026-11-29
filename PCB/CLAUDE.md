@@ -18,7 +18,12 @@ e contatore a destra; garantire l'accessibilita USB dell'ESP32.
 - Blocco relè (2026-11-29): U6/U7 PC817 a (96,2;35,35)/(96,2;41), R7/R8 a (84;35,35)/(84;41) passo 7,62,
   U3 ULN2003A a (108,7;40,54) 0 gradi sul lato 12 V, C10 a (115,7;61,5), K1/K2 VE12H-K a (127,88;40,5)/(127,88;57,5).
   Courtyard di U3, K1/K2 e morsetti J a contatto: non avvicinare. Isolamento 2 mm fra domini dal `.kicad_dru`.
-- Nessun piano di massa per il momento. Conservare keepout U1/U2/H5/PS1. H5 keepout centrato sul foro effettivo.
+- Piani di massa dal 2026-11-29 (richiesti da Mirko): `GND` lato logica e `GNDPWR` ingresso 12 V, su F.Cu e B.Cu, separati 2 mm.
+  Nessun piano su lato valvola e lato RS485 isolato, sotto i fotoaccoppiatori, a meno di 2 mm dai fori H1..H4.
+  Area regola `Bus12V_no_GND_pour_on_top` (F.Cu) sopra il bus 12 V che corre su B.Cu. Teardrop su pad passanti e via.
+  Angoli scheda R 3 mm. Dopo modifiche alle piste: riempire le zone e rifare il DRC (`kicad-cli pcb drc --refill-zones --save-board`).
+- Serigrafia: solo sigle da 0,9 mm, valori nascosti (restano su F.Fab).
+- Conservare keepout U1/U2/H5/PS1. H5 keepout centrato sul foro effettivo.
 - Segnali 0,40 mm, curve libere a 45 gradi. GND, GNDPWR, PE e lato valvola separati.
 - ERC, DRC, parita, non connessi ed esclusioni DRC a zero.
 - L'utente autorizza API/script senza mouse per completare rapidamente il lavoro.
