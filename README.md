@@ -186,7 +186,7 @@ Each sub-project keeps its own detailed documentation:
 | Ref | Part | Role |
 |---|---|---|
 | U1 | **Waveshare ESP32-S3-DEV-KIT-N16R8-U** (SKU 34549) — WROOM-1U-N16R8, 16 MB Flash QSPI, 8 MB PSRAM Octal, external antenna | controller, plugs in as a complete dev-kit; KiCad part `KiCadGen:ESP32-S3-DEVKIT-NXRX` (pads 23–44 = P1, 1–22 = P2 reversed) |
-| U2 | **Waveshare TTL TO RS485 (C)** | galvanically isolated RS485 transceiver, automatic direction control |
+| U2 | **Waveshare TTL TO RS485 (C)** | galvanically isolated RS485 transceiver, automatic direction control; KiCad part `KiCadGen:RS485` (1 PE, 2 B-, 3 A+, 4 V, 5 T, 6 R, 7 G) |
 | PS1 | **Traco TEL 8-2411WI** | isolated DC/DC 9–36 V → 5 V / 1.6 A, 1500 VDC |
 | U3 | ULN2003A | relay coil driver, internal flyback diodes (COM → +5 V) |
 | K1 | Omron **G5RL-1-E-HR-5VDC** (SPDT) | valve direction: NC = CLOSE, NO = OPEN |

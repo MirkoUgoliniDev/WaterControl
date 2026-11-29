@@ -55,7 +55,9 @@ raccordi superiori R2 mm approssimati e scritta TRACO. STEP/WRL locali
 
 ## Modello U2 RS485
 
-Modello STEP/WRL dettagliato da foto installato nella libreria CustomComponents originale.
+Dal 2026-11-29 U2 usa `KiCadGen:RS485` (simbolo, impronta forata e STEP della libreria di progetto
+`KiCadGen`); il keepout sotto il modulo e' la zona di scheda `RS485_U2_no_copper_under_module`.
+Storico (non piu' usato sul PCB): modello STEP/WRL dettagliato da foto nella libreria CustomComponents originale.
 Ingombro 42,8 x 15,2 x 4,75 mm; dettagli interni visivi approssimati.
 Sorgente progetto `tools/make_rs485_model.py`, helper `tools/cad_model_export.py`.
 Sorgente libreria `script/build_3dmodel.py`, helper `script/cad_model_export.py`.

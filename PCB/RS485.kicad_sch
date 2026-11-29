@@ -1,293 +1,48 @@
-(kicad_sch (version 20250114) (generator "eeschema") (generator_version "10.0")
+(kicad_sch (version 20251024) (generator "eeschema") (generator_version "10.0")
 (uuid "2c443bfb-7a42-43f7-aa0e-a0bcbebd27d8")
 (paper "A4")
 (title_block (title "WaterControl") (rev "0.1") (comment 1 "RS485 isolato") (comment 2 "Scheletro generato 2026-09-07 - da completare"))
 (lib_symbols
-(symbol "Waveshare_TTL_TO_RS485_C:Waveshare_TTL_TO_RS485_C"
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(duplicate_pin_numbers_are_jumpers no)
-		(property "Reference" "U"
-			(at -10.16 12.7 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Waveshare_TTL_TO_RS485_C"
-			(at -5.08 -12.7 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Waveshare_TTL_TO_RS485_C:Waveshare_TTL_TO_RS485_C"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.waveshare.com/wiki/TTL_TO_RS485_(C)"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Isolated TTL to RS485 module; copper keepout under body, verify physical fit before fabrication"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Waveshare"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "TTL TO RS485 (C)"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "SKU" "27479"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_keywords" "Waveshare RS485 TTL isolated transceiver module SP3485"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_fp_filters" "Waveshare?TTL?TO?RS485?C*"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(symbol "Waveshare_TTL_TO_RS485_C_0_1"
-			(rectangle
-				(start -20.32 7.62)
-				(end 20.32 -7.62)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type background)
-				)
-			)
-			(polyline
-				(pts
-					(xy 0 7.62) (xy 0 -7.62)
-				)
-				(stroke
-					(width 0.15)
-					(type dash)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(text "RS485 isolated"
-				(at -10.16 6.6 0)
-				(effects
-					(font
-						(size 1 1)
-					)
-				)
-			)
-			(text "TTL / power"
-				(at 10.16 6.6 0)
-				(effects
-					(font
-						(size 1 1)
-					)
-				)
-			)
-		)
-		(symbol "Waveshare_TTL_TO_RS485_C_1_1"
-			(pin passive line
-				(at -22.86 5.08 0)
-				(length 2.54)
-				(name "PE"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at -22.86 0 0)
-				(length 2.54)
-				(name "B-"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at -22.86 -5.08 0)
-				(length 2.54)
-				(name "A+"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "3"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at 0 -10.16 90)
-				(length 2.54)
-				(name "GND"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "4"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin input line
-				(at 22.86 2.54 180)
-				(length 2.54)
-				(name "RXD"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "5"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin output line
-				(at 22.86 -2.54 180)
-				(length 2.54)
-				(name "TXD"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "6"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at 0 10.16 270)
-				(length 2.54)
-				(name "VCC"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "7"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-		)
-		(embedded_fonts no)
-	)
+(symbol "KiCadGen:RS485"
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes)
+    (duplicate_pin_numbers_are_jumpers no)
+    (pin_names (offset 0.508))
+    (property "Reference" "U" (at 0 12.7 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "Value" "RS485" (at 0 10.16 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "KiCadGen:RS485" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "~" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+    (property "Description" "RS485-to-TTL converter module on a PCB with combined edge half-holes and adjacent plated through-holes" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+    (property "ki_keywords" "RS485 TTL converter module castellated half-hole through-hole" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+    (property "ki_fp_filters" "RS485*" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+    (symbol "RS485_0_1"
+      (rectangle (start -5.08 7.62) (end 5.08 -7.62)
+        (stroke (width 0.254) (type default)) (fill (type background)))
+    )
+    (symbol "RS485_1_1"
+      (pin passive line (at -7.62 5.08 0) (length 2.54)
+        (name "PE" (effects (font (size 1.27 1.27))))
+        (number "1" (effects (font (size 1.27 1.27)))))
+      (pin passive line (at -7.62 2.54 0) (length 2.54)
+        (name "B-" (effects (font (size 1.27 1.27))))
+        (number "2" (effects (font (size 1.27 1.27)))))
+      (pin passive line (at -7.62 0 0) (length 2.54)
+        (name "A+" (effects (font (size 1.27 1.27))))
+        (number "3" (effects (font (size 1.27 1.27)))))
+      (pin passive line (at -7.62 -2.54 0) (length 2.54)
+        (name "V" (effects (font (size 1.27 1.27))))
+        (number "4" (effects (font (size 1.27 1.27)))))
+      (pin passive line (at 7.62 5.08 180) (length 2.54)
+        (name "T" (effects (font (size 1.27 1.27))))
+        (number "5" (effects (font (size 1.27 1.27)))))
+      (pin passive line (at 7.62 2.54 180) (length 2.54)
+        (name "R" (effects (font (size 1.27 1.27))))
+        (number "6" (effects (font (size 1.27 1.27)))))
+      (pin passive line (at 7.62 0 180) (length 2.54)
+        (name "G" (effects (font (size 1.27 1.27))))
+        (number "7" (effects (font (size 1.27 1.27)))))
+    )
+    (embedded_fonts no)
+  )
 (symbol "power:GND"
 		(power global)
 		(pin_numbers
@@ -1303,10 +1058,10 @@
 						(size 1.27 1.27))))))
 	(embedded_fonts no))
 )
-(symbol (lib_id "Waveshare_TTL_TO_RS485_C:Waveshare_TTL_TO_RS485_C") (at 101.60 88.90 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "d33e9f3f-3d65-4600-847e-ca3077aacd22")
-(property "Reference" "U2" (at 91.44 76.20 0) (effects (font (size 1.27 1.27))))
-(property "Value" "Waveshare_TTL_TO_RS485_C" (at 96.52 111.76 0) (effects (font (size 1.27 1.27))))
-(property "Footprint" "Waveshare_TTL_TO_RS485_C:Waveshare_TTL_TO_RS485_C" (at 101.60 88.90 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol (lib_id "KiCadGen:RS485") (at 101.60 88.90 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "d33e9f3f-3d65-4600-847e-ca3077aacd22")
+(property "Reference" "U2" (at 101.60 76.20 0) (effects (font (size 1.27 1.27))))
+(property "Value" "Waveshare_TTL_TO_RS485_C" (at 101.60 78.74 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "KiCadGen:RS485" (at 101.60 88.90 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "https://www.waveshare.com/wiki/TTL_TO_RS485_(C)" (at 101.60 88.90 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Manufacturer" "Waveshare" (at 101.60 88.90 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "MPN" "TTL TO RS485 (C)" (at 101.60 88.90 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -1319,29 +1074,29 @@
 (pin "7" (uuid "16a1b63c-dd48-4893-95a3-294447946389"))
 (instances (project "WaterControl-PCB" (path "/042799f4-6386-4410-ba07-9959dfcce331/590eafcd-f8c1-4e10-82a2-dbcd008248a0" (reference "U2") (unit 1))))
 )
-(wire (pts (xy 78.74 83.82) (xy 73.66 83.82)) (stroke (width 0) (type default)) (uuid "ce96577e-de04-4696-ace4-18bdb176af6b"))
-(label "PE" (at 73.66 83.82 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "51651499-4598-42da-acc8-483c3b2c42e9"))
-(wire (pts (xy 78.74 88.90) (xy 73.66 88.90)) (stroke (width 0) (type default)) (uuid "2184127a-acf9-4807-a1f7-c699e93dc641"))
-(label "B-" (at 73.66 88.90 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "f101e147-6e2b-4ad9-8d52-222518a36d11"))
-(wire (pts (xy 78.74 93.98) (xy 73.66 93.98)) (stroke (width 0) (type default)) (uuid "edbdc603-fd1a-4c89-82ee-adc8d99b56e7"))
-(label "A+" (at 73.66 93.98 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "51c1d32b-e0a6-4700-aa86-2e27ac5ffc7f"))
-(wire (pts (xy 101.60 99.06) (xy 101.60 104.14)) (stroke (width 0) (type default)) (uuid "12fd8885-4779-497e-8421-3d3b24e024c4"))
-(symbol (lib_id "power:GND") (at 101.60 104.14 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "acf3cf69-1c47-4aa8-ba48-12f1c736d921")
-(property "Reference" "#PWR08" (at 101.60 101.14 0) (hide yes) (effects (font (size 1.27 1.27))))
-(property "Value" "GND" (at 101.60 107.14 0) (effects (font (size 1.27 1.27))))
+(wire (pts (xy 93.98 83.82) (xy 88.9 83.82)) (stroke (width 0) (type default)) (uuid "ce96577e-de04-4696-ace4-18bdb176af6b"))
+(label "PE" (at 88.90 83.82 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "51651499-4598-42da-acc8-483c3b2c42e9"))
+(wire (pts (xy 93.98 86.36) (xy 88.9 86.36)) (stroke (width 0) (type default)) (uuid "2184127a-acf9-4807-a1f7-c699e93dc641"))
+(label "B-" (at 88.90 86.36 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "f101e147-6e2b-4ad9-8d52-222518a36d11"))
+(wire (pts (xy 93.98 88.9) (xy 88.9 88.9)) (stroke (width 0) (type default)) (uuid "edbdc603-fd1a-4c89-82ee-adc8d99b56e7"))
+(label "A+" (at 88.90 88.90 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "51c1d32b-e0a6-4700-aa86-2e27ac5ffc7f"))
+(wire (pts (xy 109.22 88.9) (xy 111.76 88.9)) (stroke (width 0) (type default)) (uuid "12fd8885-4779-497e-8421-3d3b24e024c4"))
+(symbol (lib_id "power:GND") (at 111.76 93.98 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "acf3cf69-1c47-4aa8-ba48-12f1c736d921")
+(property "Reference" "#PWR08" (at 111.76 100.33 0) (hide yes) (effects (font (size 1.27 1.27))))
+(property "Value" "GND" (at 111.76 97.79 0) (effects (font (size 1.27 1.27))))
 (property "Footprint" "" (at 101.60 104.14 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 101.60 104.14 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (pin "1" (uuid "f29fe651-1ddf-4e43-ac96-f8399ce94bfa"))
 (instances (project "WaterControl-PCB" (path "/042799f4-6386-4410-ba07-9959dfcce331/590eafcd-f8c1-4e10-82a2-dbcd008248a0" (reference "#PWR08") (unit 1))))
 )
-(wire (pts (xy 124.46 86.36) (xy 129.54 86.36)) (stroke (width 0) (type default)) (uuid "7bc89aa1-1a94-470c-9708-772fcd18fe6c"))
-(hierarchical_label "RS485_TX" (shape input) (at 129.54 86.36 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "15c25da1-0647-43db-9081-fc3b81859a3e"))
-(wire (pts (xy 124.46 91.44) (xy 129.54 91.44)) (stroke (width 0) (type default)) (uuid "99106c83-f659-4b02-9d37-04ee197af543"))
-(hierarchical_label "RS485_RX" (shape output) (at 129.54 91.44 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "10277c51-0a19-437b-9345-e07d19f8c5f6"))
-(wire (pts (xy 101.60 78.74) (xy 101.60 73.66)) (stroke (width 0) (type default)) (uuid "628f2197-0271-41e1-8531-537a4c113361"))
-(symbol (lib_id "power:+5V") (at 101.60 73.66 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "76102a3a-ff39-433f-8f30-60fce1d57d72")
-(property "Reference" "#PWR09" (at 101.60 70.66 0) (hide yes) (effects (font (size 1.27 1.27))))
-(property "Value" "+5V" (at 101.60 76.66 0) (effects (font (size 1.27 1.27))))
+(wire (pts (xy 109.22 86.36) (xy 114.3 86.36)) (stroke (width 0) (type default)) (uuid "7bc89aa1-1a94-470c-9708-772fcd18fe6c"))
+(hierarchical_label "RS485_TX" (shape input) (at 114.30 86.36 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "15c25da1-0647-43db-9081-fc3b81859a3e"))
+(wire (pts (xy 109.22 83.82) (xy 114.3 83.82)) (stroke (width 0) (type default)) (uuid "99106c83-f659-4b02-9d37-04ee197af543"))
+(hierarchical_label "RS485_RX" (shape output) (at 114.30 83.82 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "10277c51-0a19-437b-9345-e07d19f8c5f6"))
+(wire (pts (xy 93.98 91.44) (xy 88.9 91.44)) (stroke (width 0) (type default)) (uuid "628f2197-0271-41e1-8531-537a4c113361"))
+(symbol (lib_id "power:+5V") (at 88.90 91.44 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "76102a3a-ff39-433f-8f30-60fce1d57d72")
+(property "Reference" "#PWR09" (at 85.09 91.44 0) (hide yes) (effects (font (size 1.27 1.27))))
+(property "Value" "+5V" (at 85.09 91.44 0) (effects (font (size 1.27 1.27))))
 (property "Footprint" "" (at 101.60 73.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 101.60 73.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (pin "1" (uuid "c90d47ea-be86-41bd-aae2-e0ad0a86cc07"))
@@ -1385,5 +1140,6 @@
 (instances (project "WaterControl-PCB" (path "/042799f4-6386-4410-ba07-9959dfcce331/590eafcd-f8c1-4e10-82a2-dbcd008248a0" (reference "#PWR119") (unit 1))))
 )
 (text "J2: 1=A+ 2=B- 3=PE (rif. isolato, NON il GND logica) 4=+12V 5=0V contatore (GNDPWR = ritorno 12V, isolato dal GND logica dal DC/DC). Coppia twistata + coppia alimentazione." (exclude_from_sim no) (at 60.00 130.00 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "3789af6e-ca3d-427f-a6ba-2d4560b75ca3"))
-(text "Sulla scheda madre: nessun rame sotto il modulo (keepout nel footprint). Terminazione 120R: ponticello sul modulo." (exclude_from_sim no) (at 60.00 135.00 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "0b2f11bc-2077-40a8-a3cb-a0be07f2f511"))
+(text "Sulla scheda madre: nessun rame sotto il modulo (zona keepout RS485_U2_no_copper_under_module). Terminazione 120R: ponticello sul modulo." (exclude_from_sim no) (at 60.00 135.00 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "0b2f11bc-2077-40a8-a3cb-a0be07f2f511"))
+(wire (pts (xy 111.76 88.9) (xy 111.76 93.98)) (stroke (width 0) (type default)) (uuid "156413d6-c0bf-5315-bc3a-e18fbd135ae5"))
 )

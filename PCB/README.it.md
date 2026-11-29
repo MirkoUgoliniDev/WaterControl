@@ -1,8 +1,10 @@
 # WaterControl-PCB — progetto KiCad 10
 
-Lettura di un contatore d'acqua via RS485 con ESP32-S3, usando le due librerie custom
-`Waveshare_TTL_TO_RS485_C` ed `Waveshare_ESP32-S3-DEV-KIT-N16R8-U` registrate nelle tabelle di progetto di KiCad
-tramite `${CUSTOM_COMPONENTS}` (vedi `C:\Lavori\PCB\KiCad-CustomComponents\*\README.md`).
+Lettura di un contatore d'acqua via RS485 con ESP32-S3, con U1 (devkit ESP32-S3) e U2 (modulo RS485) dalla libreria di progetto **`KiCadGen`**
+(`KiCadGen.kicad_sym`, `KiCadGen.pretty`, `KiCadGen.3dshapes`; sostituite il 2026-11-29).
+Le vecchie librerie `Waveshare_TTL_TO_RS485_C` e `Waveshare_ESP32-S3-DEV-KIT-N16R8-U` restano
+registrate ma non sono più usate. U2: pin 1 PE, 2 B-, 3 A+, 4 V (+5V), 5 T (TXD), 6 R (RXD), 7 G (GND);
+pad forati sulle mezze vie del modulo; keepout di scheda `RS485_U2_no_copper_under_module` sotto il modulo.
 
 Generato il 2026-09-07, completato il 2026-09-08 (alimentazione, relè, feedback, LED, pulsante).
 Schema aggiornato il 2026-09-10 per Waveshare N16R8-U. Firmware già configurato per il WS2812B integrato su GPIO38 (driver RMT).
@@ -46,10 +48,10 @@ sono i due lati dell'isolamento di PS1.
 |---|---|
 | `Net-(J1-Pin_1)`, `+12V` | J1.1↔F2.1; F2.2, D4.K, C6.1, C7.1, PS1.16 (+Vin), J2.4 |
 | `GNDPWR` | J1.2, D4.A, C6.2, C7.2, PS1.1 (−Vin), J2.5 |
-| `+5V` | PS1.9 (+Vout), C8.1, C9.1, U1.43, U2.7, U3.9, C1.1, C2.1, K1.A1, K2.A1 |
+| `+5V` | PS1.9 (+Vout), C8.1, C9.1, U1.43, U2.4, U3.9, C1.1, C2.1, K1.A1, K2.A1 |
 | `+3V3` | U1.23, U1.24, R2.1, R4.1, R6.1 |
-| `GND` | PS1.10 (−Vout), C8.2, C9.2, U1.1/2/22/44, U2.4, U3.8, C1.2, C2.2, C3.2, C4.2, C5.2, SW1.1, U4.3, U5.3 |
-| `/UART_TX`, `/UART_RX` | U1.32 (IO17)↔U2.5, U1.33 (IO18)↔U2.6 |
+| `GND` | PS1.10 (−Vout), C8.2, C9.2, U1.1/2/22/44, U2.7, U3.8, C1.2, C2.2, C3.2, C4.2, C5.2, SW1.1, U4.3, U5.3 |
+| `/UART_TX`, `/UART_RX` | U1.32 (IO17)↔U2.6, U1.33 (IO18)↔U2.5 |
 | `Net-(U1-GPIO15)` | U1.30, R6.2, C5.1, SW1.2 |
 | `/RS485/A+`, `/RS485/B-`, `/RS485/PE` | U2.3↔J2.1, U2.2↔J2.2, U2.1↔J2.3 |
 
