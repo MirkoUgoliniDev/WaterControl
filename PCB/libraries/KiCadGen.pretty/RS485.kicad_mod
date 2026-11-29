@@ -274,7 +274,7 @@
 		(layers "*.Cu" "*.Mask" "F.Paste")
 		(uuid "d409a4b7-62e4-4c5a-a651-6b23380f0121")
 	)
-	(model "${KIPRJMOD}/KiCadGen.3dshapes/RS485.step"
+	(model "${KIPRJMOD}/libraries/KiCadGen.3dshapes/RS485.step"
 		(offset (xyz 0 0 0))
 		(scale (xyz 1 1 1))
 		(rotate (xyz 0 0 0))

@@ -7,8 +7,8 @@ from make_box_step import box_step
 ROOT=r.ROOT;OUT=ROOT/'ps1-dimensions-2026-09-10';BACK=OUT/'before'
 assert not (OUT/'summary.json').exists(),'Correction already performed'
 BACK.mkdir(parents=True,exist_ok=True)
-FP=ROOT/'WaterControl.pretty/Converter_DCDC_TRACO_TEL_8WI_THT.kicad_mod'
-MODEL=ROOT/'WaterControl.3dshapes/TEL_8WI_envelope.step'
+FP=ROOT/'libraries/WaterControl.pretty/Converter_DCDC_TRACO_TEL_8WI_THT.kicad_mod'
+MODEL=ROOT/'libraries/WaterControl.3dshapes/TEL_8WI_envelope.step'
 for path in [r.PCB,r.PRO,FP,MODEL,ROOT/'README.md',ROOT/'CLAUDE.md']:
     if (BACK/path.name).exists():assert path.read_bytes()==(BACK/path.name).read_bytes(),'Source changed after backup'
     else:shutil.copy2(path,BACK/path.name)

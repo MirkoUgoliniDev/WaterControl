@@ -63,7 +63,7 @@ s=s[:start]+'''## Alimentazione (`Power.kicad_sch`)
   Simbolo `WaterControl_local:TEL_8-2411WI`; footprint `WaterControl:Converter_DCDC_TRACO_TEL_8WI_THT`.
 - Inviluppo meccanico conservativo 24,1 x 14,0 x 8,5 mm; due file distanti 10,16 mm,
   passo 2,54 mm, fori 0,9 mm per terminali nominali 0,5 mm. Numerazione top-view DIP-16.
-  STEP locale `WaterControl.3dshapes/TEL_8WI_envelope.step`: **segnaposto dimensionale, non CAD del costruttore**.
+  STEP locale `libraries/WaterControl.3dshapes/TEL_8WI_envelope.step`: **segnaposto dimensionale, non CAD del costruttore**.
 - Carico stimato 0,75-0,80 A: circa meta della corrente nominale. Verificare sul prototipo
   avvio, transitori Wi-Fi/rele e temperatura nel contenitore. Derating 5%/C sopra 70 C,
   nelle condizioni di convezione del datasheet.
@@ -102,9 +102,9 @@ path.write_text(s,encoding='utf-8')
 hashes=json.loads((u.OUT/'original-hashes.json').read_text())
 changed=[name for name,digest in hashes.items() if hashlib.sha256((u.ROOT/name).read_bytes()).hexdigest()!=digest]
 assert not changed,('User edited files while upgrade was staged; merge before publishing',changed)
-for name in ['Power.kicad_sch','WaterControl_local.kicad_sym','WaterControl-PCB.kicad_pcb','WaterControl-PCB.kicad_pro','README.md','CLAUDE.md']:
+for name in ['Power.kicad_sch','libraries/WaterControl_local.kicad_sym','WaterControl-PCB.kicad_pcb','WaterControl-PCB.kicad_pro','README.md','CLAUDE.md']:
     shutil.copy2(u.STAGE/name,u.ROOT/name)
-shutil.copy2(u.STAGE/'WaterControl.pretty'/u.FP.split(':')[1].__add__('.kicad_mod'),u.ROOT/'WaterControl.pretty'/u.FP.split(':')[1].__add__('.kicad_mod'))
-(u.ROOT/'WaterControl.3dshapes').mkdir(exist_ok=True)
-shutil.copy2(u.STAGE/'WaterControl.3dshapes/TEL_8WI_envelope.step',u.ROOT/'WaterControl.3dshapes/TEL_8WI_envelope.step')
+shutil.copy2(u.STAGE/'libraries/WaterControl.pretty'/u.FP.split(':')[1].__add__('.kicad_mod'),u.ROOT/'libraries/WaterControl.pretty'/u.FP.split(':')[1].__add__('.kicad_mod'))
+(u.ROOT/'libraries/WaterControl.3dshapes').mkdir(exist_ok=True)
+shutil.copy2(u.STAGE/'libraries/WaterControl.3dshapes/TEL_8WI_envelope.step',u.ROOT/'libraries/WaterControl.3dshapes/TEL_8WI_envelope.step')
 print('Published verified PS1 upgrade:',json.dumps({k:v for k,v in summary.items() if k in ['PS1','output_A','segments','vias','checks']},indent=2))

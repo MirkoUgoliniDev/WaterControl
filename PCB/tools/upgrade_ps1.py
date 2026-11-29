@@ -32,20 +32,20 @@ def config():
 def setup():
     assert not BACK.exists(),'Upgrade already staged; do not overwrite backup'
     BACK.mkdir(parents=True);STAGE.mkdir(exist_ok=True)
-    files=list(ROOT.glob('*.kicad_sch'))+[ROOT/n for n in ['WaterControl-PCB.kicad_pcb','WaterControl-PCB.kicad_pro','WaterControl-PCB.kicad_dru','WaterControl_local.kicad_sym','fp-lib-table','sym-lib-table','README.md','CLAUDE.md']]
+    files=list(ROOT.glob('*.kicad_sch'))+[ROOT/n for n in ['WaterControl-PCB.kicad_pcb','WaterControl-PCB.kicad_pro','WaterControl-PCB.kicad_dru','libraries/WaterControl_local.kicad_sym','fp-lib-table','sym-lib-table','README.md','CLAUDE.md']]
     for src in files:
         shutil.copy2(src,BACK/src.name);shutil.copy2(src,STAGE/src.name)
-    shutil.copytree(ROOT/'WaterControl.pretty',BACK/'WaterControl.pretty')
-    shutil.copytree(ROOT/'WaterControl.pretty',STAGE/'WaterControl.pretty')
+    shutil.copytree(ROOT/'libraries/WaterControl.pretty',BACK/'libraries/WaterControl.pretty')
+    shutil.copytree(ROOT/'libraries/WaterControl.pretty',STAGE/'libraries/WaterControl.pretty')
     (OUT/'original-hashes.json').write_text(json.dumps({x.name:hashlib.sha256(x.read_bytes()).hexdigest() for x in files},indent=2))
-    original=(STAGE/'WaterControl_local.kicad_sym').read_text()
+    original=(STAGE/'libraries/WaterControl_local.kicad_sym').read_text()
     symbol=next(t for a,z,t in blocks(original) if parse(t)[0]=='symbol' and parse(t)[1]=='TDN_5-2411WI')
     symbol=symbol.replace('TDN_5-2411WI','TEL_8-2411WI').replace('Converter_DCDC:Converter_DCDC_TRACO_TDN_5-xxxxWI_THT',FP).replace('tdn5wi_datasheet','tel8wi_datasheet')
     symbol=symbol.replace('DC/DC isolato 5 W, 9-36 Vin, 5 V / 1 A, 1600 VDC, DIP 13.2x9.1 mm, Traco TDN 5WI','DC/DC isolato 8 W, 9-36 Vin, 5 V / 1.6 A, 1500 VDC, Traco TEL 8WI')
     symbol=symbol.replace('Converter_DCDC_TRACO_TDN_5*','Converter_DCDC_TRACO_TEL_8WI*')
     symbol=re.sub(r'\(number "([124567])"',lambda m:'(number "'+PINMAP[m[1]]+'"',symbol)
     symbol=symbol.replace('(pin input line','(pin no_connect line').replace('(name "Remote"','(name "NC"')
-    (STAGE/'WaterControl_local.kicad_sym').write_text(original.rstrip()[:-1]+'\n'+symbol+'\n)\n')
+    (STAGE/'libraries/WaterControl_local.kicad_sym').write_text(original.rstrip()[:-1]+'\n'+symbol+'\n)\n')
     path=STAGE/'Power.kicad_sch';s=path.read_text()
     for a,z,t in reversed(list(blocks(s))):
         n=parse(t)
@@ -84,10 +84,10 @@ def footprint():
     f.Reference().SetPosition(p.VECTOR2I_MM(5.08,-4.8));f.Reference().SetTextSize(p.VECTOR2I_MM(1,1));f.Reference().SetTextThickness(p.FromMM(.15))
     f.Value().SetVisible(False)
     from make_box_step import box_step
-    modeldir=STAGE/'WaterControl.3dshapes';modeldir.mkdir(exist_ok=True)
+    modeldir=STAGE/'libraries/WaterControl.3dshapes';modeldir.mkdir(exist_ok=True)
     modeldir.joinpath('TEL_8WI_envelope.step').write_text(box_step('TEL_8WI_DIMENSIONAL_ENVELOPE',-1.92,-20.94,0,12.08,3.16,8.5))
     model=p.FP_3DMODEL();model.m_Filename='${KIPRJMOD}/WaterControl.3dshapes/TEL_8WI_envelope.step';f.Add3DModel(model)
-    p.PCB_IO_KICAD_SEXPR().FootprintSave(str(STAGE/'WaterControl.pretty'),f)
+    p.PCB_IO_KICAD_SEXPR().FootprintSave(str(STAGE/'libraries/WaterControl.pretty'),f)
     return f
 
 def board():

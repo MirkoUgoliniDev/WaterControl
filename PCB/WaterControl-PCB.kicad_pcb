@@ -556,7 +556,7 @@
 			(uuid "db010f38-dd72-4529-b3bb-0dacee4c886a")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/KiCadGen.3dshapes/TEL_87-2411WI.step"
+		(model "${KIPRJMOD}/libraries/KiCadGen.3dshapes/TEL_87-2411WI.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -847,7 +847,7 @@
 			(uuid "9a542ad3-0169-41c3-861a-fe28e210e28d")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/KiCadGen.3dshapes/VE12H-K.step"
+		(model "${KIPRJMOD}/libraries/KiCadGen.3dshapes/VE12H-K.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -1851,7 +1851,7 @@
 			(uuid "343485cf-01be-4183-aa2f-12d76b45f3f7")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/KiCadGen.3dshapes/ESP32-S3-DEVKIT-NXRX.step"
+		(model "${KIPRJMOD}/libraries/KiCadGen.3dshapes/ESP32-S3-DEVKIT-NXRX.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -8365,7 +8365,7 @@
 			(uuid "2514c1d0-6e83-477a-bd20-794fab1c10b5")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/KiCadGen.3dshapes/RS485.step"
+		(model "${KIPRJMOD}/libraries/KiCadGen.3dshapes/RS485.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -15833,7 +15833,7 @@
 			(uuid "49175af1-eb45-40a1-b91d-c059a4e37a43")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/KiCadGen.3dshapes/VE12H-K.step"
+		(model "${KIPRJMOD}/libraries/KiCadGen.3dshapes/VE12H-K.step"
 			(offset
 				(xyz 0 0 0)
 			)

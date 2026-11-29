@@ -139,7 +139,7 @@ come richiesto dal `.kicad_dru`.
   Fori dell'impronta KiCadGen 0,75 mm (prima 0,9 mm): stimati dal generatore, da confrontare con il disegno Traco.
 - Corpo nominale 23,8 x 13,7 x 8,0 mm (datasheet Traco 2024-08-07, pag. 4); courtyard conservativo; due file distanti 10,16 mm,
   passo 2,54 mm, fori 0,9 mm per terminali nominali 0,5 mm. Numerazione top-view DIP-16.
-  Modello 3D: `KiCadGen.3dshapes/TEL_87-2411WI.step`. Prima: STEP locale dimensionale (`WaterControl.3dshapes`).
+  Modello 3D: `libraries/KiCadGen.3dshapes/TEL_87-2411WI.step`. Prima: STEP locale dimensionale (`WaterControl.3dshapes`).
 - Carico stimato sul 5 V circa 0,6-0,65 A (le bobine dei relè, 2 × 30 mA, ora stanno sul 12 V). Verificare sul prototipo
   avvio, transitori Wi-Fi/rele e temperatura nel contenitore. Derating 5%/C sopra 70 C,
   nelle condizioni di convezione del datasheet.
@@ -251,7 +251,7 @@ le coordinate del precedente aggiornamento PS1 sono storiche per J1/D4/C6/C7/C9.
 ## Modello TRACO aggiornato (2026-09-11)
 
 Fino al 2026-11-28 PS1 usava `WaterControl.3dshapes/TEL_8-2411WI.wrl`, con STEP omonimo
-(ora `KiCadGen.3dshapes/TEL_87-2411WI.*`).
+(ora `libraries/KiCadGen.3dshapes/TEL_87-2411WI.*`; i vecchi file sono stati cancellati).
 Corpo metallico 23,8 x 13,7 x 8 mm, base isolante, sei terminali diametro 0,5 mm
 e sporgenza 3,8 mm. Raccordi superiori R2 mm ed etichetta TRACO sono dettagli
 visivi approssimati, non quotati dal disegno. Ricostruzione parametrica, non CAD ufficiale.

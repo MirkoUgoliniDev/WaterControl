@@ -55,7 +55,13 @@ Conservare passo 2,54 mm, file 10,16 mm, fori 0,9 mm e courtyard maggiorato.
 Dal 2026-11-29 l'impronta e' `KiCadGen:TEL_87-2411WI`: stessi pad, ma fori 0,75 mm stimati dal generatore (da verificare).
 Modello PS1 aggiornato in `traco-3d-2026-09-11/`: corpo nominale con base, sei terminali,
 raccordi superiori R2 mm approssimati e scritta TRACO. STEP/WRL locali
-`WaterControl.3dshapes/TEL_8-2411WI.*`. Non e CAD ufficiale; non ripristinare il vecchio parallelepipedo.
+`WaterControl.3dshapes/TEL_8-2411WI.*` (cancellati il 2026-11-29: PS1 usa `libraries/KiCadGen.3dshapes/TEL_87-2411WI.*`).
+
+## Librerie di progetto
+
+Tutte in `PCB/libraries/`: `KiCadGen.kicad_sym`, `KiCadGen.pretty`, `KiCadGen.3dshapes`, `WaterControl.pretty`.
+Tabelle e modelli 3D usano `${KIPRJMOD}/libraries/...`. KiCadGen "Installa nel progetto" scrive nella radice di `PCB/`:
+dopo un'installazione spostare i file in `libraries/` e correggere tabelle e percorsi `(model ...)`.
 
 ## Relè K1/K2
 

@@ -421,7 +421,7 @@
 		(layers "*.Cu" "*.Mask")
 		(uuid "71f5ef55-1b1f-44ea-ab25-94370665e2e0")
 	)
-	(model "${KIPRJMOD}/KiCadGen.3dshapes/ESP32-S3-DEVKIT-NXRX.step"
+	(model "${KIPRJMOD}/libraries/KiCadGen.3dshapes/ESP32-S3-DEVKIT-NXRX.step"
 		(offset (xyz 0 0 0))
 		(scale (xyz 1 1 1))
 		(rotate (xyz 0 0 0))

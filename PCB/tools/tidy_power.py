@@ -51,8 +51,8 @@ def run():
         shutil.copy2(ROOT/name,OUT/name)
     # Schematic parity uses the same project hierarchy next to the staged board.
     for f in ROOT.glob('*.kicad_sch'):shutil.copy2(f,OUT/f.name)
-    for name in ['WaterControl_local.kicad_sym','sym-lib-table','fp-lib-table']:shutil.copy2(ROOT/name,OUT/name)
-    for name in ['WaterControl.pretty','WaterControl.3dshapes']:shutil.copytree(ROOT/name,OUT/name,dirs_exist_ok=True)
+    for name in ['libraries/WaterControl_local.kicad_sym','sym-lib-table','fp-lib-table']:shutil.copy2(ROOT/name,OUT/name)
+    for name in ['libraries/WaterControl.pretty','libraries/WaterControl.3dshapes']:shutil.copytree(ROOT/name,OUT/name,dirs_exist_ok=True)
     r.save_board(stage,b)
     (OUT/'change.json').write_text(json.dumps({'removed_track_UUIDs':removed,'moved':{ref:[*mm(fps[ref].GetPosition()),fps[ref].GetOrientationDegrees()] for ref in ['J1','D4','C6','C7','C9']},'source_sha256':hashlib.sha256((BACK/r.PCB.name).read_bytes()).hexdigest()},indent=2))
     print('Staged tidy primary supply; removed',len(removed),'segments')

@@ -43,7 +43,7 @@ def prepare():
     h.SetPosition(p.VECTOR2I_MM(65.13,43.44));h.Reference().SetVisible(False);h.Value().SetVisible(False)
     a=p.PAD(h);a.SetAttribute(p.PAD_ATTRIB_NPTH);a.SetShape(p.PAD_SHAPE_CIRCLE)
     a.SetSize(p.VECTOR2I_MM(4,4));a.SetDrillSize(p.VECTOR2I_MM(4,4));a.SetLayerSet(p.LSET.AllCuMask(2));a.SetPosition(h.GetPosition());h.Add(a)
-    b.Add(h);p.PCB_IO_KICAD_SEXPR().FootprintSave(str(r.ROOT/'WaterControl.pretty'),h)
+    b.Add(h);p.PCB_IO_KICAD_SEXPR().FootprintSave(str(r.ROOT/'libraries/WaterControl.pretty'),h)
     old.text(b,'ANT 8.5',76,70.65,.85)
     old.text(b,'WaterControl v0.1',35,92,1.1)
     old.text(b,'12V IN',17,71,1)

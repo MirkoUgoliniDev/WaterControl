@@ -71,7 +71,7 @@ def route(b,net,start,end,width,via_cost=80):
 def setup_hole(b):
     h=next(f for f in b.GetFootprints() if f.GetReference()=='H5')
     h.SetFPID(p.LIB_ID('WaterControl','Antenna_Bulkhead_D8.5'))
-    lib=r.ROOT/'WaterControl.pretty';lib.mkdir(exist_ok=True)
+    lib=r.ROOT/'libraries/WaterControl.pretty';lib.mkdir(exist_ok=True)
     p.PCB_IO_KICAD_SEXPR().FootprintSave(str(lib),h)
     table=r.ROOT/'fp-lib-table';txt=table.read_text()
     if '(name "WaterControl")' not in txt:

@@ -146,7 +146,7 @@
 		(layers "*.Cu" "*.Mask")
 		(uuid "4658b06f-ca54-4769-9f96-d60b8d08951e")
 	)
-	(model "${KIPRJMOD}/KiCadGen.3dshapes/VE12H-K.step"
+	(model "${KIPRJMOD}/libraries/KiCadGen.3dshapes/VE12H-K.step"
 		(offset (xyz 0 0 0))
 		(scale (xyz 1 1 1))
 		(rotate (xyz 0 0 0))

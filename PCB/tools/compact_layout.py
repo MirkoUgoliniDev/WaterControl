@@ -58,7 +58,7 @@ def prepare():
         c=p.PCB_SHAPE(hole);c.SetShape(p.SHAPE_T_CIRCLE);c.SetLayer(layer)
         c.SetCenter(hole.GetPosition());c.SetEnd(p.VECTOR2I_MM(82+radius,38));c.SetWidth(p.FromMM(.05 if layer==p.F_CrtYd else .15));hole.Add(c)
     b.Add(hole)
-    lib=r.ROOT/'WaterControl.pretty';lib.mkdir(exist_ok=True)
+    lib=r.ROOT/'libraries/WaterControl.pretty';lib.mkdir(exist_ok=True)
     p.PCB_IO_KICAD_SEXPR().FootprintSave(str(lib),hole)
     r.polygon_zone(b,'ESP32_no_copper_between_headers',[(11,27.3),(74,27.3),(74,47.5),(11,47.5)],keepout=True)
     r.polygon_zone(b,'Antenna_nut_washer_clearance_D14',[(82+7*math.cos(i*math.pi/32),38+7*math.sin(i*math.pi/32)) for i in range(64)],keepout=True)

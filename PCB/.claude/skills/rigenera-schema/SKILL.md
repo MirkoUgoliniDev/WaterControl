@@ -38,4 +38,4 @@ Trappole:
 - I campi aggiunti con `SetField` nascono visibili: `SetVisible(False)` su tutto tranne Reference/Value.
 - `SetPath` va copiato dal vecchio footprint, altrimenti la parità schema/PCB lo vede come nuovo.
 - Contorno scheda: 10..230 x 10..100 mm; tenere gli ingombri dentro 10.5..229.5 x 10.5..99.5.
-- Il simbolo del DC/DC sta in `WaterControl_local.kicad_sym` + `sym-lib-table` di progetto.
+- Il simbolo del DC/DC e' `KiCadGen:TEL_87-2411WI` in `libraries/KiCadGen.kicad_sym` (`WaterControl_local` cancellata il 2026-11-29).

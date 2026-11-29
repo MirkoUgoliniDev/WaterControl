@@ -59,7 +59,7 @@ e contatti a destra. Optoisolatori fra logica e valvola. H1..H4 a 6 mm dai quatt
 Tutte le altre coordinate sono in `compact-2026-09-10/summary.json`.
 
 H5 e solo meccanico, non metallizzato, senza rete, escluso BOM/pos; footprint locale in
-`WaterControl.pretty`. Diametro **provvisorio 8,5 mm**, scelto dall'utente nell'intervallo
+`libraries/WaterControl.pretty`. Diametro **provvisorio 8,5 mm**, scelto dall'utente nell'intervallo
 8-9 mm: non e una quota misurata del passante SMA. Area libera di 14 mm per dado/rondella,
 senza rame sulle due facce. Il collegamento RF resta il cavetto della variante ESP32-U.
 Foto consultate nella libreria ESP32: `docs-waveshare/variant-U.webp` e `dimensions.webp`;
