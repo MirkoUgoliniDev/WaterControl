@@ -103,7 +103,7 @@ flowchart LR
         direction TB
         MCU["ESP32-S3<br/>Waveshare DEV-KIT N16R8-U"]
         RS485["Isolated RS485<br/>Waveshare TTL to RS485 (C)"]
-        DRV["ULN2003A<br/>+ relays K1/K2"]
+        DRV["PC817 U6/U7 → ULN2003A<br/>+ relays K1/K2 (12 V coils)"]
         OPTO["2 × PC817<br/>optocouplers"]
         LED["WS2812B<br/>status LED"]
         MCU -- "UART2<br/>GPIO17/18" --> RS485
@@ -179,7 +179,7 @@ Each sub-project keeps its own detailed documentation:
 | Ground strategy | no copper pour yet; `GND`, `GNDPWR`, `PE` and the valve side are kept separate |
 | Extra holes | Ø 8.5 mm for the external Wi-Fi antenna (provisional), Ø 4 mm cable pass-through |
 | Verification | ERC 0 · DRC 0 · unconnected 0 · schematic/PCB parity 0 · **no DRC exclusions** |
-| 3D models | 35/35 physical parts (PS1 and U1 are dimensional/adapted models) |
+| 3D models | 40/40 physical parts (U1, U2, PS1, K1, K2 from the project library `KiCadGen`) |
 
 ### Main components
 
@@ -187,10 +187,12 @@ Each sub-project keeps its own detailed documentation:
 |---|---|---|
 | U1 | **Waveshare ESP32-S3-DEV-KIT-N16R8-U** (SKU 34549) — WROOM-1U-N16R8, 16 MB Flash QSPI, 8 MB PSRAM Octal, external antenna | controller, plugs in as a complete dev-kit; KiCad part `KiCadGen:ESP32-S3-DEVKIT-NXRX` (pads 23–44 = P1, 1–22 = P2 reversed) |
 | U2 | **Waveshare TTL TO RS485 (C)** | galvanically isolated RS485 transceiver, automatic direction control; KiCad part `KiCadGen:RS485` (1 PE, 2 B-, 3 A+, 4 V, 5 T, 6 R, 7 G) |
-| PS1 | **Traco TEL 8-2411WI** | isolated DC/DC 9–36 V → 5 V / 1.6 A, 1500 VDC |
-| U3 | ULN2003A | relay coil driver, internal flyback diodes (COM → +5 V) |
-| K1 | Omron **G5RL-1-E-HR-5VDC** (SPDT) | valve direction: NC = CLOSE, NO = OPEN |
-| K2 | Omron **G5RL-1A-E-HR-5VDC** (SPST-NO) | motor enable |
+| PS1 | **Traco TEL 8-2411WI** | isolated DC/DC 9–36 V → 5 V / 1.6 A, 1500 VDC; KiCad part `KiCadGen:TEL_87-2411WI` |
+| U3 | ULN2003A | relay coil driver on the **12 V side** (`+12V` / `GNDPWR`), internal flyback diodes (COM → +12 V) |
+| U6, U7 | PC817 + R7/R8 680 Ω | isolate GPIO5/6 from the 12 V coil driver (LED ≈ 3 mA, transistor feeds +12 V into ULN2003A IN1/IN2) |
+| C10 | 100 nF / 50 V | ULN2003A decoupling on the 12 V side |
+| K1 | Fujitsu/Takamisawa **VE-12H-K** (SPDT, 12 V DC coil 400 Ω ≈ 30 mA) | valve direction: NC = CLOSE, NO = OPEN; KiCad part `KiCadGen:VE12H-K` |
+| K2 | Fujitsu/Takamisawa **VE-12H-K** (SPDT, only NO used) | motor enable. Contacts 5 A NO / 3 A NC at 250 V AC; the VE series is discontinued (2020) |
 | U4, U5 | PC817 | optocouplers for the valve auxiliary micro-switch |
 | RV1, RV2 | TDK SIOV S14K30 | MOVs on the 24 V AC valve supply and load |
 | F1 / F2 | 5×20 fuse holders | T 500 mA valve circuit / T 1.25 A 12 V input |
@@ -209,7 +211,9 @@ flowchart LR
     PS1 --> V5["+5 V logic"]
     V5 --> U1["ESP32-S3 dev-kit"]
     V5 --> U2["RS485 module"]
-    V5 --> COILS["ULN2003A + relay coils"]
+    PROT --> COILS["U3 ULN2003A<br/>+ 12 V relay coils"]
+    U1 -- "GPIO5/6" --> ISO["PC817 U6/U7<br/>(LED side)"]
+    ISO -. "isolated" .-> COILS
     U1 --> V33["+3V3<br/>(on-board regulator)"]
     V33 --> PULL["pull-ups<br/>feedback + button"]
 
@@ -218,8 +222,8 @@ flowchart LR
     classDef pwr fill:#fde2e2,stroke:#c0392b,color:#000
     classDef logic fill:#e2f0fd,stroke:#2471a3,color:#000
     classDef ac fill:#fdf2e2,stroke:#ca6f1e,color:#000
-    class IN,F2,PROT,J2P pwr
-    class PS1,V5,U1,U2,COILS,V33,PULL logic
+    class IN,F2,PROT,J2P,COILS pwr
+    class PS1,V5,U1,U2,ISO,V33,PULL logic
     class AC,F1,MOV,RELAYS ac
 ```
 
@@ -227,8 +231,8 @@ There are **four separate electrical domains**. They must never be tied together
 
 | Domain | Nets | Lives on |
 |---|---|---|
-| 🔴 12 V input | `+12V` / `GNDPWR` | J1, F2, D4, PS1 input, meter supply |
-| 🔵 Logic | `+5V` / `+3V3` / `GND` | PS1 output, ESP32, RS485 logic side, ULN2003A |
+| 🔴 12 V input | `+12V` / `GNDPWR` | J1, F2, D4, PS1 input, meter supply, U3 + relay coils, transistor side of U6/U7 |
+| 🔵 Logic | `+5V` / `+3V3` / `GND` | PS1 output, ESP32, RS485 logic side, LED side of U6/U7 |
 | 🟣 RS485 field side | `A+` / `B-` / `PE` | isolated side of U2, J2 |
 | 🟠 Valve | `L_FUS` / `MOTORE` / `N` | J3, J4, J5, relay contacts, opto LEDs |
 
@@ -237,7 +241,8 @@ There are **four separate electrical domains**. They must never be tied together
 > isolated RS485 side. Joining them would defeat the isolation. The board keeps a copper-free gap
 > under PS1 for this reason.
 
-Estimated load on the 5 V rail is 0.75–0.80 A, about half of PS1's rating.
+Estimated load on the 5 V rail is about 0.6–0.65 A, well under PS1's rating. The relay coils (2 × 30 mA) are fed
+from the 12 V input, and the design rules keep 2 mm between the logic, 12 V and valve domains.
 
 ### GPIO map: the firmware ↔ PCB contract
 
@@ -247,8 +252,8 @@ This table is the contract between [`Firmware/main/main.cpp`](Firmware/main/main
 
 | GPIO | Header | U1 pad | Direction | Function | Firmware |
 |:-:|:-:|:-:|:-:|---|:-:|
-| 5 | P1.5 | 27 | out | K1 valve direction (high = OPEN) via ULN2003A IN1 | ✅ |
-| 6 | P1.6 | 28 | out | K2 motor enable (high = powered) via ULN2003A IN2 | ✅ |
+| 5 | P1.5 | 27 | out | K1 valve direction (high = OPEN) via PC817 U6 → ULN2003A IN1 | ✅ |
+| 6 | P1.6 | 28 | out | K2 motor enable (high = powered) via PC817 U7 → ULN2003A IN2 | ✅ |
 | 7 | P1.7 | 29 | in | `FB_APERTA` — valve open side, PC817 U4, active low | ✅ |
 | 8 | P1.12 | 34 | in | `FB_CHIUSA` — valve *not open* side, PC817 U5, active low | ✅ |
 | 15 | P1.8 | 30 | in | SW1 provisioning button, 10 kΩ pull-up + 100 nF, pressed = low | ⏳ wired, not handled |
@@ -272,9 +277,14 @@ flowchart LR
     K1 -- "NO" --> OPEN["J4.2 → valve OPEN wire"]
     K1 -- "NC" --> CLOSE["J4.3 → valve CLOSE wire"]
     N["24 V AC N"] --> COM["J4.1 → valve common"]
-    GPIO5["GPIO5"] -. "ULN2003A IN1" .-> K1
-    GPIO6["GPIO6"] -. "ULN2003A IN2" .-> K2
+    GPIO5["GPIO5"] -. "PC817 U6 → ULN2003A IN1" .-> K1
+    GPIO6["GPIO6"] -. "PC817 U7 → ULN2003A IN2" .-> K2
 ```
+
+The 12 V relay coils are driven from the 12 V input side, so the isolation of PS1 is kept:
+GPIO → R7/R8 680 Ω → PC817 LED (logic side, ≈ 3 mA); the PC817 transistor feeds +12 V into the
+ULN2003A input, and the ULN2003A sinks the coil current (`COM` to +12 V for the flyback diodes).
+A high GPIO still energises the relay, so the firmware is unchanged.
 
 The firmware always uses a **break-before-make** sequence, so K1 never switches under load:
 

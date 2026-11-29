@@ -9,7 +9,7 @@ The board combines:
 - Waveshare ESP32-S3-DEV-KIT-N16R8-U controller module
 - Isolated Waveshare TTL-to-RS485 interface
 - 12 V input and isolated TRACO TEL 8-2411WI power supply
-- Two relay outputs for valve control
+- Two relay outputs for valve control (12 V coils, driven through PC817 optocouplers and a ULN2003A on the 12 V side)
 - Optocoupler feedback for open/closed valve position
 - MOV protection and pluggable Phoenix terminal blocks
 - RF cable pass-through and mounting holes

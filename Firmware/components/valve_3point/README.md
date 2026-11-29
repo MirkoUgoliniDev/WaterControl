@@ -33,10 +33,11 @@ impossibile alimentarli insieme, indipendentemente da bug software, glitch dei
 GPIO al boot o brown-out. In più K1 commuta sempre a vuoto (con K2 diseccitato),
 quindi non forma arco e i contatti durano.
 
-Relè previsti: bobina **5 V DC**, pilotata dall'ULN2003A. Per K1 serve un
+Relè previsti: bobina **12 V DC**, pilotata dall'ULN2003A sul lato 12 V tramite i
+fotoaccoppiatori PC817 U6/U7 (GPIO alto = relè eccitato). Per K1 serve un
 deviatore SPDT/1CO; per K2 serve un contatto SPST-NO oppure SPDT usato come
-SPST-NO. I candidati attuali sono **Omron G5RL-1-E-HR-5VDC** per K1 e
-**Omron G5RL-1A-E-HR-5VDC** per K2. I contatti devono essere verificati sul
+SPST-NO. Sulla scheda ci sono due **Fujitsu/Takamisawa VE-12H-K** (SPDT; per K2
+si usa solo il NO). I contatti devono essere verificati sul
 datasheet in base alla tensione e al tipo di carico della valvola.
 
 Dopo l'inizializzazione, a riposo entrambi i GPIO sono a 0: i relè sono

@@ -713,6 +713,14 @@
         "pattern": "/Control/FB2_IN"
       },
       {
+        "netclass": "Primary12V",
+        "pattern": "/Control/K1_DRV"
+      },
+      {
+        "netclass": "Primary12V",
+        "pattern": "/Control/K2_DRV"
+      },
+      {
         "netclass": "ValvePower",
         "pattern": "/Control/L_FUS"
       },
@@ -786,15 +794,27 @@
       },
       {
         "netclass": "Logic",
+        "pattern": "Net-(R7-Pad2)"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "Net-(R8-Pad2)"
+      },
+      {
+        "netclass": "Logic",
         "pattern": "Net-(U1-GPIO15)"
       },
       {
-        "netclass": "Logic",
+        "netclass": "Primary12V",
         "pattern": "Net-(U3-O1)"
       },
       {
-        "netclass": "Logic",
+        "netclass": "Primary12V",
         "pattern": "Net-(U3-O2)"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "slash"
       },
       {
         "netclass": "Mechanical",
@@ -813,8 +833,8 @@
         "pattern": "unconnected-(H4-Pad1)"
       },
       {
-        "netclass": "Logic",
-        "pattern": "slash"
+        "netclass": "ValvePower",
+        "pattern": "unconnected-(K2-NC-Pad1)"
       },
       {
         "netclass": "Logic",
@@ -909,43 +929,43 @@
         "pattern": "unconnected-(U1-NC-Pad35)"
       },
       {
-        "netclass": "Logic",
+        "netclass": "Primary12V",
         "pattern": "unconnected-(U3-I3-Pad3)"
       },
       {
-        "netclass": "Logic",
+        "netclass": "Primary12V",
         "pattern": "unconnected-(U3-I4-Pad4)"
       },
       {
-        "netclass": "Logic",
+        "netclass": "Primary12V",
         "pattern": "unconnected-(U3-I5-Pad5)"
       },
       {
-        "netclass": "Logic",
+        "netclass": "Primary12V",
         "pattern": "unconnected-(U3-I6-Pad6)"
       },
       {
-        "netclass": "Logic",
+        "netclass": "Primary12V",
         "pattern": "unconnected-(U3-I7-Pad7)"
       },
       {
-        "netclass": "Logic",
+        "netclass": "Primary12V",
         "pattern": "unconnected-(U3-O3-Pad14)"
       },
       {
-        "netclass": "Logic",
+        "netclass": "Primary12V",
         "pattern": "unconnected-(U3-O4-Pad13)"
       },
       {
-        "netclass": "Logic",
+        "netclass": "Primary12V",
         "pattern": "unconnected-(U3-O5-Pad12)"
       },
       {
-        "netclass": "Logic",
+        "netclass": "Primary12V",
         "pattern": "unconnected-(U3-O6-Pad11)"
       },
       {
-        "netclass": "Logic",
+        "netclass": "Primary12V",
         "pattern": "unconnected-(U3-O7-Pad10)"
       }
     ]

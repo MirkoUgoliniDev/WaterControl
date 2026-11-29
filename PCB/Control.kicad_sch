@@ -1,8 +1,251 @@
-(kicad_sch (version 20250114) (generator "eeschema") (generator_version "10.0")
+(kicad_sch (version 20251024) (generator "eeschema") (generator_version "10.0")
 (uuid "e2aeb05a-f622-5d67-82cb-d8354a0b158f")
 (paper "A4")
-(title_block (title "WaterControl") (rev "0.1") (comment 1 "Controllo valvola - rele K1/K2 + ULN2003A") (comment 2 "Generato 2026-09-07 da docs/Rele/README.md"))
+(title_block (title "WaterControl") (rev "0.1") (comment 1 "Controllo valvola - rele K1/K2 VE12H-K + ULN2003A + PC817") (comment 2 "Generato 2026-09-07 da docs/Rele/README.md"))
 (lib_symbols
+(symbol "power:+12V"
+	(power global)
+	(pin_numbers
+		(hide yes))
+	(pin_names
+		(offset 0)
+		(hide yes))
+	(exclude_from_sim no)
+	(in_bom yes)
+	(on_board yes)
+	(in_pos_files yes)
+	(duplicate_pin_numbers_are_jumpers no)
+	(property "Reference" "#PWR"
+		(at 0 -3.81 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(hide yes)
+		(effects
+			(font
+				(size 1.27 1.27))))
+	(property "Value" "+12V"
+		(at 0 3.556 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(effects
+			(font
+				(size 1.27 1.27))))
+	(property "Footprint" ""
+		(at 0 0 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(hide yes)
+		(effects
+			(font
+				(size 1.27 1.27))))
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(hide yes)
+		(effects
+			(font
+				(size 1.27 1.27))))
+	(property "Description" "Power symbol creates a global label with name \"+12V\""
+		(at 0 0 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(hide yes)
+		(effects
+			(font
+				(size 1.27 1.27))))
+	(property "ki_keywords" "global power"
+		(at 0 0 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(hide yes)
+		(effects
+			(font
+				(size 1.27 1.27))))
+	(symbol "+12V_0_1"
+		(polyline
+			(pts
+				(xy -0.762 1.27)
+				(xy 0 2.54))
+			(stroke
+				(width 0)
+				(type default))
+			(fill
+				(type none)))
+		(polyline
+			(pts
+				(xy 0 2.54)
+				(xy 0.762 1.27))
+			(stroke
+				(width 0)
+				(type default))
+			(fill
+				(type none)))
+		(polyline
+			(pts
+				(xy 0 0)
+				(xy 0 2.54))
+			(stroke
+				(width 0)
+				(type default))
+			(fill
+				(type none))))
+	(symbol "+12V_1_1"
+		(pin power_in line
+			(at 0 0 90)
+			(length 0)
+			(name ""
+				(effects
+					(font
+						(size 1.27 1.27))))
+			(number "1"
+				(effects
+					(font
+						(size 1.27 1.27))))))
+	(embedded_fonts no))
+(symbol "power:GNDPWR"
+	(power global)
+	(pin_numbers
+		(hide yes))
+	(pin_names
+		(offset 0)
+		(hide yes))
+	(exclude_from_sim no)
+	(in_bom yes)
+	(on_board yes)
+	(in_pos_files yes)
+	(duplicate_pin_numbers_are_jumpers no)
+	(property "Reference" "#PWR"
+		(at 0 -5.08 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(hide yes)
+		(effects
+			(font
+				(size 1.27 1.27))))
+	(property "Value" "GNDPWR"
+		(at 0 -3.302 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(effects
+			(font
+				(size 1.27 1.27))))
+	(property "Footprint" ""
+		(at 0 -1.27 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(hide yes)
+		(effects
+			(font
+				(size 1.27 1.27))))
+	(property "Datasheet" ""
+		(at 0 -1.27 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(hide yes)
+		(effects
+			(font
+				(size 1.27 1.27))))
+	(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
+		(at 0 0 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(hide yes)
+		(effects
+			(font
+				(size 1.27 1.27))))
+	(property "ki_keywords" "global ground"
+		(at 0 0 0)
+		(show_name no)
+		(do_not_autoplace no)
+		(hide yes)
+		(effects
+			(font
+				(size 1.27 1.27))))
+	(symbol "GNDPWR_0_1"
+		(polyline
+			(pts
+				(xy -1.016 -1.27)
+				(xy -1.27 -2.032)
+				(xy -1.27 -2.032))
+			(stroke
+				(width 0.2032)
+				(type default))
+			(fill
+				(type none)))
+		(polyline
+			(pts
+				(xy -0.508 -1.27)
+				(xy -0.762 -2.032)
+				(xy -0.762 -2.032))
+			(stroke
+				(width 0.2032)
+				(type default))
+			(fill
+				(type none)))
+		(polyline
+			(pts
+				(xy 0 -1.27)
+				(xy 0 0))
+			(stroke
+				(width 0)
+				(type default))
+			(fill
+				(type none)))
+		(polyline
+			(pts
+				(xy 0 -1.27)
+				(xy -0.254 -2.032)
+				(xy -0.254 -2.032))
+			(stroke
+				(width 0.2032)
+				(type default))
+			(fill
+				(type none)))
+		(polyline
+			(pts
+				(xy 0.508 -1.27)
+				(xy 0.254 -2.032)
+				(xy 0.254 -2.032))
+			(stroke
+				(width 0.2032)
+				(type default))
+			(fill
+				(type none)))
+		(polyline
+			(pts
+				(xy 1.016 -1.27)
+				(xy -1.016 -1.27)
+				(xy -1.016 -1.27))
+			(stroke
+				(width 0.2032)
+				(type default))
+			(fill
+				(type none)))
+		(polyline
+			(pts
+				(xy 1.016 -1.27)
+				(xy 0.762 -2.032)
+				(xy 0.762 -2.032)
+				(xy 0.762 -2.032))
+			(stroke
+				(width 0.2032)
+				(type default))
+			(fill
+				(type none))))
+	(symbol "GNDPWR_1_1"
+		(pin power_in line
+			(at 0 0 270)
+			(length 0)
+			(name ""
+				(effects
+					(font
+						(size 1.27 1.27))))
+			(number "1"
+				(effects
+					(font
+						(size 1.27 1.27))))))
+	(embedded_fonts no))
 (symbol "Transistor_Array:ULN2003A"
 	(exclude_from_sim no)
 	(in_bom yes)
@@ -350,484 +593,52 @@
 					(font
 						(size 1.27 1.27))))))
 	(embedded_fonts no))
-(symbol "Relay:G2RL-1-E"
-	(exclude_from_sim no)
-	(in_bom yes)
-	(on_board yes)
-	(in_pos_files yes)
-	(duplicate_pin_numbers_are_jumpers no)
-	(property "Reference" "K"
-		(at 11.43 3.81 0)
-		(show_name no)
-		(do_not_autoplace no)
-		(effects
-			(font
-				(size 1.27 1.27))
-			(justify left)))
-	(property "Value" "G2RL-1-E"
-		(at 11.43 1.27 0)
-		(show_name no)
-		(do_not_autoplace no)
-		(effects
-			(font
-				(size 1.27 1.27))
-			(justify left)))
-	(property "Footprint" "Relay_THT:Relay_SPDT_Omron_G2RL-1-E"
-		(at 11.43 -1.27 0)
-		(show_name no)
-		(do_not_autoplace no)
-		(hide yes)
-		(effects
-			(font
-				(size 1.27 1.27))
-			(justify left)))
-	(property "Datasheet" "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g2rl.pdf"
-		(at 0 0 0)
-		(show_name no)
-		(do_not_autoplace no)
-		(hide yes)
-		(effects
-			(font
-				(size 1.27 1.27))))
-	(property "Description" "General Purpose Low Profile Relay SPDT Through Hole High Capacity, Omron G2RL series, 16A 250VAC"
-		(at 0 0 0)
-		(show_name no)
-		(do_not_autoplace no)
-		(hide yes)
-		(effects
-			(font
-				(size 1.27 1.27))))
-	(property "ki_keywords" "Single Pole Relay SPDT Omron High Capacity"
-		(at 0 0 0)
-		(show_name no)
-		(do_not_autoplace no)
-		(hide yes)
-		(effects
-			(font
-				(size 1.27 1.27))))
-	(property "ki_fp_filters" "Relay?SPDT?Omron?G2RL*E*"
-		(at 0 0 0)
-		(show_name no)
-		(do_not_autoplace no)
-		(hide yes)
-		(effects
-			(font
-				(size 1.27 1.27))))
-	(symbol "G2RL-1-E_0_0"
-		(polyline
-			(pts
-				(xy 7.62 5.08)
-				(xy 7.62 2.54)
-				(xy 6.985 3.175)
-				(xy 7.62 3.81))
-			(stroke
-				(width 0)
-				(type default))
-			(fill
-				(type none))))
-	(symbol "G2RL-1-E_0_1"
-		(rectangle
-			(start -10.16 5.08)
-			(end 10.16 -5.08)
-			(stroke
-				(width 0.254)
-				(type default))
-			(fill
-				(type background)))
-		(rectangle
-			(start -8.255 1.905)
-			(end -1.905 -1.905)
-			(stroke
-				(width 0.254)
-				(type default))
-			(fill
-				(type none)))
-		(polyline
-			(pts
-				(xy -7.62 -1.905)
-				(xy -2.54 1.905))
-			(stroke
-				(width 0.254)
-				(type default))
-			(fill
-				(type none)))
-		(polyline
-			(pts
-				(xy -5.08 5.08)
-				(xy -5.08 1.905))
-			(stroke
-				(width 0)
-				(type default))
-			(fill
-				(type none)))
-		(polyline
-			(pts
-				(xy -5.08 -5.08)
-				(xy -5.08 -1.905))
-			(stroke
-				(width 0)
-				(type default))
-			(fill
-				(type none)))
-		(polyline
-			(pts
-				(xy -1.905 0)
-				(xy -1.27 0))
-			(stroke
-				(width 0.254)
-				(type default))
-			(fill
-				(type none)))
-		(polyline
-			(pts
-				(xy -0.635 0)
-				(xy 0 0))
-			(stroke
-				(width 0.254)
-				(type default))
-			(fill
-				(type none)))
-		(polyline
-			(pts
-				(xy 0.635 0)
-				(xy 1.27 0))
-			(stroke
-				(width 0.254)
-				(type default))
-			(fill
-				(type none)))
-		(polyline
-			(pts
-				(xy 1.905 0)
-				(xy 2.54 0))
-			(stroke
-				(width 0.254)
-				(type default))
-			(fill
-				(type none)))
-		(polyline
-			(pts
-				(xy 2.54 5.08)
-				(xy 2.54 2.54)
-				(xy 3.175 3.175)
-				(xy 2.54 3.81))
-			(stroke
-				(width 0)
-				(type default))
-			(fill
-				(type outline)))
-		(polyline
-			(pts
-				(xy 3.175 0)
-				(xy 3.81 0))
-			(stroke
-				(width 0.254)
-				(type default))
-			(fill
-				(type none)))
-		(polyline
-			(pts
-				(xy 5.08 -2.54)
-				(xy 3.175 3.81))
-			(stroke
-				(width 0.508)
-				(type default))
-			(fill
-				(type none)))
-		(polyline
-			(pts
-				(xy 5.08 -2.54)
-				(xy 5.08 -5.08))
-			(stroke
-				(width 0)
-				(type default))
-			(fill
-				(type none))))
-	(symbol "G2RL-1-E_1_1"
-		(pin passive line
-			(at 5.08 -7.62 90)
-			(length 2.54)
-			(name ""
-				(effects
-					(font
-						(size 1.27 1.27))))
-			(number "11"
-				(effects
-					(font
-						(size 1.27 1.27)))))
-		(pin passive line
-			(at 2.54 7.62 270)
-			(length 2.54)
-			(name ""
-				(effects
-					(font
-						(size 1.27 1.27))))
-			(number "12"
-				(effects
-					(font
-						(size 1.27 1.27)))))
-		(pin passive line
-			(at 7.62 7.62 270)
-			(length 2.54)
-			(name ""
-				(effects
-					(font
-						(size 1.27 1.27))))
-			(number "14"
-				(effects
-					(font
-						(size 1.27 1.27)))))
-		(pin passive line
-			(at -5.08 7.62 270)
-			(length 2.54)
-			(name ""
-				(effects
-					(font
-						(size 1.27 1.27))))
-			(number "A1"
-				(effects
-					(font
-						(size 1.27 1.27)))))
-		(pin passive line
-			(at -5.08 -7.62 90)
-			(length 2.54)
-			(name ""
-				(effects
-					(font
-						(size 1.27 1.27))))
-			(number "A2"
-				(effects
-					(font
-						(size 1.27 1.27))))))
-	(embedded_fonts no))
-(symbol "Relay:G2RL-1A-E"
-	(exclude_from_sim no)
-	(in_bom yes)
-	(on_board yes)
-	(in_pos_files yes)
-	(duplicate_pin_numbers_are_jumpers no)
-	(property "Reference" "K"
-		(at 11.43 3.81 0)
-		(show_name no)
-		(do_not_autoplace no)
-		(effects
-			(font
-				(size 1.27 1.27))
-			(justify left)))
-	(property "Value" "G2RL-1A-E"
-		(at 11.43 1.27 0)
-		(show_name no)
-		(do_not_autoplace no)
-		(effects
-			(font
-				(size 1.27 1.27))
-			(justify left)))
-	(property "Footprint" "Relay_THT:Relay_SPST_Omron_G2RL-1A-E"
-		(at 11.43 -1.27 0)
-		(show_name no)
-		(do_not_autoplace no)
-		(hide yes)
-		(effects
-			(font
-				(size 1.27 1.27))
-			(justify left)))
-	(property "Datasheet" "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g2rl.pdf"
-		(at 0 0 0)
-		(show_name no)
-		(do_not_autoplace no)
-		(hide yes)
-		(effects
-			(font
-				(size 1.27 1.27))))
-	(property "Description" "General Purpose Low Profile Relay SPST Through Hole High Capacity, Omron G2RL series, Normally Open, 16A 250VAC"
-		(at 0 0 0)
-		(show_name no)
-		(do_not_autoplace no)
-		(hide yes)
-		(effects
-			(font
-				(size 1.27 1.27))))
-	(property "ki_keywords" "Single Pole Relay SPST Omron NO High Capacity"
-		(at 0 0 0)
-		(show_name no)
-		(do_not_autoplace no)
-		(hide yes)
-		(effects
-			(font
-				(size 1.27 1.27))))
-	(property "ki_fp_filters" "Relay?SPST?Omron?G2RL*E*"
-		(at 0 0 0)
-		(show_name no)
-		(do_not_autoplace no)
-		(hide yes)
-		(effects
-			(font
-				(size 1.27 1.27))))
-	(symbol "G2RL-1A-E_0_0"
-		(polyline
-			(pts
-				(xy 7.62 5.08)
-				(xy 7.62 2.54)
-				(xy 6.985 3.175)
-				(xy 7.62 3.81))
-			(stroke
-				(width 0)
-				(type default))
-			(fill
-				(type none))))
-	(symbol "G2RL-1A-E_0_1"
-		(rectangle
-			(start -10.16 5.08)
-			(end 10.16 -5.08)
-			(stroke
-				(width 0.254)
-				(type default))
-			(fill
-				(type background)))
-		(rectangle
-			(start -8.255 1.905)
-			(end -1.905 -1.905)
-			(stroke
-				(width 0.254)
-				(type default))
-			(fill
-				(type none)))
-		(polyline
-			(pts
-				(xy -7.62 -1.905)
-				(xy -2.54 1.905))
-			(stroke
-				(width 0.254)
-				(type default))
-			(fill
-				(type none)))
-		(polyline
-			(pts
-				(xy -5.08 5.08)
-				(xy -5.08 1.905))
-			(stroke
-				(width 0)
-				(type default))
-			(fill
-				(type none)))
-		(polyline
-			(pts
-				(xy -5.08 -5.08)
-				(xy -5.08 -1.905))
-			(stroke
-				(width 0)
-				(type default))
-			(fill
-				(type none)))
-		(polyline
-			(pts
-				(xy -1.905 0)
-				(xy -1.27 0))
-			(stroke
-				(width 0.254)
-				(type default))
-			(fill
-				(type none)))
-		(polyline
-			(pts
-				(xy -0.635 0)
-				(xy 0 0))
-			(stroke
-				(width 0.254)
-				(type default))
-			(fill
-				(type none)))
-		(polyline
-			(pts
-				(xy 0.635 0)
-				(xy 1.27 0))
-			(stroke
-				(width 0.254)
-				(type default))
-			(fill
-				(type none)))
-		(polyline
-			(pts
-				(xy 1.905 0)
-				(xy 2.54 0))
-			(stroke
-				(width 0.254)
-				(type default))
-			(fill
-				(type none)))
-		(polyline
-			(pts
-				(xy 3.175 0)
-				(xy 3.81 0))
-			(stroke
-				(width 0.254)
-				(type default))
-			(fill
-				(type none)))
-		(polyline
-			(pts
-				(xy 5.08 -2.54)
-				(xy 3.175 3.81))
-			(stroke
-				(width 0.508)
-				(type default))
-			(fill
-				(type none)))
-		(polyline
-			(pts
-				(xy 5.08 -2.54)
-				(xy 5.08 -5.08))
-			(stroke
-				(width 0)
-				(type default))
-			(fill
-				(type none))))
-	(symbol "G2RL-1A-E_1_1"
-		(pin passive line
-			(at 5.08 -7.62 90)
-			(length 2.54)
-			(name ""
-				(effects
-					(font
-						(size 1.27 1.27))))
-			(number "13"
-				(effects
-					(font
-						(size 1.27 1.27)))))
-		(pin passive line
-			(at 7.62 7.62 270)
-			(length 2.54)
-			(name ""
-				(effects
-					(font
-						(size 1.27 1.27))))
-			(number "14"
-				(effects
-					(font
-						(size 1.27 1.27)))))
-		(pin passive line
-			(at -5.08 7.62 270)
-			(length 2.54)
-			(name ""
-				(effects
-					(font
-						(size 1.27 1.27))))
-			(number "A1"
-				(effects
-					(font
-						(size 1.27 1.27)))))
-		(pin passive line
-			(at -5.08 -7.62 90)
-			(length 2.54)
-			(name ""
-				(effects
-					(font
-						(size 1.27 1.27))))
-			(number "A2"
-				(effects
-					(font
-						(size 1.27 1.27))))))
-	(embedded_fonts no))
+(symbol "KiCadGen:VE12H-K"
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes)
+    (duplicate_pin_numbers_are_jumpers no)
+    (pin_names (offset 0.508) (hide yes))
+    (property "Reference" "K" (at 0 12.7 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "Value" "VE12H-K" (at 0 10.16 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "KiCadGen:VE12H-K" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "~" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+    (property "Description" "Takamisawa VE-type single-pole changeover through-hole relay, five terminals" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+    (property "ki_keywords" "relay SPDT THT Takamisawa VE" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+    (property "ki_fp_filters" "VE12H-K*" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+    (symbol "VE12H-K_0_1"
+      (rectangle (start -10.16 5.08) (end 10.16 -5.08)
+        (stroke (width 0.254) (type default)) (fill (type background)))
+      (rectangle (start -8.255 1.905) (end -1.905 -1.905) (stroke (width 0.254) (type default)) (fill (type none)))
+      (polyline (pts (xy -7.62 -1.905) (xy -2.54 1.905)) (stroke (width 0.254) (type default)) (fill (type none)))
+      (polyline (pts (xy -5.08 5.08) (xy -5.08 1.905)) (stroke (width 0) (type default)) (fill (type none)))
+      (polyline (pts (xy -5.08 -5.08) (xy -5.08 -1.905)) (stroke (width 0) (type default)) (fill (type none)))
+      (polyline (pts (xy -2.54 0) (xy -1.905 0)) (stroke (width 0.254) (type default)) (fill (type none)))
+      (polyline (pts (xy -1.27 0) (xy -0.635 0)) (stroke (width 0.254) (type default)) (fill (type none)))
+      (polyline (pts (xy 0 0) (xy 0.635 0)) (stroke (width 0.254) (type default)) (fill (type none)))
+      (polyline (pts (xy 1.27 0) (xy 1.905 0)) (stroke (width 0.254) (type default)) (fill (type none)))
+      (polyline (pts (xy 5.08 -2.54) (xy 3.175 3.81)) (stroke (width 0.508) (type default)) (fill (type none)))
+      (polyline (pts (xy 5.08 -2.54) (xy 5.08 -5.08)) (stroke (width 0) (type default)) (fill (type none)))
+      (polyline (pts (xy 2.54 5.08) (xy 2.54 2.54) (xy 3.175 3.175) (xy 2.54 3.81)) (stroke (width 0) (type default)) (fill (type outline)))
+      (polyline (pts (xy 7.62 5.08) (xy 7.62 2.54) (xy 6.985 3.175) (xy 7.62 3.81)) (stroke (width 0) (type default)) (fill (type none)))
+    )
+    (symbol "VE12H-K_1_1"
+      (pin passive line (at 2.54 7.62 270) (length 2.54)
+        (name "NC" (effects (font (size 1.27 1.27))))
+        (number "1" (effects (font (size 1.27 1.27)))))
+      (pin passive line (at -5.08 7.62 270) (length 2.54)
+        (name "Coil" (effects (font (size 1.27 1.27))))
+        (number "2" (effects (font (size 1.27 1.27)))))
+      (pin passive line (at -5.08 -7.62 90) (length 2.54)
+        (name "Coil" (effects (font (size 1.27 1.27))))
+        (number "3" (effects (font (size 1.27 1.27)))))
+      (pin passive line (at 7.62 7.62 270) (length 2.54)
+        (name "NO" (effects (font (size 1.27 1.27))))
+        (number "4" (effects (font (size 1.27 1.27)))))
+      (pin passive line (at 5.08 -7.62 90) (length 2.54)
+        (name "COM" (effects (font (size 1.27 1.27))))
+        (number "5" (effects (font (size 1.27 1.27)))))
+    )
+    (embedded_fonts no)
+  )
 (symbol "Device:C"
 	(pin_numbers
 		(hide yes))
@@ -2546,9 +2357,9 @@
 (instances (project "WaterControl-PCB" (path "/042799f4-6386-4410-ba07-9959dfcce331/e72684fc-7669-5aff-9d70-7591af509ba8" (reference "U3") (unit 1))))
 )
 (wire (pts (xy 55.88 96.52) (xy 50.80 96.52)) (stroke (width 0) (type default)) (uuid "1c76044c-4428-5e82-8301-110a9bfc70f9"))
-(hierarchical_label "RELAY_K1" (shape input) (at 50.80 96.52 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "06fa9f10-aad2-5da8-93e1-84222be9869c"))
+(label "K1_DRV" (at 50.80 96.52 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "06fa9f10-aad2-5da8-93e1-84222be9869c"))
 (wire (pts (xy 55.88 99.06) (xy 50.80 99.06)) (stroke (width 0) (type default)) (uuid "425e30ab-922e-519e-8ebc-fe0b6a48b8cc"))
-(hierarchical_label "RELAY_K2" (shape input) (at 50.80 99.06 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "c3df3dbe-2b94-5d4e-8c98-c2c3db7f814d"))
+(label "K2_DRV" (at 50.80 99.06 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "c3df3dbe-2b94-5d4e-8c98-c2c3db7f814d"))
 (no_connect (at 55.88 101.60) (uuid "57705eba-f2d8-55c3-a6ce-54912085e33f"))
 (no_connect (at 76.20 101.60) (uuid "0a74be27-10b5-5194-a2cb-db3e90b8b605"))
 (no_connect (at 55.88 104.14) (uuid "3de3c95b-339c-5337-92b4-2ab993a8aff2"))
@@ -2560,9 +2371,9 @@
 (no_connect (at 55.88 111.76) (uuid "7a6ab9eb-efae-509f-9c36-3f8fe124fd59"))
 (no_connect (at 76.20 111.76) (uuid "fb6ffeba-ed10-500b-b33d-7eac8fe60f37"))
 (wire (pts (xy 66.04 116.84) (xy 66.04 121.92)) (stroke (width 0) (type default)) (uuid "189c285b-87c8-5457-acef-0d80915440fe"))
-(symbol (lib_id "power:GND") (at 66.04 121.92 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "179ae369-5df8-5c3c-997a-872569c0fc5e")
+(symbol (lib_id "power:GNDPWR") (at 66.04 121.92 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "179ae369-5df8-5c3c-997a-872569c0fc5e")
 (property "Reference" "#PWR101" (at 66.04 121.92 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "Value" "GND" (at 66.04 124.92 0) (effects (font (size 1.27 1.27))))
+(property "Value" "GNDPWR" (at 66.04 124.92 0) (effects (font (size 1.27 1.27))))
 (property "Footprint" "" (at 66.04 121.92 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 66.04 121.92 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (pin "1" (uuid "528e2c1b-9b3a-53ab-8b35-194284b3ff74"))
@@ -2570,9 +2381,9 @@
 )
 (wire (pts (xy 76.20 91.44) (xy 78.74 91.44)) (stroke (width 0) (type default)) (uuid "1a7d5001-8682-5ac3-96d2-353dfd3e8aed"))
 (wire (pts (xy 78.74 91.44) (xy 78.74 88.90)) (stroke (width 0) (type default)) (uuid "0769a808-b33d-5786-9399-63c188336b97"))
-(symbol (lib_id "power:+5V") (at 78.74 88.90 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "b67daca2-c7b6-5eea-a3cf-6c0d3566ee3c")
+(symbol (lib_id "power:+12V") (at 78.74 88.90 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "b67daca2-c7b6-5eea-a3cf-6c0d3566ee3c")
 (property "Reference" "#PWR102" (at 78.74 88.90 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "Value" "+5V" (at 78.74 85.90 0) (effects (font (size 1.27 1.27))))
+(property "Value" "+12V" (at 78.74 85.90 0) (effects (font (size 1.27 1.27))))
 (property "Footprint" "" (at 78.74 88.90 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 78.74 88.90 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (pin "1" (uuid "b05c7ab4-a672-5139-8ae5-f18a4a949195"))
@@ -2584,25 +2395,25 @@
 (wire (pts (xy 96.52 99.06) (xy 96.52 142.24)) (stroke (width 0) (type default)) (uuid "0d984150-3662-543d-aa1e-3cbfd81f08fc"))
 (wire (pts (xy 96.52 142.24) (xy 104.14 142.24)) (stroke (width 0) (type default)) (uuid "c5c157f1-8bd7-576e-a7c7-ff0f0172bb37"))
 (wire (pts (xy 104.14 142.24) (xy 104.14 137.16)) (stroke (width 0) (type default)) (uuid "927a4c7e-7159-588d-9cb6-9682ce16b890"))
-(symbol (lib_id "Relay:G2RL-1-E") (at 109.22 83.82 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced no) (uuid "0d7299a4-8283-5d02-b65c-774a4a87c86d")
+(symbol (lib_id "KiCadGen:VE12H-K") (at 109.22 83.82 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced no) (uuid "0d7299a4-8283-5d02-b65c-774a4a87c86d")
 (property "Reference" "K1" (at 109.22 72.32 0) (effects (font (size 1.27 1.27))))
-(property "Value" "G5RL-1-E-HR-5VDC" (at 109.22 95.82 0) (effects (font (size 1.27 1.27))))
-(property "Footprint" "Relay_THT:Relay_SPDT_Omron_G2RL-1-E" (at 109.22 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "Datasheet" "C:/Lavori/ESP-IDF/WaterControl_IDF/docs/Rele/G5RL.pdf" (at 109.22 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "Manufacturer" "Omron" (at 109.22 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "MPN" "G5RL-1-E-HR-5VDC" (at 109.22 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "Note" "SPDT 16A, bobina 5VDC 80mA; footprint identico al G2RL-1-E" (at 109.22 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(pin "11" (uuid "67c18724-397b-56ec-a7b7-5777e816e4c2"))
-(pin "12" (uuid "5f5b0ee9-be4e-5507-9f42-edcd2b0f9312"))
-(pin "14" (uuid "aa8cd452-a6c8-54fd-bccd-e705c9eb4921"))
-(pin "A1" (uuid "705c7d98-525b-5f39-a5ac-f2d22c0b1d95"))
-(pin "A2" (uuid "e99327e5-9816-5301-9afc-3204cd6bbdad"))
+(property "Value" "VE12H-K" (at 109.22 95.82 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "KiCadGen:VE12H-K" (at 109.22 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "C:/Lavori/ESP-IDF/WaterControl/Firmware/docs/Rele/VE12H-K/datasheet.pdf" (at 109.22 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Manufacturer" "Fujitsu (Takamisawa)" (at 109.22 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "MPN" "VE-12H-K" (at 109.22 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Note" "SPDT, contatti 5A NO / 3A NC 250VAC; bobina 12VDC 400 ohm (30 mA) dal +12V tramite U3. Fuori produzione dal 2020" (at 109.22 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "92ecf0eb-99f0-5166-8492-33baeae920e9"))
+(pin "2" (uuid "c74b35b7-c0b0-55b2-a18b-e5c107f192df"))
+(pin "3" (uuid "d2b82e91-049c-5eb8-9aa6-7832855b9bb4"))
+(pin "4" (uuid "1291d775-6adb-5b53-8510-13cc621e54ba"))
+(pin "5" (uuid "cdaab8eb-ed90-5e5d-9363-581fe854050e"))
 (instances (project "WaterControl-PCB" (path "/042799f4-6386-4410-ba07-9959dfcce331/e72684fc-7669-5aff-9d70-7591af509ba8" (reference "K1") (unit 1))))
 )
 (wire (pts (xy 104.14 76.20) (xy 104.14 71.12)) (stroke (width 0) (type default)) (uuid "dcfeb5c4-aa99-5529-8753-e91378ad3c15"))
-(symbol (lib_id "power:+5V") (at 104.14 71.12 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "deaf9a60-e717-50c2-9b8c-d09a5a15add2")
+(symbol (lib_id "power:+12V") (at 104.14 71.12 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "deaf9a60-e717-50c2-9b8c-d09a5a15add2")
 (property "Reference" "#PWR103" (at 104.14 71.12 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "Value" "+5V" (at 104.14 68.12 0) (effects (font (size 1.27 1.27))))
+(property "Value" "+12V" (at 104.14 68.12 0) (effects (font (size 1.27 1.27))))
 (property "Footprint" "" (at 104.14 71.12 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 104.14 71.12 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (pin "1" (uuid "0dc69fdf-70a4-59f2-9df9-33fdec58e028"))
@@ -2615,24 +2426,25 @@
 (wire (pts (xy 114.30 91.44) (xy 114.30 99.06)) (stroke (width 0) (type default)) (uuid "b2e3775e-741a-594b-9fce-86864c315c64"))
 (wire (pts (xy 114.30 99.06) (xy 121.92 99.06)) (stroke (width 0) (type default)) (uuid "4e88da9e-b493-51b6-ab0f-8f29709a57dd"))
 (label "MOTORE" (at 121.92 99.06 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c43c0dca-1373-5c1b-be5f-016dc0842181"))
-(symbol (lib_id "Relay:G2RL-1A-E") (at 109.22 129.54 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced no) (uuid "79c111cd-14c2-5425-8d64-2c9b697283a1")
+(symbol (lib_id "KiCadGen:VE12H-K") (at 109.22 129.54 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced no) (uuid "79c111cd-14c2-5425-8d64-2c9b697283a1")
 (property "Reference" "K2" (at 109.22 118.04 0) (effects (font (size 1.27 1.27))))
-(property "Value" "G5RL-1A-E-HR-5VDC" (at 109.22 141.54 0) (effects (font (size 1.27 1.27))))
-(property "Footprint" "Relay_THT:Relay_SPST_Omron_G2RL-1A-E" (at 109.22 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "Datasheet" "C:/Lavori/ESP-IDF/WaterControl_IDF/docs/Rele/G5RL.pdf" (at 109.22 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "Manufacturer" "Omron" (at 109.22 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "MPN" "G5RL-1A-E-HR-5VDC" (at 109.22 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "Note" "SPST-NO 16A, bobina 5VDC 80mA; footprint identico al G2RL-1A-E" (at 109.22 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(pin "13" (uuid "4e04cefd-dc3c-5c76-8a5e-c8f320fd4f77"))
-(pin "14" (uuid "958c0eb4-4ce9-598d-82eb-3ff2eea58ab6"))
-(pin "A1" (uuid "4569a8bc-c488-5e9e-b0c0-8f81d3c8db8d"))
-(pin "A2" (uuid "b3f7fa64-2645-59fa-bfa8-78e840cf5976"))
+(property "Value" "VE12H-K" (at 109.22 141.54 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "KiCadGen:VE12H-K" (at 109.22 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "C:/Lavori/ESP-IDF/WaterControl/Firmware/docs/Rele/VE12H-K/datasheet.pdf" (at 109.22 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Manufacturer" "Fujitsu (Takamisawa)" (at 109.22 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "MPN" "VE-12H-K" (at 109.22 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Note" "Usato solo il contatto NO (pin 1 NC libero); bobina 12VDC 400 ohm (30 mA) dal +12V tramite U3. Fuori produzione dal 2020" (at 109.22 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "717e3625-6525-5e63-8bde-b09622b85226"))
+(pin "2" (uuid "f330ac7e-e4de-5170-b513-53e89f467722"))
+(pin "3" (uuid "d7b3c8ba-4123-5e2f-88ca-f410a33911a2"))
+(pin "4" (uuid "1cb1ff66-ed53-583e-ba4f-67106c5ef8ab"))
+(pin "5" (uuid "a39a6338-f058-50d4-a8a4-3a58ccd0ae55"))
 (instances (project "WaterControl-PCB" (path "/042799f4-6386-4410-ba07-9959dfcce331/e72684fc-7669-5aff-9d70-7591af509ba8" (reference "K2") (unit 1))))
 )
 (wire (pts (xy 104.14 121.92) (xy 104.14 116.84)) (stroke (width 0) (type default)) (uuid "9255ac23-e4a5-5c75-a05e-a46cdd9b150e"))
-(symbol (lib_id "power:+5V") (at 104.14 116.84 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "d3271f69-4aed-52b1-8503-b6ee0645ef96")
+(symbol (lib_id "power:+12V") (at 104.14 116.84 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "d3271f69-4aed-52b1-8503-b6ee0645ef96")
 (property "Reference" "#PWR104" (at 104.14 116.84 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "Value" "+5V" (at 104.14 113.84 0) (effects (font (size 1.27 1.27))))
+(property "Value" "+12V" (at 104.14 113.84 0) (effects (font (size 1.27 1.27))))
 (property "Footprint" "" (at 104.14 116.84 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 104.14 116.84 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (pin "1" (uuid "ec26fe5f-6e36-5eae-b116-f6000de0a91d"))
@@ -2983,9 +2795,131 @@
 (text "Verificare con il tester quale filo e' il comune del micro prima del cablaggio. Con valvola 230VAC:\nR1/R3 = 47k 2W e distanze >= 8mm." (exclude_from_sim no) (at 40.00 186.80 0) (effects (font (size 1.1 1.1)) (justify left top)) (uuid "7f2d44ab-7024-5310-a4f6-b82de468b630"))
 (text "Entrambi bassi o entrambi alti = guasto/cablaggio (contatto in scambio). Tempo corsa Caleffi: 40 s\n(10 s versioni *): timeout firmware." (exclude_from_sim no) (at 40.00 192.10 0) (effects (font (size 1.1 1.1)) (justify left top)) (uuid "0b4d8057-2235-5d8f-8062-b9e673c8cd27"))
 (text "Blocco di controllo valvola a 3 punti: K1 (SPDT) sceglie APRI/CHIUDI, K2 (SPST-NO) abilita il motore." (exclude_from_sim no) (at 40.00 40.00 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "e6523622-2ef2-544d-a516-83558c00fd94"))
-(text "Bobine 5VDC pilotate da U3 ULN2003A (COM a +5V = diodi di ricircolo interni). GPIO ESP32 -> IN1/IN2." (exclude_from_sim no) (at 40.00 44.00 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "6784d43f-4612-5334-89ba-7d1fe8e8180d"))
+(text "Bobine 12VDC (VE12H-K) da U3 ULN2003A sul lato +12V/GNDPWR (COM a +12V = diodi di ricircolo). GPIO -> PC817 U6/U7 -> IN1/IN2." (exclude_from_sim no) (at 40.00 44.00 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "6784d43f-4612-5334-89ba-7d1fe8e8180d"))
 (text "Firmware: diseccitare K2, attendere, commutare K1, attendere, rieccitare K2. Mai cambiare K1 sotto carico." (exclude_from_sim no) (at 40.00 48.00 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "436710f8-8623-51ae-9f25-a7b674235802"))
 (text "Lato potenza (F1, K1/K2 contatti, RV1, J3, J4): se 230VAC servono distanze di isolamento >= 8 mm\nverso 5V/ESP32," (exclude_from_sim no) (at 40.00 155.00 0) (effects (font (size 1.1 1.1)) (justify left top)) (uuid "0d85690c-cb97-5e71-a30f-bdfbadfbdc95"))
 (text "nessun rame sotto i rele' fra bobina e contatti, morsetti certificati. Collaudo solo da personale\nqualificato." (exclude_from_sim no) (at 40.00 160.30 0) (effects (font (size 1.1 1.1)) (justify left top)) (uuid "078e8e32-f0f3-5790-977f-0143e3361f99"))
-(text "K1 NC = CHIUDI (stato di riposo), K1 NO = APRI. Contatti -E: usare entrambi i terminali di ogni\ncontatto (footprint gia' doppio)." (exclude_from_sim no) (at 40.00 165.60 0) (effects (font (size 1.1 1.1)) (justify left top)) (uuid "be0afd31-7868-5b04-9e7c-7e9ab6c6f93f"))
+(text "K1 NC = CHIUDI (stato di riposo), K1 NO = APRI. K2 usa solo il contatto NO (COM = L_FUS).\nVE12H-K: 5A NO / 3A NC a 250VAC; fuori produzione dal 2020." (exclude_from_sim no) (at 40.00 165.60 0) (effects (font (size 1.1 1.1)) (justify left top)) (uuid "be0afd31-7868-5b04-9e7c-7e9ab6c6f93f"))
+(hierarchical_label "RELAY_K1" (shape input) (at 147.32 132.08 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "682bf0f9-a41b-5a6d-b3a6-d3e5bcfb2831"))
+(wire (pts (xy 147.32 132.08) (xy 151.13 132.08)) (stroke (width 0) (type default)) (uuid "34b6d454-a7ff-5764-a11c-1dca32b0fa02"))
+(symbol (lib_id "Device:R") (at 154.94 132.08 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced no) (uuid "ac209f46-cff1-5709-8451-13b6adc4fda6")
+(property "Reference" "R7" (at 154.94 127.00 90) (effects (font (size 1.27 1.27))))
+(property "Value" "680" (at 154.94 129.54 90) (effects (font (size 1.27 1.27))))
+(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal" (at 154.94 132.08 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 154.94 132.08 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Note" "LED PC817: (3,3V - 1,2V) / 680 = circa 3 mA" (at 154.94 132.08 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "f0328d3b-f8fd-52af-adcc-40391ee059ff"))
+(pin "2" (uuid "9d999bdb-b06e-5a9f-b53f-3761d5870438"))
+(instances (project "WaterControl-PCB" (path "/042799f4-6386-4410-ba07-9959dfcce331/e72684fc-7669-5aff-9d70-7591af509ba8" (reference "R7") (unit 1))))
+)
+(wire (pts (xy 158.75 132.08) (xy 162.56 132.08)) (stroke (width 0) (type default)) (uuid "98fee8d4-4a80-5889-a542-9c2bd20ad215"))
+(symbol (lib_id "Isolator:PC817") (at 170.18 134.62 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced no) (uuid "9acd6f98-59a8-5342-a391-45d0ca7b3517")
+(property "Reference" "U6" (at 170.18 128.12 0) (effects (font (size 1.27 1.27))))
+(property "Value" "PC817" (at 170.18 141.12 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "Package_DIP:DIP-4_W7.62mm" (at 170.18 134.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "https://global.sharp/products/device/lineup/data/pdf/datasheet/pc817xnnsz_e.pdf" (at 170.18 134.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Manufacturer" "Sharp" (at 170.18 134.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "MPN" "PC817X2NSZ0F" (at 170.18 134.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Note" "Isolamento fra GPIO (GND) e U3/bobine (GNDPWR)" (at 170.18 134.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "54fba963-2c69-58d7-aecd-a00f7881858e"))
+(pin "2" (uuid "d364e8fd-a9d3-57b5-8180-2d3b3d62103d"))
+(pin "3" (uuid "32372c5c-bfdc-5def-a25a-3def641c0c57"))
+(pin "4" (uuid "5fe8ec52-3e0f-5266-a303-1707305fce7d"))
+(instances (project "WaterControl-PCB" (path "/042799f4-6386-4410-ba07-9959dfcce331/e72684fc-7669-5aff-9d70-7591af509ba8" (reference "U6") (unit 1))))
+)
+(wire (pts (xy 162.56 137.16) (xy 162.56 139.70)) (stroke (width 0) (type default)) (uuid "628b8502-294c-520f-9229-37b517ff1273"))
+(symbol (lib_id "power:GND") (at 162.56 139.70 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "0d58859b-1c29-5ed2-a220-28bc5472c383")
+(property "Reference" "#PWR124" (at 162.56 139.70 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "GND" (at 162.56 142.70 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 162.56 139.70 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 162.56 139.70 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "fbb2424d-89f8-519c-b9b3-519e9f628a4e"))
+(instances (project "WaterControl-PCB" (path "/042799f4-6386-4410-ba07-9959dfcce331/e72684fc-7669-5aff-9d70-7591af509ba8" (reference "#PWR124") (unit 1))))
+)
+(wire (pts (xy 177.80 132.08) (xy 177.80 129.54)) (stroke (width 0) (type default)) (uuid "770916d2-c18e-51f9-b3c1-1c562e729d19"))
+(symbol (lib_id "power:+12V") (at 177.80 129.54 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "7a53833e-195a-564f-bca1-f1e6dae0d3a3")
+(property "Reference" "#PWR125" (at 177.80 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "+12V" (at 177.80 126.54 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 177.80 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 177.80 129.54 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "51ade039-b703-5a74-a598-124bb70f9c98"))
+(instances (project "WaterControl-PCB" (path "/042799f4-6386-4410-ba07-9959dfcce331/e72684fc-7669-5aff-9d70-7591af509ba8" (reference "#PWR125") (unit 1))))
+)
+(wire (pts (xy 177.80 137.16) (xy 182.88 137.16)) (stroke (width 0) (type default)) (uuid "99034e5a-0f5e-563d-abbd-2dc87d0bd650"))
+(label "K1_DRV" (at 182.88 137.16 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b8c11a44-fdf1-525c-bad1-e38bd5b5f619"))
+(hierarchical_label "RELAY_K2" (shape input) (at 147.32 149.86 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "08a76e9b-efb7-5d4a-8310-1ea625056eff"))
+(wire (pts (xy 147.32 149.86) (xy 151.13 149.86)) (stroke (width 0) (type default)) (uuid "f817a7e2-50ad-5767-a844-6f1bfc1e8333"))
+(symbol (lib_id "Device:R") (at 154.94 149.86 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced no) (uuid "93dc046e-5951-5b26-b3a2-70f81e208397")
+(property "Reference" "R8" (at 154.94 144.78 90) (effects (font (size 1.27 1.27))))
+(property "Value" "680" (at 154.94 147.32 90) (effects (font (size 1.27 1.27))))
+(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal" (at 154.94 149.86 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 154.94 149.86 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Note" "LED PC817: (3,3V - 1,2V) / 680 = circa 3 mA" (at 154.94 149.86 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "5bedf375-551b-5db4-84a6-8fe7717761e0"))
+(pin "2" (uuid "a6164b58-5291-54ce-a726-070373b45059"))
+(instances (project "WaterControl-PCB" (path "/042799f4-6386-4410-ba07-9959dfcce331/e72684fc-7669-5aff-9d70-7591af509ba8" (reference "R8") (unit 1))))
+)
+(wire (pts (xy 158.75 149.86) (xy 162.56 149.86)) (stroke (width 0) (type default)) (uuid "8fffac95-1bff-578a-83f2-4134c3d202cc"))
+(symbol (lib_id "Isolator:PC817") (at 170.18 152.40 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced no) (uuid "985f3367-3c70-5b6b-b13c-c2f2cf4cd86e")
+(property "Reference" "U7" (at 170.18 145.90 0) (effects (font (size 1.27 1.27))))
+(property "Value" "PC817" (at 170.18 158.90 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "Package_DIP:DIP-4_W7.62mm" (at 170.18 152.40 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "https://global.sharp/products/device/lineup/data/pdf/datasheet/pc817xnnsz_e.pdf" (at 170.18 152.40 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Manufacturer" "Sharp" (at 170.18 152.40 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "MPN" "PC817X2NSZ0F" (at 170.18 152.40 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Note" "Isolamento fra GPIO (GND) e U3/bobine (GNDPWR)" (at 170.18 152.40 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "398e5550-0dce-511c-b772-121062bbb19a"))
+(pin "2" (uuid "cbc7aa1d-51ea-5a5a-bb25-02b5174f379e"))
+(pin "3" (uuid "5f17d9d8-d365-50d5-a1d2-38811fca6e0f"))
+(pin "4" (uuid "82948a46-462f-5349-b6c6-765ae5a5a1be"))
+(instances (project "WaterControl-PCB" (path "/042799f4-6386-4410-ba07-9959dfcce331/e72684fc-7669-5aff-9d70-7591af509ba8" (reference "U7") (unit 1))))
+)
+(wire (pts (xy 162.56 154.94) (xy 162.56 157.48)) (stroke (width 0) (type default)) (uuid "33fd56ee-19a5-5e7c-accd-7898da956e61"))
+(symbol (lib_id "power:GND") (at 162.56 157.48 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "13d3a03f-059e-53c4-a44c-8dec916d2633")
+(property "Reference" "#PWR126" (at 162.56 157.48 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "GND" (at 162.56 160.48 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 162.56 157.48 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 162.56 157.48 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "c4a09ec3-7803-513f-ac50-0ec90442fbe6"))
+(instances (project "WaterControl-PCB" (path "/042799f4-6386-4410-ba07-9959dfcce331/e72684fc-7669-5aff-9d70-7591af509ba8" (reference "#PWR126") (unit 1))))
+)
+(wire (pts (xy 177.80 149.86) (xy 177.80 147.32)) (stroke (width 0) (type default)) (uuid "66736003-bfc3-53a1-b3a7-4020a1f98a92"))
+(symbol (lib_id "power:+12V") (at 177.80 147.32 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "86fb0b1b-58e0-50f1-92f0-bb12f221906b")
+(property "Reference" "#PWR127" (at 177.80 147.32 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "+12V" (at 177.80 144.32 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 177.80 147.32 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 177.80 147.32 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "8c321d06-36e0-5ff5-ad5e-1f8e37c38f66"))
+(instances (project "WaterControl-PCB" (path "/042799f4-6386-4410-ba07-9959dfcce331/e72684fc-7669-5aff-9d70-7591af509ba8" (reference "#PWR127") (unit 1))))
+)
+(wire (pts (xy 177.80 154.94) (xy 182.88 154.94)) (stroke (width 0) (type default)) (uuid "6a1d4ae4-bd2c-5409-a86f-4a5fa2fd5a0f"))
+(label "K2_DRV" (at 182.88 154.94 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b14f31cf-b0d9-521e-ac44-aa22f9f524c0"))
+(symbol (lib_id "Device:C") (at 45.72 66.04 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced no) (uuid "47750b0e-da94-5be5-8b49-7b1d39f030aa")
+(property "Reference" "C10" (at 49.72 64.77 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "100nF/50V" (at 49.72 67.31 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm" (at 45.72 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 45.72 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Note" "Disaccoppiamento di U3 sul +12V" (at 45.72 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "0ede0010-a3b4-5c01-891d-ca28f2657a41"))
+(pin "2" (uuid "1922ce86-230b-5172-ac88-968ac516837f"))
+(instances (project "WaterControl-PCB" (path "/042799f4-6386-4410-ba07-9959dfcce331/e72684fc-7669-5aff-9d70-7591af509ba8" (reference "C10") (unit 1))))
+)
+(symbol (lib_id "power:+12V") (at 45.72 62.23 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "083243ab-afdf-525f-8124-6d9e6ba35ba7")
+(property "Reference" "#PWR128" (at 45.72 62.23 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "+12V" (at 45.72 59.23 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 45.72 62.23 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 45.72 62.23 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "08830e73-847b-5fc1-b205-d1ac7e6ebc4f"))
+(instances (project "WaterControl-PCB" (path "/042799f4-6386-4410-ba07-9959dfcce331/e72684fc-7669-5aff-9d70-7591af509ba8" (reference "#PWR128") (unit 1))))
+)
+(symbol (lib_id "power:GNDPWR") (at 45.72 69.85 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (uuid "51c55791-8251-57af-8995-f32121779a07")
+(property "Reference" "#PWR129" (at 45.72 69.85 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "GNDPWR" (at 45.72 73.85 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 45.72 69.85 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 45.72 69.85 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "01de8bd7-8fc5-586b-aa42-086f648e1077"))
+(instances (project "WaterControl-PCB" (path "/042799f4-6386-4410-ba07-9959dfcce331/e72684fc-7669-5aff-9d70-7591af509ba8" (reference "#PWR129") (unit 1))))
+)
+(no_connect (at 111.76 121.92) (uuid "fbef6fe5-e265-58dd-95be-6024f4ebbda6"))
+(text "Pilotaggio rele' isolato:\nGPIO -> R7/R8 680 -> LED PC817 U6/U7\n(lato GND, circa 3 mA).\nTransistor da +12V a IN1/IN2 di U3.\nU3, bobine K1/K2 e C10 sul lato\n+12V/GNDPWR." (exclude_from_sim no) (at 190.50 132.08 0) (effects (font (size 1.1 1.1)) (justify left top)) (uuid "02333919-cf5f-57a8-b5e9-92f2652f2ba5"))
 )

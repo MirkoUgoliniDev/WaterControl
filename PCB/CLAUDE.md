@@ -9,12 +9,15 @@ e contatore a destra; garantire l'accessibilita USB dell'ESP32.
 - U1 orizzontale in alto a sinistra, USB rivolta a sinistra quasi a filo bordo. Non mettere
   componenti davanti alla presa; conservare spazio per spina/cavo e apertura del contenitore.
 - Stato corrente: 140 x 85 mm, `power-tidy-2026-09-10/summary.json`. Preservare layout e regole.
-- PS1 TEL 8-2411WI 5 V / 1,6 A, origine (46,11;78,58), 90 gradi. D4 (22;73,5), C6 (32;71),
+- PS1 TEL 8-2411WI 5 V / 1,6 A, impronta `KiCadGen:TEL_87-2411WI` (dal 2026-11-29, stessi pad), pad 1 in (46,11;78,58). D4 (22;73,5), C6 (32;71),
   C7 (40;71), ruotati -90 gradi; C9 (71,75;68). J1 (16;56,5), centro allineato a F2.
   Centri D4/C6/C7/PS1 allineati a y73,5; C8/C9 a x74,25. Conservare spazio sotto F2. Pin16 +Vin, 1 -Vin, 9 +Vout, 10 -Vout, 7/8 NC.
 - H5 antenna NPTH 8,5 mm provvisorio a (76;86,5), area libera 14 mm, senza sovrapporsi ai condensatori.
 - H6 passacavo NPTH 4 mm a (76;75,5), fuori dall'ingombro ESP32. Nessuna eccezione DRC H6/U1.
-- WEEE sotto U2 a (95,31). U2 (109,18,5), 180 gradi; U3 (84,44), 90 gradi.
+- WEEE a (78,16). U2 (109,18,5), 180 gradi.
+- Blocco relè (2026-11-29): U6/U7 PC817 a (96,2;35,35)/(96,2;41), R7/R8 a (84;35,35)/(84;41) passo 7,62,
+  U3 ULN2003A a (108,7;40,54) 0 gradi sul lato 12 V, C10 a (115,7;61,5), K1/K2 VE12H-K a (127,88;40,5)/(127,88;57,5).
+  Courtyard di U3, K1/K2 e morsetti J a contatto: non avvicinare. Isolamento 2 mm fra domini dal `.kicad_dru`.
 - Nessun piano di massa per il momento. Conservare keepout U1/U2/H5/PS1. H5 keepout centrato sul foro effettivo.
 - Segnali 0,40 mm, curve libere a 45 gradi. GND, GNDPWR, PE e lato valvola separati.
 - ERC, DRC, parita, non connessi ed esclusioni DRC a zero.
@@ -39,7 +42,7 @@ Preferenza esplicita di Mirko, 2026-09-08: componenti e testi devono essere ben 
 Preferenza esplicita di Mirko, 2026-09-10: mantenere il bidone barrato WEEE sulla serigrafia del PCB.
 
 - Usare il footprint ufficiale `Symbol:WEEE-Logo_5.6x8mm_SilkScreen`, riferimento `LOGO1`, su `F.SilkS`.
-- Posizione attuale: centro (95, 31) mm, sotto il convertitore RS485 U2. In caso di riposizionamento mantenerlo visibile, leggibile e libero da componenti, pad e altri testi.
+- Posizione attuale: centro (78, 16) mm (spostato il 2026-11-29 per far posto a U6/R7). In caso di riposizionamento mantenerlo visibile, leggibile e libero da componenti, pad e altri testi.
 - E' sola grafica: senza pad e senza modello 3D, solo PCB, esclusa dalla distinta materiali e dai file di posizionamento; riferimento e valore nascosti.
 - Conservarlo anche nelle rigenerazioni tramite `tools/add_weee_logo.py` (`ensure_weee_logo`), gia' richiamato dagli script di aggiornamento PCB. Non duplicarlo.
 - Dopo modifiche verificarne la leggibilita nel render top ed eseguire i controlli ERC/DRC con parita previsti dal progetto.
@@ -49,9 +52,16 @@ Preferenza esplicita di Mirko, 2026-09-10: mantenere il bidone barrato WEEE sull
 TEL 8-2411WI: corpo nominale 23,8 x 13,7 x 8,0 mm, datasheet Traco 2024-08-07 p4.
 Rapporto corrente delle quote: `ps1-dimensions-2026-09-10/summary.json`.
 Conservare passo 2,54 mm, file 10,16 mm, fori 0,9 mm e courtyard maggiorato.
+Dal 2026-11-29 l'impronta e' `KiCadGen:TEL_87-2411WI`: stessi pad, ma fori 0,75 mm stimati dal generatore (da verificare).
 Modello PS1 aggiornato in `traco-3d-2026-09-11/`: corpo nominale con base, sei terminali,
 raccordi superiori R2 mm approssimati e scritta TRACO. STEP/WRL locali
 `WaterControl.3dshapes/TEL_8-2411WI.*`. Non e CAD ufficiale; non ripristinare il vecchio parallelepipedo.
+
+## Relè K1/K2
+
+Dal 2026-11-29 K1/K2 sono `KiCadGen:VE12H-K` (Fujitsu/Takamisawa VE-12H-K, bobina 12 V DC 400 ohm).
+Bobine e U3 ULN2003A sul lato `+12V`/`GNDPWR`; i GPIO5/6 comandano U3 tramite PC817 U6/U7 (R7/R8 680 ohm).
+Non collegare U3 o le bobine a `+5V`/`GND`: romperebbe l'isolamento di PS1.
 
 ## Modello U2 RS485
 

@@ -5,7 +5,8 @@
 - **Waveshare ESP32-S3-DEV-KIT-N16R8-U, SKU 34549**, con modulo
   **ESP32-S3-WROOM-1U-N16R8**, antenna esterna, **16 MB Flash Quad SPI e 8 MB PSRAM Octal**
 - modulo isolato **Waveshare TTL TO RS485 (C)**, con direzione automatica
-- due relè Omron G5RL (K1 SPDT direzione, K2 SPST-NO abilitazione) pilotati da ULN2003A
+- due relè Fujitsu/Takamisawa VE-12H-K con bobina a 12 V (K1 direzione, K2 abilitazione) pilotati da ULN2003A
+  sul lato 12 V, comandato dai GPIO tramite due fotoaccoppiatori PC817 (U6/U7)
 - alimentazione stabile per ESP32-S3, modulo RS485 e circuito di comando del relè
 - protezioni da sovratensione e cortocircuiti
 - rete Wi-Fi locale per l'integrazione MQTT con Home Assistant
@@ -66,26 +67,32 @@ a usare UART1. DE/RE è `GPIO_NUM_NC`; GPIO21 non è impegnato da questa interfa
 - il relè apre o chiude il circuito di comando della valvola
 - la valvola non va collegata direttamente al GPIO, ma tramite relè o driver di potenza
 - eventuale feedback di stato da GPIO di ingresso
-- diodi di ricircolo: quelli interni dell'ULN2003A (pin COM a +5 V), nessun diodo esterno
+- diodi di ricircolo: quelli interni dell'ULN2003A (pin COM a +12 V), nessun diodo esterno
 
 ### Relè previsti
 
-Il circuito usa due relè elettromeccanici con **bobina a 5 V DC**:
+Il circuito usa due relè elettromeccanici con **bobina a 12 V DC** (VE-12H-K, 400 Ω, circa 30 mA):
 
 - **K1 SPDT/1CO**: seleziona la direzione, con `NC = CHIUDI` e `NO = APRI`;
 - **K2 SPST-NO**: abilita o interrompe l'alimentazione del motore.
 
-Le bobine sono alimentate dalla linea 5 V e pilotate tramite **ULN2003A**;
-non vanno collegate direttamente ai GPIO dell'ESP32-S3. Il pin `COM`
-dell'ULN2003A va collegato a +5 V per usare i diodi interni di protezione.
-La tensione della bobina (5 V DC) è indipendente dalla tensione commutata dai
+Le bobine sono alimentate dal **+12 V d'ingresso** (lato `GNDPWR` di PS1) e pilotate
+tramite **ULN2003A**, che sta anch'esso sul lato 12 V. I GPIO non toccano il lato 12 V:
+GPIO5/GPIO6 → R7/R8 680 Ω → LED dei **PC817 U6/U7** (circa 3 mA, lato `GND`); il transistor
+del PC817 porta il +12 V sull'ingresso IN1/IN2 dell'ULN2003A. Così l'isolamento di PS1 resta
+intatto e la logica non cambia: GPIO alto = relè eccitato. Il pin `COM` dell'ULN2003A va a +12 V
+per usare i diodi interni di protezione; C10 100 nF/50 V disaccoppia U3 sul +12 V.
+La tensione della bobina (12 V DC) è indipendente dalla tensione commutata dai
 contatti, che può essere 24 V AC/DC oppure 220/230 V AC solo se il relè, il
 PCB e le protezioni sono dimensionati per quel caso.
 
 Relè documentati in `docs/Rele/`:
 
-- K1: **Omron G5RL-1-E-HR-5VDC**;
-- K2: **Omron G5RL-1A-E-HR-5VDC**.
+- K1: **Fujitsu/Takamisawa VE-12H-K** (SPDT, contatti 5 A NO / 3 A NC a 250 V AC);
+- K2: **Fujitsu/Takamisawa VE-12H-K**, usato solo il contatto NO.
+
+Datasheet in `docs/Rele/VE12H-K/datasheet.pdf`. La serie VE è fuori produzione dal 2020:
+verificare la disponibilità prima dell'ordine.
 
 Verificare sempre il rating del datasheet per carichi induttivi o motori: la
 portata dichiarata per carichi resistivi non è automaticamente valida per una
@@ -101,8 +108,8 @@ pad 23-44 = P1 dall'alto (3V3 … GND), pad 1-22 = P2 dal basso (GND, GND, GPIO1
 
 | GPIO | Header | Pad U1 | Funzione | Stato e collegamento |
 |---|---|---|---|---|
-| 5 | P1.5 | 27 | K1 direzione, out | Implementato; ULN2003A IN1; alto = APRI |
-| 6 | P1.6 | 28 | K2 abilitazione, out | Implementato; ULN2003A IN2; alto = motore alimentato |
+| 5 | P1.5 | 27 | K1 direzione, out | Implementato; PC817 U6 → ULN2003A IN1; alto = APRI |
+| 6 | P1.6 | 28 | K2 abilitazione, out | Implementato; PC817 U7 → ULN2003A IN2; alto = motore alimentato |
 | 7 | P1.7 | 29 | Feedback APERTA, in | Implementato; PC817, pull-up 22 kΩ a 3,3 V + 4,7 µF; attivo basso |
 | 17 | P1.10 | 32 | RS485 TX, out | Implementato; UART2 verso RXD del modulo |
 | 18 | P1.11 | 33 | RS485 RX, in | Implementato; UART2 da TXD del modulo |

@@ -1,14 +1,18 @@
 # WaterControl-PCB — progetto KiCad 10
 
-Lettura di un contatore d'acqua via RS485 con ESP32-S3, con U1 (devkit ESP32-S3) e U2 (modulo RS485) dalla libreria di progetto **`KiCadGen`**
-(`KiCadGen.kicad_sym`, `KiCadGen.pretty`, `KiCadGen.3dshapes`; sostituite il 2026-11-29).
-Le vecchie librerie `Waveshare_TTL_TO_RS485_C` e `Waveshare_ESP32-S3-DEV-KIT-N16R8-U` restano
-registrate ma non sono più usate. U2: pin 1 PE, 2 B-, 3 A+, 4 V (+5V), 5 T (TXD), 6 R (RXD), 7 G (GND);
+Lettura di un contatore d'acqua via RS485 con ESP32-S3. U1 (devkit ESP32-S3), U2 (modulo RS485), PS1 (Traco TEL 8-2411WI)
+e K1/K2 (relè VE-12H-K) vengono dalla libreria di progetto **`KiCadGen`** (`KiCadGen.kicad_sym`, `KiCadGen.pretty`,
+`KiCadGen.3dshapes`; sostituiti il 2026-11-29). Le librerie non più usate (Waveshare, `WaterControl_local`, `Relay`,
+`Relay_THT`, `Converter_DCDC`, `LED_THT`) sono state tolte dalle tabelle del progetto. U2: pin 1 PE, 2 B-, 3 A+, 4 V (+5V), 5 T (TXD), 6 R (RXD), 7 G (GND);
 pad forati sulle mezze vie del modulo; keepout di scheda `RS485_U2_no_copper_under_module` sotto il modulo.
 
 Generato il 2026-09-07, completato il 2026-09-08 (alimentazione, relè, feedback, LED, pulsante).
 Schema aggiornato il 2026-09-10 per Waveshare N16R8-U. Firmware già configurato per il WS2812B integrato su GPIO38 (driver RMT).
 **Revisione corrente del 2026-09-10**: 140 x 85 mm, PS1 TEL 8-2411WI da 1,6 A a 90 gradi, passacavo RF da 4 mm fuori dall'ESP32, foro antenna abbassato e WEEE sotto U2. Nessun piano di massa. ERC, DRC, connessioni mancanti e parita schema/PCB a zero; nessuna esclusione DRC.
+**Revisione del 2026-11-29**: relè K1/K2 VE-12H-K con bobina a 12 V; U3 ULN2003A spostato sul lato 12 V
+(`+12V`/`GNDPWR`) e comandato dai GPIO tramite i PC817 U6/U7 (R7/R8 680 Ω), C10 100 nF/50 V su U3; PS1 con
+simbolo e impronta KiCadGen (stessi pad). Piste delle reti valvola rifatte con Freerouting rispettando le regole
+di isolamento del `.kicad_dru`. ERC, DRC, connessioni mancanti e parità ancora a zero.
 
 ## Struttura — fogli gerarchici
 
@@ -17,7 +21,7 @@ WaterControl-PCB.kicad_sch   radice: quattro fogli, UART / rele / feedback fra M
 ├── Power.kicad_sch          J1 12 V in, F2, D4 TVS, C6/C7, PS1 Traco TEL 8-2411WI (12->5 V isolato, 1,6 A), C8/C9, H1..H4
 ├── MCU.kicad_sch            U1 Waveshare ESP32-S3-DEV-KIT-N16R8-U, LED RGB onboard (GPIO38) + SW1/R6/C5 pulsante provisioning (IO15)
 ├── RS485.kicad_sch          U2 Waveshare TTL TO RS485 (C) + J2 Phoenix MC 1,5 5 poli passo 3,5 mm (estraibile) A+/B-/PE/+12V/0V
-└── Control.kicad_sch        U3 ULN2003A + K1/K2 (Omron G5RL 5 VDC) + F1, RV1/RV2 (MOV 24 V), J3/J4
+└── Control.kicad_sch        U6/U7 PC817 + R7/R8, U3 ULN2003A (lato 12 V) + C10, K1/K2 VE-12H-K (12 VDC) + F1, RV1/RV2 (MOV 24 V), J3/J4
                              + feedback posizione: U4/U5 PC817, R1-R4, D1/D2, C3/C4, J5      [aggiunto 2026-09-07]
 ```
 
@@ -29,8 +33,8 @@ Collegamenti fra fogli tramite **etichette gerarchiche** e pin di foglio:
 |---|---|---|---|
 | `/UART_TX` | `RS485_TX` (output) ← U1 **IO17** | `RS485_TX` (input) → U2 RXD | UART2 del firmware, verso il modulo |
 | `/UART_RX` | `RS485_RX` (input) → U1 **IO18** | `RS485_RX` (output) ← U2 TXD | dal modulo al micro |
-| `/RELAY_K1` | `RELAY_K1` (output) ← U1 **IO5** | Control: `RELAY_K1` (input) → U3 IN1 | direzione valvola (K1, `dir_gpio`) |
-| `/RELAY_K2` | `RELAY_K2` (output) ← U1 **IO6** | Control: `RELAY_K2` (input) → U3 IN2 | abilitazione motore (K2, `enable_gpio`) |
+| `/RELAY_K1` | `RELAY_K1` (output) ← U1 **IO5** | Control: `RELAY_K1` (input) → R7 → LED U6 | direzione valvola (K1, `dir_gpio`) |
+| `/RELAY_K2` | `RELAY_K2` (output) ← U1 **IO6** | Control: `RELAY_K2` (input) → R8 → LED U7 | abilitazione motore (K2, `enable_gpio`) |
 | `/FB_APERTA` | `FB_APERTA` (input) → U1 **IO7** | Control: `FB_APERTA` (output) ← U4 collettore | valvola aperta, attivo basso (`aux_gpio`) |
 | `/FB_CHIUSA` | `FB_CHIUSA` (input) → U1 **IO8** | Control: `FB_CHIUSA` (output) ← U5 collettore | valvola non aperta, attivo basso (letto e confrontato con IO7) |
 
@@ -46,20 +50,22 @@ sono i due lati dell'isolamento di PS1.
 
 | Rete | Nodi |
 |---|---|
-| `Net-(J1-Pin_1)`, `+12V` | J1.1↔F2.1; F2.2, D4.K, C6.1, C7.1, PS1.16 (+Vin), J2.4 |
-| `GNDPWR` | J1.2, D4.A, C6.2, C7.2, PS1.1 (−Vin), J2.5 |
-| `+5V` | PS1.9 (+Vout), C8.1, C9.1, U1.43, U2.4, U3.9, C1.1, C2.1, K1.A1, K2.A1 |
+| `Net-(J1-Pin_1)`, `+12V` | J1.1↔F2.1; F2.2, D4.K, C6.1, C7.1, PS1.16 (+Vin), J2.4, U3.9 (COM), C10.1, K1.2, K2.2, U6.4, U7.4 |
+| `GNDPWR` | J1.2, D4.A, C6.2, C7.2, PS1.1 (−Vin), J2.5, U3.8, C10.2 |
+| `+5V` | PS1.9 (+Vout), C8.1, C9.1, U1.43, U2.4, C1.1, C2.1 |
 | `+3V3` | U1.23, U1.24, R2.1, R4.1, R6.1 |
-| `GND` | PS1.10 (−Vout), C8.2, C9.2, U1.1/2/22/44, U2.7, U3.8, C1.2, C2.2, C3.2, C4.2, C5.2, SW1.1, U4.3, U5.3 |
+| `GND` | PS1.10 (−Vout), C8.2, C9.2, U1.1/2/22/44, U2.7, C1.2, C2.2, C3.2, C4.2, C5.2, SW1.1, U4.3, U5.3, U6.2, U7.2 |
 | `/UART_TX`, `/UART_RX` | U1.32 (IO17)↔U2.6, U1.33 (IO18)↔U2.5 |
 | `Net-(U1-GPIO15)` | U1.30, R6.2, C5.1, SW1.2 |
 | `/RS485/A+`, `/RS485/B-`, `/RS485/PE` | U2.3↔J2.1, U2.2↔J2.2, U2.1↔J2.3 |
 
-| `/RELAY_K1`, `/RELAY_K2` | U1.27 (IO5)↔U3.1, U1.28 (IO6)↔U3.2 |
-| `Net-(U3-O1)`, `Net-(U3-O2)` | U3.16↔K1.A2, U3.15↔K2.A2 (bobine; A1 a +5V) |
-| `/Control/L_FUS` | F1.1, K2.13 (COM), RV1.1 |
-| `/Control/MOTORE` | K2.14 (NO), K1.11 (COM), RV2.1 |
-| `/Control/APRI`, `/Control/CHIUDI` | K1.14 (NO)↔J4.2, K1.12 (NC)↔J4.3 |
+| `/RELAY_K1`, `/RELAY_K2` | U1.27 (IO5)↔R7.1, U1.28 (IO6)↔R8.1 |
+| `Net-(R7-Pad2)`, `Net-(R8-Pad2)` | R7.2↔U6.1, R8.2↔U7.1 (anodo LED; catodo U6.2/U7.2 a GND) |
+| `/Control/K1_DRV`, `/Control/K2_DRV` | U6.3↔U3.1, U7.3↔U3.2 (emettitore PC817 → ingresso ULN; collettore U6.4/U7.4 a +12V) |
+| `Net-(U3-O1)`, `Net-(U3-O2)` | U3.16↔K1.3, U3.15↔K2.3 (bobine; pin 2 a +12V) |
+| `/Control/L_FUS` | F1.1, K2.5 (COM), RV1.1 |
+| `/Control/MOTORE` | K2.4 (NO), K1.5 (COM), RV2.1 |
+| `/Control/APRI`, `/Control/CHIUDI` | K1.4 (NO)↔J4.2, K1.1 (NC)↔J4.3; K2.1 (NC) libero |
 | `/Control/N` | J3.2, J4.1, RV1.2, RV2.2 |
 | `Net-(J3-Pin_1)` | J3.1↔F1.2 |
 | `/Control/L_FUS` (segue) | anche J5.1 (comune micro ausiliario) |
@@ -78,12 +84,17 @@ e non vanno riutilizzati. Per gli altri pin verificare prima i vincoli USB/conso
 
 Segue `../Firmware/docs/Rele/README.md` e `../Firmware/docs/MOV/24V`:
 
-- **K1** Omron **G5RL-1-E-HR-5VDC** (SPDT, 16 A): `NC = CHIUDI`, `NO = APRI`, `COM` dal K2.
-- **K2** Omron **G5RL-1A-E-HR-5VDC** (SPST-NO, 16 A): abilita l'alimentazione del motore. Il firmware
-  deve diseccitare K2, attendere, commutare K1, attendere, rieccitare K2.
-- **U3** ULN2003A (DIP-16): IN1/IN2 dai GPIO5/6, OUT1/OUT2 alle bobine, `COM` a +5 V (diodi di
-  ricircolo interni: **non servono diodi di flyback esterni**). IN3..IN7 e OUT3..OUT7 non connessi.
-- **C1** 100 nF + **C2** 100 µF/16 V sul 5 V vicino a U3 e alle bobine (2 × 80 mA).
+- **K1** Fujitsu/Takamisawa **VE-12H-K** (SPDT, 5 A NO / 3 A NC a 250 V AC, bobina 12 V DC 400 Ω):
+  pin 1 NC = CHIUDI, 4 NO = APRI, 5 COM dal K2; bobina sui pin 2 (+12V) e 3.
+- **K2** **VE-12H-K** usato come SPST-NO: 5 COM = `L_FUS`, 4 NO = `MOTORE`, 1 NC libero. Abilita l'alimentazione
+  del motore. Il firmware deve diseccitare K2, attendere, commutare K1, attendere, rieccitare K2.
+  La serie VE è fuori produzione dal 2020: verificare la reperibilità. Datasheet `../Firmware/docs/Rele/VE12H-K/datasheet.pdf`.
+- **U3** ULN2003A (DIP-16) **sul lato 12 V**: GND a `GNDPWR`, `COM` a +12 V (diodi di ricircolo interni:
+  **non servono diodi di flyback esterni**), OUT1/OUT2 alle bobine. IN3..IN7 e OUT3..OUT7 non connessi.
+- **U6/U7** PC817 + **R7/R8** 680 Ω: GPIO5/6 → R → LED (circa 3 mA, lato `GND`); il transistor porta il +12 V
+  su IN1/IN2 di U3. L'isolamento di PS1 resta intatto e la logica non cambia (GPIO alto = relè eccitato).
+- **C10** 100 nF/50 V su U3 (+12V/GNDPWR). **C1** 100 nF e **C2** 100 µF/16 V restano sul 5 V: il +5V
+  verso U1/U2 passa dal pad di C1.
 - **F1** portafusibile 5×20 (Schurter 0031.8201 orizzontale aperto, footprint KiCad con STEP) sul circuito valvola: **T 500 mA** per la Caleffi 644 a 24 V AC (8 VA = 0,33 A).
 - **RV1/RV2** TDK SIOV **S14K30** (30 Vrms / 38 Vdc): RV1 sull'alimentazione valvola (L_FUS–N), RV2 sul
   carico (MOTORE–N). Con valvola a 230 VAC vanno sostituiti (S14K275) e vanno riviste le distanze.
@@ -111,12 +122,10 @@ Circuito, due canali identici:
   Segnali **attivi bassi**; ritardo alla salita ≈ 300 ms. Entrambi bassi o entrambi alti persistenti = anomalia; il firmware attende 400 ms stabili per non scambiare l’assestamento RC per un guasto.
 - Isolamento 5 kV fra i due lati. Con valvola a 230 V AC: R1/R3 = 47 kΩ 2 W e distanze ≥ 8 mm.
 
-Nella libreria KiCad il G5RL non esiste: si usano simbolo e footprint del **G2RL-1-E / G2RL-1A-E**,
-che dal datasheet `G5RL.pdf` hanno lo stesso passo (bobina 7,5 mm, contatti 5 mm, bobina→COM 20 mm,
-fori 1,3 mm, corpo 29 × 12,7 mm). Valore/MPN/Datasheet dei simboli puntano al G5RL. KiCad non distribuisce lo STEP
-dei footprint G2RL (la riga `(model ...)` c'è ma il file manca), quindi K1/K2 usano il modello orfano
-`Relay_DPDT_Omron_G2RL.step` della stessa serie, ruotato di 90° sull'asse Z: il corpo combacia
-esattamente con il contorno del footprint (12,5 × 28,8 mm).
+K1/K2 usano `KiCadGen:VE12H-K` (simbolo, impronta e STEP generati da KiCadGen). Fori e posizioni dei pin
+controllati sul disegno del datasheet (pag. 5, vista dal basso): 3 fori Ø 1,2 mm (1, 4, 5) e 2 fori Ø 1,0 mm
+(bobina 2, 3), corpo 20,5 × 10,5 mm. Le piste delle bobine (+12V) e dei contatti (24 V AC) restano a 2 mm,
+come richiesto dal `.kicad_dru`.
 
 ## Alimentazione (`Power.kicad_sch`)
 
@@ -124,11 +133,14 @@ esattamente con il contorno del footprint (12,5 × 28,8 mm).
   Il contatore su J2 resta alimentato direttamente dal 12 V; la valvola ha il suo circuito 24 VAC.
 - **PS1 Traco TEL 8-2411WI: ingresso 9-36 V, uscita 5 V / 1,6 A, 8 W, isolamento 1500 VDC.**
   Pin 16 +Vin, 1 -Vin, 9 +Vout, 10 -Vout; pin 7 e 8 NC. Nessun comando Remote.
-  Simbolo `WaterControl_local:TEL_8-2411WI`; footprint `WaterControl:Converter_DCDC_TRACO_TEL_8WI_THT`.
+  Simbolo e impronta `KiCadGen:TEL_87-2411WI` (dal 2026-11-29; stessi pad della vecchia impronta, ruotati,
+  piste invariate). Nel simbolo +Vin (pin 16) sta a destra insieme alle uscite: è collegato con un simbolo +12V.
+  I pin del simbolo sono passivi, quindi `+5V` e `GND` hanno un `PWR_FLAG` (#FLG04/#FLG05).
+  Fori dell'impronta KiCadGen 0,75 mm (prima 0,9 mm): stimati dal generatore, da confrontare con il disegno Traco.
 - Corpo nominale 23,8 x 13,7 x 8,0 mm (datasheet Traco 2024-08-07, pag. 4); courtyard conservativo; due file distanti 10,16 mm,
   passo 2,54 mm, fori 0,9 mm per terminali nominali 0,5 mm. Numerazione top-view DIP-16.
-  STEP locale `WaterControl.3dshapes/TEL_8WI_envelope.step`: **modello dimensionale del corpo nominale, non CAD del costruttore; terminali non modellati**.
-- Carico stimato 0,75-0,80 A: circa meta della corrente nominale. Verificare sul prototipo
+  Modello 3D: `KiCadGen.3dshapes/TEL_87-2411WI.step`. Prima: STEP locale dimensionale (`WaterControl.3dshapes`).
+- Carico stimato sul 5 V circa 0,6-0,65 A (le bobine dei relè, 2 × 30 mA, ora stanno sul 12 V). Verificare sul prototipo
   avvio, transitori Wi-Fi/rele e temperatura nel contenitore. Derating 5%/C sopra 70 C,
   nelle condizioni di convezione del datasheet.
 - C8 e C2 da 100 uF, C9 e C1 da 100 nF: 200,2 uF esterni sul 5 V contro limite 680 uF.
@@ -156,7 +168,8 @@ USB ESP32 accessibile sul bordo sinistro. Nessun piano di massa; keepout conserv
 - H6: passacavo NPTH **4 mm** a (76;75,5), esterno all'ingombro di U1; etichetta sul retro.
 - H5: antenna NPTH **8,5 mm provvisorio** a (76;86,5), con area libera da rame di diametro
   14 mm per dado/rondella, separata dai condensatori. Verificare sul connettore reale prima della fabbricazione.
-- WEEE ufficiale a (95,31), sotto U2. U2 a (109,18,5), 180 gradi; U3 a (84,44), 90 gradi.
+- WEEE ufficiale a (78,16). U2 a (109,18,5), 180 gradi; U3 a (108,7;40,54), 0 gradi (lato 12 V);
+  U6/U7 a (96,2;35,35)/(96,2;41); R7/R8 a (84;35,35)/(84;41); K1/K2 a (127,88;40,5)/(127,88;57,5); C10 a (115,7;61,5).
 - Segnali logici/RS485/feedback 0,40 mm; 3V3 0,50 mm; alimentazioni e potenza 1,00 mm.
   Via 0,8/0,4 mm. Classi e distanze fra domini conservate; GND, GNDPWR, PE e valvola separati.
 - **354 segmenti, 16 via**, dopo aggiornamento PS1.
@@ -165,8 +178,8 @@ USB ESP32 accessibile sul bordo sinistro. Nessun piano di massa; keepout conserv
   Fori e altri componenti conservati dalle ultime modifiche salvate dall utente.
 - DRC: 0 violazioni, 0 collegamenti mancanti, 0 differenze schema/PCB, **0 esclusioni**.
   Rimossa la precedente eccezione H6/U1: il foro e ora all'esterno del modulo.
-- ERC: 0 violazioni. Modelli 3D presenti per 35/35 componenti fisici.
-  PS1 resta un segnaposto dimensionale e U1 un modello adattato: non sostituiscono la misura del pezzo.
+- ERC: 0 violazioni. Modelli 3D presenti per 40/40 componenti fisici (2026-11-29).
+  U1, U2, PS1, K1 e K2 usano i modelli KiCadGen: non sostituiscono la misura del pezzo.
 
 Backup, verifiche e immagini: `ps1-upgrade-2026-09-10/before/`, `final-drc.json`, `final-erc.rpt`,
 `summary.json`, `top.png`, `tracks.png`. Revisioni `refined-*`, `compact-*`, `manual-*` e `routing-*` storiche.
@@ -217,7 +230,7 @@ Modello U1 adattato, modulo RF semplificato: misure e ingombro antenna/cavo da v
 
 ## Come proseguire
 
-1. Aprire `WaterControl-PCB.kicad_pro`. Librerie custom e `WaterControl_local` compaiono già nei selettori.
+1. Aprire `WaterControl-PCB.kicad_pro`. La libreria di progetto `KiCadGen` compare già nei selettori.
 2. Firmware: WS2812B integrato già pilotato su GPIO38 tramite `led_strip`/RMT; GPIO4 libero. `aux_gpio` legge FB_APERTA (IO7) e `aux_complement_gpio` legge FB_CHIUSA (IO8), con confronto filtrato e diagnostica. Il pulsante IO15 resta da gestire.
 3. Nel foglio Control: verificare dimensioni MOV (footprint D15,5 / 7,5 mm), confermare il comune del micro ausiliario,
    se 230 VAC: creepage ≥ 8 mm fra lato bobina e contatti, eventuale fresatura, niente rame sotto i relè.
@@ -237,7 +250,8 @@ le coordinate del precedente aggiornamento PS1 sono storiche per J1/D4/C6/C7/C9.
 
 ## Modello TRACO aggiornato (2026-09-11)
 
-PS1 usa `WaterControl.3dshapes/TEL_8-2411WI.wrl`, con STEP omonimo.
+Fino al 2026-11-28 PS1 usava `WaterControl.3dshapes/TEL_8-2411WI.wrl`, con STEP omonimo
+(ora `KiCadGen.3dshapes/TEL_87-2411WI.*`).
 Corpo metallico 23,8 x 13,7 x 8 mm, base isolante, sei terminali diametro 0,5 mm
 e sporgenza 3,8 mm. Raccordi superiori R2 mm ed etichetta TRACO sono dettagli
 visivi approssimati, non quotati dal disegno. Ricostruzione parametrica, non CAD ufficiale.

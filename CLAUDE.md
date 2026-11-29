@@ -24,8 +24,8 @@ La mappa GPIO è condivisa. Fonte di verità del firmware: `Firmware/main/main.c
 
 | Segnale | GPIO | Note |
 |---|---|---|
-| K1 direzione valvola | 5 | via ULN2003A (U3) |
-| K2 enable valvola | 6 | via ULN2003A (U3) |
+| K1 direzione valvola | 5 | via PC817 U6 + ULN2003A (U3, lato 12 V) |
+| K2 enable valvola | 6 | via PC817 U7 + ULN2003A (U3, lato 12 V) |
 | FB_APERTA (aux) | 7 | opto U4, attivo basso |
 | FB_CHIUSA (complementare) | 8 | opto U5 |
 | Pulsante provisioning SW1 | 15 | cablato, non ancora gestito dal firmware |

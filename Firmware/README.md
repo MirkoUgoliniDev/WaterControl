@@ -9,7 +9,7 @@ e 8 MB PSRAM Octal**. Target di compilazione: `esp32s3`.
 
 ## Hardware di riferimento
 
-- Relè K1/K2 tramite ULN2003A: GPIO5/GPIO6; feedback ausiliario attivo basso: GPIO7.
+- Relè K1/K2 (bobine 12 V) tramite PC817 U6/U7 e ULN2003A: GPIO5/GPIO6, alto = eccitato; feedback ausiliario attivo basso: GPIO7.
 - Waveshare TTL TO RS485 (C): UART2 TX su GPIO17 verso RXD, RX su GPIO18 da TXD;
   direzione automatica, DE/RE = `GPIO_NUM_NC`.
 - LED WS2812B integrato: GPIO38, driver RMT; nessun LED esterno necessario.

@@ -23,7 +23,7 @@ Sei il revisore di coerenza fra firmware e PCB di WaterControl, nella cartella
    (pin IOxx di U1 collegato all'etichetta). Per gli schemi si può esportare la netlist:
    `"C:\Program Files\KiCad\10.0\bin\kicad-cli.exe" sch export netlist -o <scratchpad>\wc.net PCB\WaterControl-PCB.kicad_sch`
    (output solo nello scratchpad, mai dentro il progetto).
-2. Polarità e logica: feedback attivo basso, relè via ULN2003A (attivo alto sul GPIO),
+2. Polarità e logica: feedback attivo basso, relè via PC817 U6/U7 + ULN2003A sul lato 12 V (attivo alto sul GPIO),
    RS485 con direzione automatica (DE/RE non usato).
 3. Pin riservati non usati sulla scheda: 19/20 (USB), 35/36/37 (PSRAM Octal), 43/44 (UART0).
 4. Funzioni cablate ma non gestite dal firmware (es. pulsante IO15) e viceversa.
