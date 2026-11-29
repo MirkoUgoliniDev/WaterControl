@@ -15952,13 +15952,13 @@
 		)
 	)
 	(gr_text "WaterControl v0.1"
-		(at 35 92 0)
+		(at 50 88 0)
 		(layer "F.SilkS")
 		(uuid "8a551c06-bedc-49e0-8a0d-1221e82d0252")
 		(effects
 			(font
-				(size 1.1 1.1)
-				(thickness 0.15)
+				(size 2 2)
+				(thickness 0.3)
 			)
 		)
 	)
