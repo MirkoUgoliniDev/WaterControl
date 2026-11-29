@@ -21,3 +21,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Copie di sicurezza create da KiCadGen
+*.kicadgen-backup
