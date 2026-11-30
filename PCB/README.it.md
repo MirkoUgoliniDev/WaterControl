@@ -170,7 +170,8 @@ USB ESP32 accessibile sul bordo sinistro. Dal 2026-11-29 ci sono i piani `GND` e
   per il nuovo PS1, mantenendo spazio sotto F2. C8 resta a (73,61).
 - H6: passacavo NPTH **4 mm** per il cavo d'antenna a **(77,6;41)**, subito a destra della devkit U1 e vicino al connettore
   d'antenna del WROOM-1U (spostato il 2026-11-30, prima era a (76;75,5)). Le piste GNDPWR e +12V (B.Cu) e FB_APERTA (F.Cu)
-  girano attorno al foro, tracciate a mano: +12V resta a 2 mm dai pad logici di R7/R8. Etichetta sul retro.
+  girano attorno al foro, tracciate a mano con sole curve a 45 gradi (una diagonale dal bus, poi la corsia accanto al foro):
+  +12V resta a 2 mm dai pad logici di R7/R8. Etichetta sul retro.
 - H5: antenna NPTH **8,5 mm provvisorio** a (76;86,5), con area libera da rame di diametro
   14 mm per dado/rondella, separata dai condensatori. Verificare sul connettore reale prima della fabbricazione.
 - WEEE ufficiale a (78,16). U2 a (109,18,5), 180 gradi; U3 a (108,7;40,54), 0 gradi (lato 12 V);
