@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Check, and with -Apply enforce, the security settings of the Smart Zigbee Knob GitHub repository.
+Check, and with -Apply enforce, the security settings of the WaterControl GitHub repository.
 
 .DESCRIPTION
 Without parameters the script only READS the repository settings and prints,
@@ -14,8 +14,8 @@ times: settings already right are left alone.
 What it enforces:
   - branch main: no force push, no deletion (direct pushes by the owner stay
     allowed, so the usual commit-and-push workflow is unchanged);
-  - release tags v*, fw-v*, pcb-v*, case-v* (firmware, board sent to JLCPCB,
-    printed enclosure): cannot be moved or deleted once pushed;
+  - release tags v*, fw-v*, pcb-v* (firmware OTA releases, board sent to
+    JLCPCB): cannot be moved or deleted once pushed;
   - secret scanning with push protection: a commit containing an API key is
     refused by GitHub;
   - Dependabot alerts and security updates;
@@ -24,7 +24,21 @@ What it enforces:
   - GitHub Actions: only GitHub-owned actions, read-only token, Actions can
     not approve pull requests, approval needed before the workflows of ANY
     external contributor run;
-  - Projects tab off (unused). Issues stay on: «Report a problem» uses them.
+  - e-mail privacy of this clone: Git uses the GitHub no-reply address
+    (<id>+<login>@users.noreply.github.com) and a local pre-push hook refuses
+    to push any commit whose author or committer e-mail is not a no-reply one;
+  - Projects, Wiki and Discussions off (unused; a public wiki can be edited by
+    any GitHub user). Issues stay on for bug reports.
+
+Rulesets, secret scanning and CodeQL are free only on PUBLIC repositories (or
+with GitHub Pro): on a private free repository they are reported as
+'not available' and left alone.
+
+With -MakePublic the script first checks that the history is safe to publish
+(no commit with a private e-mail, no manufacturer documents under
+Firmware/docs, no .env or Private/ files ever committed, LICENSE present,
+local main equal to origin/main), then changes the visibility to public and
+applies the settings. The visibility is never changed without -MakePublic.
 
 It needs the GitHub CLI (gh) logged in as the repository owner, with the
 'repo' scope. It never touches code, branches content, releases or secrets.
@@ -32,15 +46,21 @@ It needs the GitHub CLI (gh) logged in as the repository owner, with the
 .PARAMETER Apply
 Change the settings that differ. Without it the script only reports.
 
+.PARAMETER MakePublic
+After the history checks, make the repository public, then apply the
+settings (implies -Apply).
+
 .PARAMETER Repo
 owner/name of the repository. Default: read from the 'origin' remote.
 
 .EXAMPLE
 powershell -ExecutionPolicy Bypass -File .\scripts\configure-github-repo.ps1
 powershell -ExecutionPolicy Bypass -File .\scripts\configure-github-repo.ps1 -Apply
+powershell -ExecutionPolicy Bypass -File .\scripts\configure-github-repo.ps1 -MakePublic
 #>
 param(
     [switch]$Apply,
+    [switch]$MakePublic,
     [string]$Repo = ''
 )
 
@@ -50,8 +70,10 @@ $Root = Split-Path $PSScriptRoot -Parent   # the script lives in scripts/, the r
 #: Branches protected against force push and deletion.
 $ProtectedBranches = @('main')
 #: Ruleset names: the script finds its own rulesets by these names.
-$BranchRulesetName = 'smartzigbeeknob-protect-branches'
-$TagRulesetName = 'smartzigbeeknob-protect-release-tags'
+$BranchRulesetName = 'watercontrol-protect-branches'
+$TagRulesetName = 'watercontrol-protect-release-tags'
+#: Release tags protected against move and deletion.
+$ReleaseTags = @('refs/tags/v*', 'refs/tags/fw-v*', 'refs/tags/pcb-v*')
 
 # -- GitHub CLI wrapper ---------------------------------------------------------
 
@@ -152,7 +174,7 @@ function New-TagRuleset {
         target        = 'tag'
         enforcement   = 'active'
         bypass_actors = @()
-        conditions    = @{ ref_name = @{ include = @('refs/tags/v*', 'refs/tags/fw-v*', 'refs/tags/pcb-v*', 'refs/tags/case-v*'); exclude = @() } }
+        conditions    = @{ ref_name = @{ include = $ReleaseTags; exclude = @() } }
         rules         = @(@{ type = 'deletion' }, @{ type = 'update' })
     }
 }
@@ -166,6 +188,9 @@ function Get-RulesetState {
     #>
     param([string]$Repo, [hashtable]$Wanted)
     $list = Invoke-GhApi GET "repos/$Repo/rulesets?per_page=100"
+    if (-not $list.Ok -and $list.Error -match 'Upgrade to GitHub Pro|make this repository public') {
+        return @{ Id = $null; Matches = $null; Summary = 'not available on a private free repository' }
+    }
     if (-not $list.Ok) { return @{ Id = $null; Matches = $false; Summary = "unreadable: $($list.Error)" } }
     $found = @($list.Data) | Where-Object { $_.name -eq $Wanted.name } | Select-Object -First 1
     if (-not $found) { return @{ Id = $null; Matches = $false; Summary = 'missing' } }
@@ -210,7 +235,7 @@ function Get-Checks {
     $tagWanted = New-TagRuleset
     $t = Get-RulesetState $Repo $tagWanted
     $checks.Add([pscustomobject]@{
-        Name = 'Release tags v*, fw-v*, pcb-v*, case-v*: cannot be moved or deleted'
+        Name = 'Release tags v*, fw-v*, pcb-v*: cannot be moved or deleted'
         Current = $t.Summary; Wanted = 'active, no bypass'; Ok = $t.Matches
         Fix = { param($r) $s = Get-RulesetState $r (New-TagRuleset)
                 if ($s.Id) { Invoke-GhApi PUT "repos/$r/rulesets/$($s.Id)" (New-TagRuleset) }
@@ -231,9 +256,10 @@ function Get-Checks {
             @{ Key = 'dependabot_security_updates'; Name = 'Dependabot security updates' })) {
         $status = $sa.($item.Key).status
         $key = $item.Key
+        $na = $(if ($repoInfo.visibility -ne 'public') { 'not available on a private free repository' } else { 'unknown' })
         $checks.Add([pscustomobject]@{
             Name = $item.Name
-            Current = $(if ($status) { $status } else { 'unknown' })
+            Current = $(if ($status) { $status } else { $na })
             Wanted = 'enabled'; Ok = $(if ($status) { $status -eq 'enabled' } else { $null })
             Fix = [scriptblock]::Create("param(`$r) Invoke-GhApi PATCH `"repos/`$r`" @{ security_and_analysis = @{ $key = @{ status = 'enabled' } } }")
         })
@@ -252,7 +278,7 @@ function Get-Checks {
     $csState = $(if ($cs.Ok) { $cs.Data.state } else { $null })
     $checks.Add([pscustomobject]@{
         Name = 'CodeQL code scanning (default setup)'
-        Current = $(if ($csState) { $csState } else { 'unreadable' })
+        Current = $(if ($csState) { $csState } elseif ($repoInfo.visibility -ne 'public') { 'not available on a private free repository' } else { 'unreadable' })
         Wanted = 'configured'; Ok = $(if ($csState) { $csState -eq 'configured' } else { $null })
         Fix = { param($r) Invoke-GhApi PATCH "repos/$r/code-scanning/default-setup" @{ state = 'configured'; query_suite = 'default' } }
     })
@@ -289,13 +315,20 @@ function Get-Checks {
         Fix = { param($r) Invoke-GhApi PUT "repos/$r/actions/permissions/fork-pr-contributor-approval" @{ approval_policy = 'all_external_contributors' } }
     })
 
-    # Unused features.
-    $checks.Add([pscustomobject]@{
-        Name = 'Projects tab (unused)'
-        Current = $(if ($repoInfo.has_projects) { 'on' } else { 'off' })
-        Wanted = 'off'; Ok = (-not $repoInfo.has_projects)
-        Fix = { param($r) Invoke-GhApi PATCH "repos/$r" @{ has_projects = $false } }
-    })
+    # Unused features: off. A public wiki can be edited by any GitHub user.
+    foreach ($item in @(
+            @{ Key = 'has_projects'; Name = 'Projects tab (unused)' },
+            @{ Key = 'has_wiki'; Name = 'Wiki (unused, editable by anyone when public)' },
+            @{ Key = 'has_discussions'; Name = 'Discussions (unused)' })) {
+        $on = [bool]$repoInfo.($item.Key)
+        $key = $item.Key
+        $checks.Add([pscustomobject]@{
+            Name = $item.Name
+            Current = $(if ($on) { 'on' } else { 'off' })
+            Wanted = 'off'; Ok = (-not $on)
+            Fix = [scriptblock]::Create("param(`$r) Invoke-GhApi PATCH `"repos/`$r`" @{ $key = `$false }")
+        })
+    }
 
     return $checks
 }
@@ -314,6 +347,104 @@ function Show-Checks {
     }
 }
 
+# -- e-mail privacy (local clone) ------------------------------------------------------
+
+#: Marker written in the pre-push hook, so the script recognises its own hook.
+$HookMarker = '# watercontrol: block private e-mails'
+
+function Get-NoReplyEmail {
+    <# The GitHub no-reply address of the logged-in gh account. #>
+    $u = (Invoke-GhApi GET 'user').Data
+    if (-not $u.id) { throw 'Cannot read the GitHub user (gh api user).' }
+    return "$($u.id)+$($u.login)@users.noreply.github.com"
+}
+
+function Get-EmailChecks {
+    <#
+    .SYNOPSIS
+    Local checks: user.email of this clone and the pre-push hook; same shape as Get-Checks.
+    #>
+    $checks = New-Object System.Collections.Generic.List[object]
+    $noreply = Get-NoReplyEmail
+    $ErrorActionPreference = 'Continue'
+    $current = "$(& git -C $Root config user.email)".Trim()
+    $checks.Add([pscustomobject]@{
+        Name = 'Git e-mail of this clone (commits)'
+        Current = $(if ($current) { $current } else { 'not set' })
+        Wanted = $noreply; Ok = ($current -eq $noreply)
+        Fix = [scriptblock]::Create("param(`$r) & git -C '$Root' config user.email '$noreply'; @{ Ok = (`$LASTEXITCODE -eq 0); Error = 'git config failed' }")
+    })
+    $hook = Join-Path $Root '.git/hooks/pre-push'
+    $hasHook = (Test-Path $hook) -and ((Get-Content -Raw $hook) -match [regex]::Escape($HookMarker))
+    $checks.Add([pscustomobject]@{
+        Name = 'pre-push hook: refuse commits with a private e-mail'
+        Current = $(if ($hasHook) { 'installed' } elseif (Test-Path $hook) { 'another pre-push hook exists' } else { 'missing' })
+        Wanted = 'installed'
+        Ok = $(if ($hasHook) { $true } elseif (Test-Path $hook) { $null } else { $false })
+        Fix = { param($r) Install-PrePushHook }
+    })
+    return $checks
+}
+
+function Install-PrePushHook {
+    <#
+    .SYNOPSIS
+    Write .git/hooks/pre-push: refuse a push when a new commit has a non no-reply e-mail.
+    .NOTES
+    Hooks are local (not versioned): run this script with -Apply on every new clone.
+    Never overwrites a pre-push hook written by someone else.
+    #>
+    $hook = Join-Path $Root '.git/hooks/pre-push'
+    if ((Test-Path $hook) -and -not ((Get-Content -Raw $hook) -match [regex]::Escape($HookMarker))) {
+        return @{ Ok = $false; Error = "$hook exists and is not ours: merge it by hand" }
+    }
+    $body = @"
+#!/bin/sh
+$HookMarker
+# Installed by scripts/configure-github-repo.ps1. Refuses to push commits whose
+# author or committer e-mail is not a GitHub no-reply address.
+zero=0000000000000000000000000000000000000000
+while read local_ref local_sha remote_ref remote_sha; do
+    [ "`$local_sha" = "`$zero" ] && continue
+    if [ "`$remote_sha" = "`$zero" ]; then range="`$local_sha --not --remotes"; else range="`$remote_sha..`$local_sha"; fi
+    bad=`$(git log --format='%ae%n%ce' `$range | sort -u | grep -v -e '@users\.noreply\.github\.com`$' -e '^noreply@anthropic\.com`$' -e '^noreply@github\.com`$' -e '^`$')
+    if [ -n "`$bad" ]; then
+        echo "push refused: commits with a private e-mail: `$bad" >&2
+        echo "fix: git config user.email <id>+<login>@users.noreply.github.com, then rewrite those commits" >&2
+        exit 1
+    fi
+done
+exit 0
+"@
+    [System.IO.File]::WriteAllText($hook, ($body -replace "`r`n", "`n"), (New-Object System.Text.UTF8Encoding($false)))
+    return @{ Ok = $true; Error = '' }
+}
+
+# -- publication checks -----------------------------------------------------------
+
+function Test-ReadyToPublish {
+    <#
+    .SYNOPSIS
+    Check the history before making the repository public; return the problems found.
+    .NOTES
+    Reads the local clone after a fetch; local main must equal origin/main.
+    #>
+    $problems = @()
+    $ErrorActionPreference = 'Continue'
+    & git -C $Root fetch -q origin 2>$null
+    $local = (& git -C $Root rev-parse main).Trim()
+    $remote = (& git -C $Root rev-parse origin/main).Trim()
+    if ($local -ne $remote) { $problems += 'local main and origin/main differ: push or pull first' }
+    $emails = @(& git -C $Root log origin/main --format='%ae%n%ce' | Sort-Object -Unique |
+                Where-Object { $_ -and $_ -notmatch '@users\.noreply\.github\.com$' -and $_ -ne 'noreply@github.com' })
+    if ($emails.Count -gt 0) { $problems += "commits with a private e-mail: $($emails -join ', ')" }
+    $bad = @(& git -C $Root log origin/main --format= --name-only | Sort-Object -Unique |
+             Where-Object { $_ -match '^Firmware/docs/.*\.(pdf|txt|webp)$' -or $_ -match '(^|/)\.env$' -or $_ -match '(^|/)Private/' })
+    if ($bad.Count -gt 0) { $problems += "files that must not be published are in the history: $($bad.Count), e.g. $($bad[0])" }
+    if (-not (Test-Path (Join-Path $Root 'LICENSE'))) { $problems += 'LICENSE missing' }
+    return $problems
+}
+
 # -- main ------------------------------------------------------------------------
 
 Assert-GhReady
@@ -323,9 +454,27 @@ if (-not $info.Ok) { throw "Cannot read repos/$Repo : $($info.Error)" }
 if (-not $info.Data.permissions.admin) { throw "The logged-in gh account is not an admin of $Repo." }
 Write-Host "Repository: $Repo ($($info.Data.visibility))"
 
-$checks = Get-Checks $Repo
+if ($MakePublic) {
+    $Apply = $true
+    if ($info.Data.visibility -ne 'public') {
+        $problems = @(Test-ReadyToPublish)
+        if ($problems.Count -gt 0) {
+            Write-Host ''
+            Write-Host 'Not made public. Fix these first:' -ForegroundColor Red
+            $problems | ForEach-Object { Write-Host "  - $_" }
+            exit 1
+        }
+        Write-Host 'History checks passed. Making the repository public...' -ForegroundColor Yellow
+        $res = Invoke-GhApi PATCH "repos/$Repo" @{ visibility = 'public' }
+        if (-not $res.Ok) { throw "Could not change the visibility: $($res.Error)" }
+        $info = Invoke-GhApi GET "repos/$Repo"
+        Write-Host "Visibility now: $($info.Data.visibility)" -ForegroundColor Green
+    }
+}
+
+$checks = @(Get-EmailChecks) + @(Get-Checks $Repo)
 Show-Checks $checks 'Current settings'
-$todo = @($checks | Where-Object { $_.Ok -ne $true })
+$todo = @($checks | Where-Object { $_.Ok -eq $false })
 
 if (-not $Apply) {
     Write-Host ''
@@ -354,14 +503,15 @@ foreach ($c in $todo) {
     }
 }
 
-$after = Get-Checks $Repo
+$after = @(Get-EmailChecks) + @(Get-Checks $Repo)
 Show-Checks $after 'Settings after -Apply (read back from GitHub)'
-$left = @($after | Where-Object { $_.Ok -ne $true })
+$left = @($after | Where-Object { $_.Ok -eq $false })
 
 Write-Host ''
 Write-Host 'Not handled by this script, check by hand:' -ForegroundColor Cyan
 Write-Host '  - two-factor authentication on your GitHub account (Settings > Password and authentication);'
-Write-Host '  - before every push: no Wi-Fi/Zigbee keys, serial logs with addresses or personal data in the repository.'
+Write-Host '  - e-mail privacy (Settings > Emails: keep my address private, block pushes that expose it);'
+Write-Host '  - before every push: no Wi-Fi/MQTT credentials, serial logs, invoices or manufacturer documents.'
 
 if ($failures.Count -gt 0 -or $left.Count -gt 0) {
     Write-Host ''
