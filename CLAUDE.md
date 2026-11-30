@@ -73,7 +73,7 @@ PCB (dalla cartella `PCB/`):
 ## Percorsi
 
 Radice del progetto: `C:\Lavori\ESP-IDF\WaterControl`, repository
-`https://github.com/MirkoUgoliniDev/WaterControl` (privato).
+`https://github.com/MirkoUgoliniDev/WaterControl` (pubblico dal 2026-11-30).
 Percorsi precedenti non più validi: `C:\Lavori\ESP-IDF\WaterControl_IDF` e
 `C:\Lavori\PCB\WaterControl-PCB`. Preferire percorsi relativi (`PCB/…`, `Firmware/…`);
 i documenti storici in `Firmware/docs/` possono citare ancora quelli vecchi.
