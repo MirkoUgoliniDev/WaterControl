@@ -67,6 +67,14 @@ inline constexpr const char* kLeakLatchKey = "lk_latch";
 // Scrive (reason != 0) o cancella la chiave e fa commit.
 esp_err_t persist_leak_latch(ConfigStore& store, uint8_t reason);
 
+// Valvola trovata bloccata dall'esercizio anti-grippaggio. Stesso principio di
+// kLeakLatchKey: e' stato di sicurezza, non configurazione, e un riavvio (OTA,
+// /save, black-out) non deve farlo sparire facendo sembrare sana una valvola
+// che forse non chiude. Cancellata quando una manovra prova il movimento.
+inline constexpr const char* kValveSeizedKey = "vlv_seized";
+// Scrive (seized) o cancella la chiave e fa commit.
+esp_err_t persist_valve_seized(ConfigStore& store, bool seized);
+
 // Parametri applicativi del dispositivo.
 struct WaterControlSettings {
     static constexpr size_t kStrLen = 64;

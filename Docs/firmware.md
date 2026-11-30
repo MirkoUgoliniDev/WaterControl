@@ -149,10 +149,14 @@ sequenceDiagram
 | When | in the first **quiet period**: meter online and flow below the leak threshold for 60 minutes. The device has no clock, so this replaces "at night"; a reboot restarts the count |
 | Preconditions | valve `Open`, two-input feedback stable on the open side, no leak alarm, no reboot or command pending, no OTA running |
 | Partial close | stops as soon as the micro-switch is stable on the *not open* side, or after 5 s (`exercise_close_max_ms`): the ball stays above ~50 % |
-| Result | `ok` → movement proven; `seized` → **Valvola bloccata** alarm in Home Assistant and red LED (`Fault` pattern) |
-| Clearing `seized` | a later successful exercise, or any full manoeuvre in which the micro-switch changes side |
-| Safety | a leak alarm's forced closure **aborts the exercise immediately** and runs at once; an ordinary command waits for the end |
-| Manual run | Home Assistant button **Esercita valvola** (same preconditions; restarts the interval) |
+| Result | `ok` → movement proven; `seized` → **Valvola bloccata** alarm in Home Assistant and red LED (`Fault` pattern, below a leak alarm). A sensor fault during the cycle gives `aborted`, never `seized` |
+| Reopen | after `ok`: ordinary open confirmed by the micro-switch. After `seized` or a sensor fault the micro-switch is not trusted: **timed reopen for the whole travel** and state `unknown` (a stuck switch must never leave the valve half closed and reported open) |
+| `seized` persistence | saved in NVS (`vlv_seized`) and restored at boot, like the leak alarm; the scheduler does not repeat the exercise on its own while it is set |
+| Clearing `seized` | a later successful exercise (manual button), or any full manoeuvre in which the micro-switch changes side |
+| Safety | **any close request**, forced (leak alarm) or ordinary, **aborts the exercise immediately**; a forced close runs at once |
+| Retry | an exercise that is discarded or aborted is retried after 10 minutes; a completed one (`ok`/`seized`) waits the full interval |
+| Manual run | Home Assistant button **Esercita valvola**: valve, feedback and alarm preconditions only (no quiet-period check) |
+| Upgrade note | existing devices get the default of 14 days after the update; set 0 in the portal to keep it off |
 
 ## Leak protection
 

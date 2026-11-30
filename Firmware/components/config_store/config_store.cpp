@@ -447,6 +447,14 @@ void WaterControlSettings::log() const
              static_cast<unsigned long>(valve_exercise_days));
 }
 
+esp_err_t persist_valve_seized(ConfigStore& store, bool seized)
+{
+    esp_err_t err = seized ? store.set_u32(kValveSeizedKey, 1) : store.erase(kValveSeizedKey);
+    if (err == ESP_ERR_NVS_NOT_FOUND) err = ESP_OK;  // gia' assente
+    if (err == ESP_OK) err = store.commit();
+    return err;
+}
+
 esp_err_t persist_leak_latch(ConfigStore& store, uint8_t reason)
 {
     esp_err_t err = reason != 0 ? store.set_u32(kLeakLatchKey, reason) : store.erase(kLeakLatchKey);

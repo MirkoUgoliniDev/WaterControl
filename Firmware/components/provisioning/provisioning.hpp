@@ -51,6 +51,8 @@ public:
     // Salva o cancella (reason 0) l'allarme perdita agganciato; vedi
     // persist_leak_latch(). ESP_ERR_TIMEOUT se una transazione e' in corso.
     esp_err_t set_leak_latch(uint8_t reason);
+    // Same contract for the valve-seized flag (persist_valve_seized()).
+    esp_err_t set_valve_seized(bool seized);
     // Execute the final reboot while no settings transaction can begin. The
     // callback must not call set_leak_enabled() or another write operation.
     template <typename Callback>

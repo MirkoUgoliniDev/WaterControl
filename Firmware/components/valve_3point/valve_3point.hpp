@@ -168,10 +168,12 @@ public:
     // Ciclo di esercizio anti-grippaggio: chiusura parziale finche' il micro
     // ausiliario commuta (sotto l'80 %), poi riapertura completa. Non bloccante.
     // Accettato solo a valvola Open, ferma, con feedback a due ingressi sano e
-    // OpenSide; altrimenti ESP_ERR_INVALID_STATE (ESP_ERR_NOT_SUPPORTED senza
-    // micro). Non e' mai forzato: una richiesta forzata di chiusura lo
-    // interrompe, una ordinaria viene eseguita dopo.
+    // OpenSide; altrimenti ESP_ERR_INVALID_STATE (anche senza
+    // micro: serve il feedback a due ingressi). Non e' mai forzato: qualunque
+    // richiesta di chiusura (forzata o ordinaria) lo interrompe subito.
     esp_err_t exercise();
+    // Ripristina all'avvio la segnalazione di valvola bloccata salvata in NVS.
+    void restore_seized();
 
     // Interrompe la manovra in corso: toglie l'enable e lascia la valvola dove
     // si trova (l'attuatore non ha ritorno a molla). Lo stato diventa Unknown.
@@ -210,6 +212,10 @@ private:
     void run_manoeuvre(ValveTarget target, bool forced, bool after_exercise = false);
     // Chiusura parziale + riapertura; chiamata solo dal task della valvola.
     void run_exercise();
+    // Riapertura a corsa intera senza usare il micro; lascia lo stato Unknown.
+    void run_timed_open();
+    // Pausa minima fra manovre, a fette, interrotta da abort_.
+    void cycle_pause();
     void set_exercise(ValveExercise result, bool seized_known, bool seized);
     void drive_idle();  // sgancia enable e riporta il selettore a riposo
     void feed_watchdog();  // reset del TWDT, solo se il task e' iscritto
@@ -268,6 +274,10 @@ private:
     // finestra fra l'accodamento e la presa in carico, che dura microsecondi; la
     // manovra vera dura una decina di secondi ed e' quella da proteggere.
     bool active_force_ = false;
+    // Vero se la manovra in corso e' un esercizio: una chiusura ordinaria lo
+    // interrompe (request()).
+    bool active_exercise_ = false;
+    bool exercise_stack_reported_ = false;  // solo task della valvola
     TickType_t last_manoeuvre_end_ = 0;
     // Usati solo dal task della valvola.
     bool watchdog_subscribed_ = false;

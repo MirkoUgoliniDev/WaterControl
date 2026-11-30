@@ -654,4 +654,11 @@ esp_err_t ProvisioningServer::set_leak_latch(uint8_t reason)
     return persist_leak_latch(store_, reason);
 }
 
+esp_err_t ProvisioningServer::set_valve_seized(bool seized)
+{
+    raii::Lock transaction(write_mutex_, std::try_to_lock);
+    if (!transaction.owns_lock()) return ESP_ERR_TIMEOUT;
+    return persist_valve_seized(store_, seized);
+}
+
 }  // namespace watercontrol

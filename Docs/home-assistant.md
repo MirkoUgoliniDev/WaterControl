@@ -64,6 +64,9 @@ flowchart LR
 dropped MQTT messages, meter read errors, OTA status, last valve exercise result
 (`valve/exercise`: `never`, `running`, `ok`, `seized`, `aborted`).
 
+During an exercise the valve entity briefly shows `closing` then `opening`. Automations that react to
+`closing` can ignore it with a condition on the **Esito esercizio valvola** sensor being `running`.
+
 Full review of discovery, availability and command handling:
 [`Firmware/docs/MQTT_HA_REVIEW_2026-09-06.md`](../Firmware/docs/MQTT_HA_REVIEW_2026-09-06.md).
 

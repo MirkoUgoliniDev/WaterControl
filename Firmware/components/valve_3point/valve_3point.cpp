@@ -301,6 +301,7 @@ void ValveActuator::task_main()
                     manoeuvre_active_ = true;
                     active_target_ = ValveTarget::Open;
                     active_force_ = false;
+                    active_exercise_ = true;
                     abort_ = false;
                 } else {
                     ESP_LOGI(TAG, "esercizio scartato nello stato %s, feedback %s",
@@ -357,6 +358,7 @@ void ValveActuator::task_main()
             raii::Lock lock(mutex_);
             manoeuvre_active_ = false;
             active_force_ = false;
+            active_exercise_ = false;
             if (!pending_) idle_.give();
         }
     }
@@ -534,24 +536,21 @@ void ValveActuator::set_exercise(ValveExercise result, bool seized_known, bool s
 //
 // Sicurezza: active_target_ resta Open e active_force_ false per tutto il ciclo,
 // quindi una chiusura forzata (allarme perdita) alza abort_ e lo interrompe
-// subito, come qualunque altra manovra di apertura. Un comando ordinario viene
-// accodato ed eseguito alla fine.
+// subito, come qualunque altra manovra di apertura. Anche una chiusura ordinaria
+// lo interrompe (active_exercise_, vedi request()): chiudere e' la direzione
+// sicura e non deve aspettare una riapertura completa.
+//
+// Il micro decide solo se la sfera si e' mossa. Se NON ha commutato (sfera
+// bloccata, ma anche micro incastrato sul lato "aperta" o camma slittata), non
+// lo si usa piu' per niente: la riapertura e' a tempo, corsa intera, e lo stato
+// finale e' Unknown. Con la riapertura ordinaria un micro incastrato chiudeva
+// la manovra dopo aux_to_full_open_ms: la valvola restava al ~75 % dichiarata
+// Open, e ogni esercizio successivo la chiudeva di un altro quarto.
 void ValveActuator::run_exercise()
 {
     set_exercise(ValveExercise::Running, false, false);
     set_state(ValveState::Closing);
-
-    // Stessa pausa minima fra manovre di run_manoeuvre(), a fette.
-    const uint32_t since_last = ticks_to_ms(xTaskGetTickCount() - last_manoeuvre_end_);
-    if (last_manoeuvre_end_ != 0 && since_last < cfg_.min_cycle_ms) {
-        uint32_t remaining = cfg_.min_cycle_ms - since_last;
-        while (remaining > 0 && !abort_) {
-            const uint32_t slice = remaining < kPollMs ? remaining : kPollMs;
-            vTaskDelay(pdMS_TO_TICKS(slice));
-            feed_watchdog();
-            remaining -= slice;
-        }
-    }
+    cycle_pause();
 
     // Break-before-make verso CHIUDI, con lo stesso controllo indivisibile di
     // abort_ prima di dare corrente.
@@ -568,34 +567,54 @@ void ValveActuator::run_exercise()
     if (aborted_before_enable) {
         ESP_LOGW(TAG, "esercizio annullato prima dell'avvio");
         set_exercise(ValveExercise::Aborted, false, false);
-        set_state(ValveState::Open);  // la valvola non si e' mossa
+        // La valvola non si e' mossa, ma Open si ridichiara solo se il micro lo
+        // conferma ancora: durante la pausa il feedback puo' essere cambiato.
+        const ValveSnapshot now = snapshot();
+        set_state(now.feedback == ValveFeedback::OpenSide && !now.feedback_fault
+                      ? ValveState::Open : ValveState::Unknown);
         return;
     }
 
     ESP_LOGI(TAG, "esercizio: chiusura parziale");
     const TickType_t started = xTaskGetTickCount();
     bool moved = false;
+    bool sensor_fault = false;
     while (true) {
         vTaskDelay(pdMS_TO_TICKS(kPollMs));
         feed_watchdog();
         if (abort_) break;
         sample_feedback();
+        const ValveFeedback feedback = snapshot().feedback;
         // NotOpenSide stabile (gia' filtrato da feedback_settle_ms): la sfera e'
         // scesa sotto l'80 %. Prima di cosi' non si conclude nulla.
-        if (snapshot().feedback == ValveFeedback::NotOpenSide) {
+        if (feedback == ValveFeedback::NotOpenSide) {
             moved = true;
             break;
         }
-        if (ticks_to_ms(xTaskGetTickCount() - started) >= cfg_.exercise_close_max_ms) break;
+        // Coppia incoerente: e' il sensore a essere guasto, non la valvola.
+        // Fermarsi subito invece di chiudere alla cieca per tutto il tempo.
+        if (feedback_fault(feedback)) {
+            sensor_fault = true;
+            break;
+        }
+        // Allo scadere, se il micro sta commutando (Settling) gli si lascia il
+        // tempo del filtro: una valvola lenta che passa l'80 % proprio a fine
+        // finestra non va dichiarata bloccata.
+        const uint32_t elapsed = ticks_to_ms(xTaskGetTickCount() - started);
+        if (elapsed >= cfg_.exercise_close_max_ms &&
+            (feedback != ValveFeedback::Settling ||
+             elapsed >= cfg_.exercise_close_max_ms + cfg_.feedback_settle_ms + kPollMs)) break;
     }
     const uint32_t partial_ms = ticks_to_ms(xTaskGetTickCount() - started);
     drive_idle();
+    // Il motore sincrono non si inverte di colpo: la riapertura rispetta la
+    // pausa fra manovre come qualunque altra.
+    last_manoeuvre_end_ = xTaskGetTickCount();
 
     if (abort_) {
-        // Interrotto da una chiusura forzata o da stop(): la sfera puo' essere a
-        // meta' corsa. Il task raccoglie subito la manovra in attesa.
+        // Interrotto da una chiusura forzata o ordinaria, o da stop(): la sfera
+        // puo' essere a meta' corsa. Il task raccoglie subito la manovra in attesa.
         ESP_LOGW(TAG, "esercizio interrotto dopo %lu ms", static_cast<unsigned long>(partial_ms));
-        last_manoeuvre_end_ = xTaskGetTickCount();
         set_exercise(ValveExercise::Aborted, false, false);
         set_state(ValveState::Unknown);
         return;
@@ -604,17 +623,95 @@ void ValveActuator::run_exercise()
     if (moved) {
         ESP_LOGI(TAG, "esercizio: micro commutato dopo %lu ms, la sfera si muove",
                  static_cast<unsigned long>(partial_ms));
+        // L'esito si pubblica prima della riapertura: lo stato Opening che segue
+        // genera la callback che lo porta in telemetria.
+        set_exercise(ValveExercise::Ok, true, false);
+        // Il micro e' affidabile (ha appena commutato): riapertura ordinaria.
+        run_manoeuvre(ValveTarget::Open, false, true);
+        if (state() != ValveState::Open) {
+            // Riapertura interrotta o in timeout: l'esercizio non e' concluso.
+            set_exercise(ValveExercise::Aborted, false, false);
+        }
     } else {
-        ESP_LOGE(TAG, "esercizio: micro fermo dopo %lu ms in chiusura, valvola bloccata?",
-                 static_cast<unsigned long>(partial_ms));
+        if (sensor_fault) {
+            ESP_LOGW(TAG, "esercizio: feedback incoerente dopo %lu ms, riapertura a tempo",
+                     static_cast<unsigned long>(partial_ms));
+            set_exercise(ValveExercise::Aborted, false, false);
+        } else {
+            ESP_LOGE(TAG, "esercizio: micro fermo dopo %lu ms in chiusura, valvola bloccata?",
+                     static_cast<unsigned long>(partial_ms));
+            set_exercise(ValveExercise::Seized, true, true);
+        }
+        run_timed_open();
     }
-    // L'esito si pubblica prima della riapertura: lo stato Opening che segue
-    // genera la callback che lo porta in telemetria.
-    set_exercise(moved ? ValveExercise::Ok : ValveExercise::Seized, true, !moved);
 
-    // Riapertura completa con la manovra ordinaria (pausa fra cicli gia' scontata,
-    // nessun last_manoeuvre_end_ aggiornato dalla chiusura parziale).
-    run_manoeuvre(ValveTarget::Open, false, true);
+    // run_exercise -> run_manoeuvre e' un livello piu' profondo di una manovra
+    // semplice: si misura anche questo percorso, una volta.
+    if (!exercise_stack_reported_) {
+        exercise_stack_reported_ = true;
+        ESP_LOGI(TAG, "stack libero minimo del task valvola dopo un esercizio: %u byte",
+                 static_cast<unsigned>(uxTaskGetStackHighWaterMark(nullptr) * sizeof(StackType_t)));
+    }
+}
+
+void ValveActuator::cycle_pause()
+{
+    const uint32_t since_last = ticks_to_ms(xTaskGetTickCount() - last_manoeuvre_end_);
+    if (last_manoeuvre_end_ == 0 || since_last >= cfg_.min_cycle_ms) return;
+    uint32_t remaining = cfg_.min_cycle_ms - since_last;
+    while (remaining > 0 && !abort_) {
+        const uint32_t slice = remaining < kPollMs ? remaining : kPollMs;
+        vTaskDelay(pdMS_TO_TICKS(slice));
+        feed_watchdog();
+        remaining -= slice;
+    }
+}
+
+// Riapertura senza fidarsi del micro: corsa intera piu' margine, poi Unknown.
+// I finecorsa interni dell'attuatore tolgono corrente al motore a fine corsa,
+// quindi alimentarlo piu' a lungo del necessario e' innocuo.
+void ValveActuator::run_timed_open()
+{
+    set_state(ValveState::Opening);
+    cycle_pause();
+    if (abort_) {
+        set_state(ValveState::Unknown);
+        return;
+    }
+    enable_.set(false);
+    vTaskDelay(pdMS_TO_TICKS(cfg_.settle_ms));
+    dir_.set(true);
+    vTaskDelay(pdMS_TO_TICKS(cfg_.settle_ms));
+    bool aborted_before_enable = false;
+    {
+        raii::Lock lock(mutex_);
+        aborted_before_enable = abort_;
+        if (!aborted_before_enable) enable_.set(true);
+    }
+    if (aborted_before_enable) {
+        dir_.set(false);
+        set_state(ValveState::Unknown);
+        return;
+    }
+    const uint32_t run_ms = cfg_.travel_ms + cfg_.close_margin_ms;
+    const TickType_t started = xTaskGetTickCount();
+    while (ticks_to_ms(xTaskGetTickCount() - started) < run_ms) {
+        vTaskDelay(pdMS_TO_TICKS(kPollMs));
+        feed_watchdog();
+        if (abort_) break;
+        sample_feedback();
+    }
+    drive_idle();
+    last_manoeuvre_end_ = xTaskGetTickCount();
+    ESP_LOGW(TAG, "riapertura a tempo terminata: posizione non confermata dal micro");
+    set_state(ValveState::Unknown);
+}
+
+void ValveActuator::restore_seized()
+{
+    raii::Lock lock(mutex_);
+    seized_ = true;
+    exercise_ = ValveExercise::Seized;
 }
 
 esp_err_t ValveActuator::exercise()
@@ -803,6 +900,12 @@ esp_err_t ValveActuator::request(ValveTarget target, bool force)
         // finisca: interromperla libera subito il task, che raccoglie il pending
         // al giro successivo. Con una corsa da decine di secondi, aspettare
         // significava tenere la valvola aperta per tutto quel tempo.
+        // Una chiusura, anche ordinaria, interrompe subito un esercizio: e' la
+        // direzione sicura e non deve aspettare la riapertura completa.
+        if (!force && target == ValveTarget::Closed && manoeuvre_active_ && active_exercise_) {
+            ESP_LOGW(TAG, "esercizio interrotto da una richiesta di chiusura");
+            abort_ = true;
+        }
         if (force && manoeuvre_active_ && active_target_ != target) {
             ESP_LOGW(TAG, "manovra verso %s interrotta da richiesta forzata verso %s",
                      to_string(active_target_), to_string(target));

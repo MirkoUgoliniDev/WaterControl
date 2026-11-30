@@ -124,6 +124,12 @@ struct AppContext {
     // execute_command, che gira nel main): nessun lock. 0 = disattivato.
     int64_t exercise_interval_us = 0;
     int64_t next_exercise_us = 0;
+    // Esercizio accettato dalla valvola e non ancora concluso: il prossimo
+    // appuntamento si decide dall'esito, non dall'accettazione (un esercizio
+    // scartato o interrotto si ritenta presto, non fra 14 giorni).
+    bool exercise_watch = false;
+    bool exercise_seen_running = false;
+    int64_t exercise_requested_us = 0;
 };
 
 // Dichiarato dopo i servizi: blocca comandi/reset prima dei loro distruttori.
@@ -174,12 +180,14 @@ void update_led(AppContext* app)
     const auto leak = app->leak ? app->leak->snapshot() : watercontrol::LeakSnapshot{};
 
     LedPattern pattern = LedPattern::Ok;
-    // Una valvola che non si muove all'esercizio e' un guasto da segnalare come
-    // tale: il giorno della perdita potrebbe non chiudere.
-    if (valve == ValveState::Fault || valve_snapshot.feedback_fault || valve_snapshot.seized) {
+    if (valve == ValveState::Fault || valve_snapshot.feedback_fault) {
         pattern = LedPattern::Fault;
     } else if (leak.state == LeakState::Alarm || leak.reason != watercontrol::LeakReason::None) {
         pattern = LedPattern::Alarm;
+    } else if (valve_snapshot.seized) {
+        // Una valvola che non si muove all'esercizio e' un guasto da mostrare,
+        // ma sotto un allarme perdita in corso: e' una diagnosi di manutenzione.
+        pattern = LedPattern::Fault;
     } else if (valve == ValveState::Opening || valve == ValveState::Closing) {
         pattern = LedPattern::ValveMoving;
     } else if (app->ota_busy.load(std::memory_order_relaxed)) {
@@ -551,9 +559,11 @@ void execute_command(watercontrol::HaCommand command, const watercontrol::HaComm
             // Esercizio su richiesta: le condizioni (valvola aperta e ferma,
             // feedback sano, nessun allarme) le verificano interlock e valvola.
             result = app->control ? app->control->exercise_valve() : ESP_ERR_INVALID_STATE;
-            if (result == ESP_OK && app->exercise_interval_us > 0) {
-                // Il ciclo periodico riparte da qui: inutile ripeterlo a breve.
-                app->next_exercise_us = esp_timer_get_time() + app->exercise_interval_us;
+            if (result == ESP_OK) {
+                // L'esito decide il prossimo appuntamento (vedi exercise_watch).
+                app->exercise_watch = true;
+                app->exercise_seen_running = false;
+                app->exercise_requested_us = esp_timer_get_time();
             }
             break;
 
@@ -750,6 +760,14 @@ extern "C" void app_main(void)
     // orologio: un riavvio fa ripartire il conteggio (il pulsante in Home
     // Assistant resta disponibile per eseguirlo subito).
     app.exercise_interval_us = static_cast<int64_t>(boot_settings.valve_exercise_days) * 86400LL * 1000000LL;
+    // Valvola bloccata prima del riavvio: la segnalazione resta finche' una
+    // manovra non prova il movimento.
+    uint32_t persisted_seized = store ? store->get_u32(kValveSeizedKey, 0) : 0;
+    if (persisted_seized != 0) {
+        persisted_seized = 1;
+        if (valve) valve->restore_seized();
+        ESP_LOGE(TAG, "valvola segnalata come bloccata prima del riavvio: da verificare");
+    }
     app.next_exercise_us = esp_timer_get_time() + app.exercise_interval_us;
     ControlInterlock control(leak, valve.get());
     if (!control.valid()) {
@@ -946,6 +964,23 @@ extern "C" void app_main(void)
             }
         }
 
+        // Valvola bloccata -> NVS, come l'allarme perdita: solo ai cambi.
+        if (valve && store) {
+            const uint32_t wanted = valve->snapshot().seized ? 1 : 0;
+            if (wanted != persisted_seized) {
+                const esp_err_t err = app.provisioning
+                    ? app.provisioning->set_valve_seized(wanted != 0)
+                    : persist_valve_seized(*store, wanted != 0);
+                if (err == ESP_OK) {
+                    persisted_seized = wanted;
+                    ESP_LOGI(TAG, "valvola bloccata %s", wanted ? "salvata in NVS" : "rimossa da NVS");
+                } else if (err != ESP_ERR_TIMEOUT) {
+                    persisted_seized = wanted;  // niente tentativi a 4 Hz
+                    ESP_LOGE(TAG, "salvataggio valvola bloccata fallito: %s", esp_err_to_name(err));
+                }
+            }
+        }
+
         if (app.leak_persist_pending && app.provisioning) {
             const esp_err_t err = app.provisioning->set_leak_enabled(app.leak_persist_value);
             if (err == ESP_OK) {
@@ -1016,8 +1051,28 @@ extern "C" void app_main(void)
             const bool still = meter_available &&
                 reading.flow_m3h <= boot_settings.leak_flow_threshold;
             if (!still) quiet_since = now;
+            // Esito di un esercizio accettato (periodico o da Home Assistant).
+            if (valve && app.exercise_watch) {
+                const ValveSnapshot v = valve->snapshot();
+                const bool moving = v.state == ValveState::Opening || v.state == ValveState::Closing;
+                if (v.exercise == ValveExercise::Running) app.exercise_seen_running = true;
+                const bool done = !moving && v.exercise != ValveExercise::Running &&
+                    (app.exercise_seen_running || now - app.exercise_requested_us > 5000000);
+                if (done) {
+                    app.exercise_watch = false;
+                    const bool completed = app.exercise_seen_running &&
+                        (v.exercise == ValveExercise::Ok || v.exercise == ValveExercise::Seized);
+                    if (app.exercise_interval_us > 0) {
+                        app.next_exercise_us = now + (completed ? app.exercise_interval_us : kExerciseRetryUs);
+                    }
+                    if (!completed) ESP_LOGW(TAG, "esercizio non concluso (%s): nuovo tentativo fra 10 minuti",
+                                             to_string(v.exercise));
+                    mark_changed(&app);
+                }
+            }
             if (valve && app.exercise_interval_us > 0 && now >= app.next_exercise_us &&
-                now - quiet_since >= kExerciseQuietUs &&
+                now - quiet_since >= kExerciseQuietUs && !app.exercise_watch &&
+                !leak.alarm_latched() &&
                 !app.ota_busy.load(std::memory_order_relaxed)) {
                 bool reserved;
                 {
@@ -1025,12 +1080,16 @@ extern "C" void app_main(void)
                     reserved = app.shutdown_reserved || app.command_active || app.commands->pending();
                 }
                 const ValveSnapshot v = valve->snapshot();
+                // Una valvola gia' segnalata come bloccata non si riesercita da sola:
+                // serve un controllo umano (o il pulsante in Home Assistant).
                 if (!reserved && v.state == ValveState::Open && v.feedback == ValveFeedback::OpenSide &&
-                    !v.feedback_fault) {
+                    !v.feedback_fault && !v.seized) {
                     const esp_err_t err = control.exercise_valve();
                     if (err == ESP_OK) {
                         ESP_LOGI(TAG, "esercizio periodico della valvola avviato");
-                        app.next_exercise_us = now + app.exercise_interval_us;
+                        app.exercise_watch = true;
+                        app.exercise_seen_running = false;
+                        app.exercise_requested_us = now;
                     } else {
                         ESP_LOGW(TAG, "esercizio periodico rinviato: %s", esp_err_to_name(err));
                         app.next_exercise_us = now + kExerciseRetryUs;
