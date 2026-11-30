@@ -31,6 +31,7 @@ flowchart LR
 |---|---|---|---|---|
 | Valve | `valve` | Valvola | `valve/state` | `valve/set` |
 | Reset valve fault | `button` | Ripristina guasto valvola | — | `valve/reset_fault` |
+| Exercise valve now | `button` | Esercita valvola | — | `valve/exercise/run` |
 | Acknowledge alarm | `button` | Riconosci allarme | — | `leak/ack` |
 | Leak protection | `switch` | Protezione perdite | `leak/enabled` | `leak/enable` |
 | Automatic shut-off | `switch` | Chiusura automatica perdite | `leak/auto_close` | `leak/auto_close/set` |
@@ -42,6 +43,7 @@ flowchart LR
 |---|---|---|---|
 | Leak alarm | `binary_sensor` | Allarme perdita | `leak/alarm` |
 | Valve feedback fault | `binary_sensor` | Anomalia feedback valvola | `valve/feedback_fault` |
+| Valve seized | `binary_sensor` | Valvola bloccata | `valve/seized` |
 | Alarm reason | `sensor` | Motivo allarme | `leak/reason` |
 
 **Measurements** (meter)
@@ -59,7 +61,8 @@ flowchart LR
 | Valve state (text) | — | — | `valve/state` |
 
 **Diagnostics** — meter status, uptime, free heap, largest free block, minimum internal RAM,
-dropped MQTT messages, meter read errors, OTA status.
+dropped MQTT messages, meter read errors, OTA status, last valve exercise result
+(`valve/exercise`: `never`, `running`, `ok`, `seized`, `aborted`).
 
 Full review of discovery, availability and command handling:
 [`Firmware/docs/MQTT_HA_REVIEW_2026-09-06.md`](../Firmware/docs/MQTT_HA_REVIEW_2026-09-06.md).

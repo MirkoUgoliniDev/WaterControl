@@ -33,6 +33,16 @@ public:
         raii::Lock lock(gate_);
         return valve_ ? valve_->close() : ESP_ERR_INVALID_STATE;
     }
+    // Ciclo di esercizio della valvola: mai con un allarme perdita agganciato
+    // (la valvola deve restare dove l'allarme l'ha lasciata). Sotto lo stesso
+    // gate di open(): nessun allarme puo' inserirsi fra il controllo e l'avvio,
+    // e uno successivo interrompe l'esercizio con la sua chiusura forzata.
+    esp_err_t exercise_valve()
+    {
+        raii::Lock lock(gate_);
+        if (leak_.alarm_latched() || !valve_) return ESP_ERR_INVALID_STATE;
+        return valve_->exercise();
+    }
     esp_err_t reset_valve_fault()
     {
         raii::Lock lock(gate_);

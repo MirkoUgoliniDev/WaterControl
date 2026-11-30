@@ -14,6 +14,9 @@
 //   watercontrol/<device_id>/valve/reset_fault PRESS                 <- recupero esplicito
 //   watercontrol/<device_id>/valve/feedback    open_side|not_open_side|both_active|neither_active|settling|unavailable
 //   watercontrol/<device_id>/valve/feedback_fault ON | OFF
+//   watercontrol/<device_id>/valve/exercise    never|running|ok|seized|aborted (ultimo esercizio)
+//   watercontrol/<device_id>/valve/seized      ON | OFF  (valvola che non si muove all'esercizio)
+//   watercontrol/<device_id>/valve/exercise/run PRESS                 <- esercizio immediato
 //   watercontrol/<device_id>/meter/total       m3   (totalizzatore positivo)
 //   watercontrol/<device_id>/meter/flow        m3/h
 //   watercontrol/<device_id>/meter/temperature C
@@ -64,6 +67,7 @@ enum class HaCommand : uint8_t {
     ValveOpen,
     ValveClose,
     ValveResetFault,
+    ValveExercise,     // ciclo di esercizio anti-grippaggio immediato
     LeakAcknowledge,
     LeakEnable,
     LeakDisable,
@@ -128,6 +132,7 @@ public:
     bool publish_meter(const MeterValues& values);
     bool publish_valve_state(const char* state);
     bool publish_valve_feedback(const char* feedback, bool fault);
+    bool publish_valve_exercise(const char* result, bool seized);
     bool publish_leak(const char* state, const char* reason, float episode_volume_m3 = 0.0f,
                       uint32_t episode_seconds = 0);
     // largest_block e min_free_internal distinguono la frammentazione dal semplice

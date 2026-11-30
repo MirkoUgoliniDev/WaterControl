@@ -65,7 +65,7 @@ flowchart TB
 | [`wc_raii`](../Firmware/components/wc_raii) | infrastructure | RAII wrappers: `Mutex`, `Lock`, `BinarySemaphore`, `GpioOut`, `GpioIn`, `UartPort` |
 | [`config_store`](../Firmware/components/config_store) | infrastructure | persistent `WaterControlSettings` in NVS |
 | [`meter_panda`](../Firmware/components/meter_panda) | hardware | Modbus RTU master (FC 0x03) for the Panda PWM-S, 2400 8E1 factory default or 9600 8N1 |
-| [`valve_3point`](../Firmware/components/valve_3point) | hardware | 3-point valve with structural interlock, travel timing, filtered dual feedback |
+| [`valve_3point`](../Firmware/components/valve_3point) | hardware | 3-point valve with structural interlock, travel timing, filtered dual feedback, anti-seize exercise |
 | [`status_led`](../Firmware/components/status_led) | hardware | WS2812B diagnostic patterns with priorities |
 | [`leak_guard`](../Firmware/components/leak_guard) | logic | leak detection: continuous flow, volume limit, meter silence |
 | [`wifi_manager`](../Firmware/components/wifi_manager) | network | STA with retry budget and recovery AP |
@@ -125,6 +125,34 @@ stateDiagram-v2
 - The application queue reserves one slot for the valve target in addition to 16 auxiliary commands,
   so a burst of OTA messages can never evict a valve command.
 - A feedback inconsistency is reported (`valve_feedback_fault`) but **does not block** a forced closure.
+
+## Valve exercise (anti-seize)
+
+A ball valve that stays open for months can seize with scale, and fail on the day it must close.
+WaterControl exercises it periodically, **without ever shutting off the water**:
+
+```mermaid
+sequenceDiagram
+    participant S as Scheduler (main)
+    participant V as valve_3point
+    participant M as Aux micro-switch
+    S->>V: exercise() (valve open, feedback OK, no alarm, water still for 60 min)
+    V->>V: partial close (max 5 s)
+    M-->>V: switches below ~80 % opening
+    Note over V: switched = the ball moved (ok)<br/>no switch = valve seized
+    V->>V: full reopen (ordinary open manoeuvre)
+```
+
+| Item | Behaviour |
+|---|---|
+| Interval | every **14 days** by default, `0` = off, up to 90 (portal: *Valvola → Esercizio anti-blocco*) |
+| When | in the first **quiet period**: meter online and flow below the leak threshold for 60 minutes. The device has no clock, so this replaces "at night"; a reboot restarts the count |
+| Preconditions | valve `Open`, two-input feedback stable on the open side, no leak alarm, no reboot or command pending, no OTA running |
+| Partial close | stops as soon as the micro-switch is stable on the *not open* side, or after 5 s (`exercise_close_max_ms`): the ball stays above ~50 % |
+| Result | `ok` → movement proven; `seized` → **Valvola bloccata** alarm in Home Assistant and red LED (`Fault` pattern) |
+| Clearing `seized` | a later successful exercise, or any full manoeuvre in which the micro-switch changes side |
+| Safety | a leak alarm's forced closure **aborts the exercise immediately** and runs at once; an ordinary command waits for the end |
+| Manual run | Home Assistant button **Esercita valvola** (same preconditions; restarts the interval) |
 
 ## Leak protection
 

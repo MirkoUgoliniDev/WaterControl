@@ -119,6 +119,11 @@ struct AppContext {
     // prenotazione -- poteva rinviare il rollback a oltranza: il worker OTA non
     // applica alcun timeout del guard al rollback.
     std::atomic<bool> rollback_in_progress{false};
+
+    // Esercizio periodico della valvola. Solo il task main li tocca (ciclo ed
+    // execute_command, che gira nel main): nessun lock. 0 = disattivato.
+    int64_t exercise_interval_us = 0;
+    int64_t next_exercise_us = 0;
 };
 
 // Dichiarato dopo i servizi: blocca comandi/reset prima dei loro distruttori.
@@ -169,7 +174,9 @@ void update_led(AppContext* app)
     const auto leak = app->leak ? app->leak->snapshot() : watercontrol::LeakSnapshot{};
 
     LedPattern pattern = LedPattern::Ok;
-    if (valve == ValveState::Fault || valve_snapshot.feedback_fault) {
+    // Una valvola che non si muove all'esercizio e' un guasto da segnalare come
+    // tale: il giorno della perdita potrebbe non chiudere.
+    if (valve == ValveState::Fault || valve_snapshot.feedback_fault || valve_snapshot.seized) {
         pattern = LedPattern::Fault;
     } else if (leak.state == LeakState::Alarm || leak.reason != watercontrol::LeakReason::None) {
         pattern = LedPattern::Alarm;
@@ -213,6 +220,8 @@ struct TelemetrySnapshot {
     const char* valve_state = "unknown";
     const char* valve_feedback = "unavailable";
     bool valve_feedback_fault = false;
+    const char* valve_exercise = "never";
+    bool valve_seized = false;
     bool meter_available = false;
     watercontrol::MeterValues meter{};
     uint32_t meter_errors = 0;
@@ -302,6 +311,7 @@ private:
             // dato e non deve accodarsi dietro la telemetria del contatore.
             bool ok = mqtt->publish_valve_state(snapshot.valve_state);
             ok = mqtt->publish_valve_feedback(snapshot.valve_feedback, snapshot.valve_feedback_fault) && ok;
+            ok = mqtt->publish_valve_exercise(snapshot.valve_exercise, snapshot.valve_seized) && ok;
             ok = mqtt->publish_leak(snapshot.leak_state, snapshot.leak_reason,
                                     snapshot.leak_volume_m3, snapshot.leak_seconds) && ok;
             ok = mqtt->publish_leak_enabled(snapshot.leak_enabled) && ok;
@@ -537,6 +547,16 @@ void execute_command(watercontrol::HaCommand command, const watercontrol::HaComm
             break;
         }
 
+        case HaCommand::ValveExercise:
+            // Esercizio su richiesta: le condizioni (valvola aperta e ferma,
+            // feedback sano, nessun allarme) le verificano interlock e valvola.
+            result = app->control ? app->control->exercise_valve() : ESP_ERR_INVALID_STATE;
+            if (result == ESP_OK && app->exercise_interval_us > 0) {
+                // Il ciclo periodico riparte da qui: inutile ripeterlo a breve.
+                app->next_exercise_us = esp_timer_get_time() + app->exercise_interval_us;
+            }
+            break;
+
         case HaCommand::LeakAcknowledge:
             if (app->leak != nullptr) {
                 app->control->acknowledge();
@@ -726,6 +746,11 @@ extern "C" void app_main(void)
         if (led) led->set(LedPattern::Fault);
     }
     app.valve = valve.get();
+    // Primo esercizio un intervallo dopo l'avvio. Il dispositivo non ha
+    // orologio: un riavvio fa ripartire il conteggio (il pulsante in Home
+    // Assistant resta disponibile per eseguirlo subito).
+    app.exercise_interval_us = static_cast<int64_t>(boot_settings.valve_exercise_days) * 86400LL * 1000000LL;
+    app.next_exercise_us = esp_timer_get_time() + app.exercise_interval_us;
     ControlInterlock control(leak, valve.get());
     if (!control.valid()) {
         ESP_LOGE(TAG, "mutex comandi di sicurezza non allocato");
@@ -867,6 +892,8 @@ extern "C" void app_main(void)
     bool image_confirmed = false;
     bool rollback_requested = false;
     bool last_meter_available = false;
+    // Inizio dell'ultimo periodo di quiete (contatore presente, acqua ferma).
+    int64_t quiet_since = esp_timer_get_time();
     OtaState last_ota_state = OtaState::Idle;
     int last_ota_progress = -1;
 
@@ -978,6 +1005,41 @@ extern "C" void app_main(void)
             last_meter_available = meter_available;
         }
 
+        // --- esercizio periodico della valvola ---
+        // Senza orologio "di notte" diventa "nel primo periodo di quiete": il
+        // contatore risponde e l'acqua e' ferma da kExerciseQuietUs. Cosi' la
+        // chiusura parziale non disturba un prelievo in corso, e un flusso
+        // ridotto non viene scambiato per una perdita dal LeakGuard.
+        {
+            constexpr int64_t kExerciseQuietUs = 60LL * 60 * 1000000;  // 60 minuti
+            constexpr int64_t kExerciseRetryUs = 10LL * 60 * 1000000;  // 10 minuti
+            const bool still = meter_available &&
+                reading.flow_m3h <= boot_settings.leak_flow_threshold;
+            if (!still) quiet_since = now;
+            if (valve && app.exercise_interval_us > 0 && now >= app.next_exercise_us &&
+                now - quiet_since >= kExerciseQuietUs &&
+                !app.ota_busy.load(std::memory_order_relaxed)) {
+                bool reserved;
+                {
+                    raii::Lock lock(app.command_gate);
+                    reserved = app.shutdown_reserved || app.command_active || app.commands->pending();
+                }
+                const ValveSnapshot v = valve->snapshot();
+                if (!reserved && v.state == ValveState::Open && v.feedback == ValveFeedback::OpenSide &&
+                    !v.feedback_fault) {
+                    const esp_err_t err = control.exercise_valve();
+                    if (err == ESP_OK) {
+                        ESP_LOGI(TAG, "esercizio periodico della valvola avviato");
+                        app.next_exercise_us = now + app.exercise_interval_us;
+                    } else {
+                        ESP_LOGW(TAG, "esercizio periodico rinviato: %s", esp_err_to_name(err));
+                        app.next_exercise_us = now + kExerciseRetryUs;
+                    }
+                    mark_changed(&app);
+                }
+            }
+        }
+
         // Campionamento delle condizioni d'ambiente per il LED. Il contatore non
         // e' considerato perso nei primi kMeterGraceUs dall'avvio: il primo poll
         // Modbus puo' tardare, e un rosso all'accensione sarebbe un falso
@@ -1081,6 +1143,8 @@ extern "C" void app_main(void)
             snapshot.valve_state = to_string(valve_status.state);
             snapshot.valve_feedback = to_string(valve_status.feedback);
             snapshot.valve_feedback_fault = valve_status.feedback_fault;
+            snapshot.valve_exercise = to_string(valve_status.exercise);
+            snapshot.valve_seized = valve_status.seized;
         } else {
             snapshot.valve_state = "fault";
         }

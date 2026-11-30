@@ -30,7 +30,7 @@ int main()
                 ++count;
             }
         }
-        assert(count == 28);
+        assert(count == 31);
 
         // Same friendly names must never route another valve's OPEN command
         // to this instance: only its immutable ID is a command namespace.

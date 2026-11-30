@@ -166,7 +166,8 @@ esp_err_t ProvisioningServer::handle_root(httpd_req_t* req)
     // pesava 3216 byte, il 52% dei 6144 del task httpd, e lasciava 1008 byte per
     // tutta la catena httpd_resp_send + snprintf + log. Stesso motivo, e stesso
     // schema, del buffer di trasferimento in handle_update().
-    constexpr size_t kPageLen = 5632;
+    // 6144: +512 per il riquadro "Valvola" (esercizio anti-blocco).
+    constexpr size_t kPageLen = 6144;
     std::unique_ptr<char[]> page(new (std::nothrow) char[kPageLen]);
     if (!page) {
         httpd_resp_send_err(req, HTTPD_500_INTERNAL_SERVER_ERROR, "memoria insufficiente");
@@ -211,6 +212,10 @@ esp_err_t ProvisioningServer::handle_root(httpd_req_t* req)
         "<label>Volume max per erogazione (m3)</label><input name=lvol value='%.3f'>"
         "<label>Chiusura automatica (0/1)</label><input name=lclose type=number min=0 max=1 value='%d'>"
         "</fieldset>"
+        "<fieldset><legend>Valvola</legend>"
+        "<label>Esercizio anti-blocco ogni (giorni, 0 = mai)</label>"
+        "<input name=vexd type=number min=0 max=90 value='%lu'>"
+        "</fieldset>"
         "<button type=submit>Salva e riavvia</button></form>"
         "<hr><h2 style='font-size:1.1rem'>Aggiornamento firmware</h2>"
         "<p style='font-size:.85rem;color:#666'>Versione installata: <b>%s</b></p>"
@@ -234,6 +239,7 @@ esp_err_t ProvisioningServer::handle_root(httpd_req_t* req)
         static_cast<double>(s.leak_flow_threshold),
         static_cast<unsigned long>(s.leak_continuous_min),
         static_cast<double>(s.leak_volume_limit), s.leak_auto_close ? 1 : 0,
+        static_cast<unsigned long>(s.valve_exercise_days),
         escaped.get() + 5 * kEscapedLen,
         // Mostrato solo quando c'e' davvero qualcosa da confermare.
         self->ota_ != nullptr && self->ota_->pending_verify()
@@ -350,6 +356,8 @@ esp_err_t ProvisioningServer::handle_save(httpd_req_t* req)
             if (!provisioning_input::unsigned_number(value, 0, 1, number)) return bad_number();
             s.leak_auto_close = number != 0;
         }
+        if (form_field(body, "vexd", value, sizeof(value)) &&
+            !provisioning_input::unsigned_number(value, 0, 90, s.valve_exercise_days)) return bad_number();
         s.sanitize();
 
         const esp_err_t err = s.save(self->store_);

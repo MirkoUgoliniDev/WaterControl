@@ -3,7 +3,7 @@ from pathlib import Path
 rows=[json.loads(line) for line in Path("build/host-tests/mqtt-capture.jsonl").read_text(encoding="utf-8").splitlines()]
 entities={row["uniq_id"]:row for row in rows if "uniq_id" in row}
 assert len(entities)==len([row for row in rows if "uniq_id" in row]), "Duplicate discovery unique_id"
-assert len(entities) == 28, "Unexpected discovery entity count"
+assert len(entities) == 31, "Unexpected discovery entity count"
 valve = entities["watercontrol_valve"]
 assert valve["cmd_t"].endswith("valve/set") and valve["stat_t"].endswith("valve/state")
 assert (valve["pl_open"], valve["pl_cls"]) == ("OPEN", "CLOSE")
@@ -21,6 +21,14 @@ assert entities["watercontrol_valve_feedback_fault"]["ent_cat"] == "diagnostic"
 assert entities["watercontrol_valve_reset_fault"]["cmd_t"].endswith("valve/reset_fault")
 assert entities["watercontrol_valve_reset_fault"]["pl_prs"] == "PRESS"
 assert entities["watercontrol_valve_reset_fault"]["ent_cat"] == "config"
+exercise_button = entities["watercontrol_valve_exercise"]
+assert exercise_button["cmd_t"].endswith("valve/exercise/run") and exercise_button["pl_prs"] == "PRESS"
+assert exercise_button["ent_cat"] == "config"
+seized = entities["watercontrol_valve_seized"]
+assert seized["stat_t"].endswith("valve/seized") and seized["dev_cla"] == "problem"
+assert (seized["pl_on"], seized["pl_off"]) == ("ON", "OFF") and "ent_cat" not in seized
+exercise_state = entities["watercontrol_valve_exercise_result"]
+assert exercise_state["stat_t"].endswith("valve/exercise") and exercise_state["ent_cat"] == "diagnostic"
 for row in entities.values():
     assert row["dev"]["name"] == 'Acqua "casa"\\test'
 assert entities["watercontrol_total"]["unit_of_meas"] == "m\u00b3"

@@ -108,6 +108,28 @@ Ogni manovra esegue una sequenza **break-before-make**:
 6. polling ogni 20 ms fino a completamento / timeout / abort
 7. `K2 = OFF`, attesa, `K1 = riposo` — **sempre**, qualunque sia l'esito
 
+## Esercizio anti-grippaggio
+
+`exercise()` accoda una chiusura parziale seguita dalla riapertura completa, per
+evitare che la sfera si blocchi restando aperta per mesi. Accettato solo con
+valvola `Open`, ferma, feedback a due ingressi stabile su `OpenSide` e nessun
+lavoro in coda; altrimenti `ESP_ERR_INVALID_STATE`.
+
+- **Chiusura parziale:** si ferma appena il micro e' stabile su `NotOpenSide`
+  (sotto l'80 %) oppure dopo `exercise_close_max_ms` (default 5 s): la sfera
+  non scende mai sotto meta' corsa e l'acqua non viene interrotta.
+- **Esito** in `snapshot().exercise`: `Ok` se il micro ha commutato, `Seized` se
+  no (anche `snapshot().seized = true`), `Aborted` se interrotto.
+- **Riapertura:** manovra ordinaria `Open`, che completa la corsa con il micro.
+- **Sicurezza:** `active_target_` resta `Open` e non forzato, quindi una chiusura
+  forzata (allarme perdita) alza `abort_` e interrompe subito l'esercizio; un
+  comando ordinario sostituisce un esercizio in coda o attende la fine di quello
+  in corso.
+- `seized` si azzera con un esercizio riuscito o con una manovra completa in cui
+  il micro cambia lato.
+
+La pianificazione (ogni N giorni, in un periodo di acqua ferma) sta in `main.cpp`.
+
 ## Uso da C++
 
 ```cpp

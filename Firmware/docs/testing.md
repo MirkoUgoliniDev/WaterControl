@@ -50,7 +50,7 @@ tests\host\run.cmd
 tests\host\run.cmd --asan
 ```
 
-Il runner compila ed esegue 15 test e verifica le 28 entità MQTT. La modalità
+Il runner compila ed esegue 17 test e verifica le 31 entità MQTT. La modalità
 `--asan` abilita AddressSanitizer. Include interleaving tra thread, errori NVS,
 ownership RAII, timer simulati a 100 Hz, eco Modbus e 100.000 input mutati per
 i parser. Include anche chiusura urgente all'attivazione del relè e teardown

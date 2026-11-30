@@ -305,6 +305,11 @@ void WaterControlSettings::sanitize()
                  static_cast<double>(defaults.leak_volume_limit));
         leak_volume_limit = defaults.leak_volume_limit;
     }
+    if (valve_exercise_days > 90) {
+        ESP_LOGW(TAG, "vlv_exd fuori range (%lu), limitato a 90",
+                 static_cast<unsigned long>(valve_exercise_days));
+        valve_exercise_days = 90;
+    }
     if (leak_continuous_min > 7u * 24u * 60u) {
         ESP_LOGW(TAG, "lk_mins fuori range (%lu), limitato a %u",
                  static_cast<unsigned long>(leak_continuous_min), 7u * 24u * 60u);
@@ -338,6 +343,7 @@ esp_err_t WaterControlSettings::load(const ConfigStore& store)
     leak_auto_close = store.get_bool("lk_close", leak_auto_close);
 
     valve_open_on_boot = store.get_bool("vlv_boot", valve_open_on_boot);
+    valve_exercise_days = store.get_u32("vlv_exd", valve_exercise_days);
     store.get_str("ota_url", ota_manifest_url, sizeof(ota_manifest_url), ota_manifest_url);
 
     // Password del portale. Se non ne e' mai stata impostata una si deriva dal
@@ -413,6 +419,7 @@ esp_err_t WaterControlSettings::save(ConfigStore& store) const
     keep(store.set_bool("lk_close", safe.leak_auto_close));
 
     keep(store.set_bool("vlv_boot", safe.valve_open_on_boot));
+    keep(store.set_u32("vlv_exd", safe.valve_exercise_days));
     keep(store.set_str("ota_url", safe.ota_manifest_url));
     keep(store.set_str("adm_pass", safe.admin_password));
 
@@ -436,6 +443,8 @@ void WaterControlSettings::log() const
              leak_guard_enabled ? "on" : "off", static_cast<double>(leak_flow_threshold),
              static_cast<unsigned long>(leak_continuous_min),
              static_cast<double>(leak_volume_limit), leak_auto_close ? "si" : "no");
+    ESP_LOGI(TAG, "esercizio valvola: ogni %lu giorni (0 = disattivato)",
+             static_cast<unsigned long>(valve_exercise_days));
 }
 
 esp_err_t persist_leak_latch(ConfigStore& store, uint8_t reason)

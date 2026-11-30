@@ -105,6 +105,7 @@ const char* to_string(HaCommand command)
         case HaCommand::ValveOpen:       return "valve_open";
         case HaCommand::ValveClose:      return "valve_close";
         case HaCommand::ValveResetFault: return "valve_reset_fault";
+        case HaCommand::ValveExercise:   return "valve_exercise";
         case HaCommand::LeakAcknowledge: return "leak_ack";
         case HaCommand::LeakEnable:      return "leak_enable";
         case HaCommand::LeakDisable:     return "leak_disable";
@@ -410,6 +411,9 @@ void HaMqtt::on_data(const esp_mqtt_event_t& event)
     } else if (topic_is("valve/reset_fault") && payload_is(event, "PRESS")) {
         command = HaCommand::ValveResetFault;
         matched = true;
+    } else if (topic_is("valve/exercise/run") && payload_is(event, "PRESS")) {
+        command = HaCommand::ValveExercise;
+        matched = true;
     } else if (topic_is("leak/ack") && payload_is(event, "PRESS")) {
         command = HaCommand::LeakAcknowledge;
         matched = true;
@@ -550,6 +554,12 @@ bool HaMqtt::publish_valve_feedback(const char* feedback, bool fault)
     return publish("valve/feedback_fault", fault ? "ON" : "OFF") && ok;
 }
 
+bool HaMqtt::publish_valve_exercise(const char* result, bool seized)
+{
+    bool ok = publish("valve/exercise", result ? result : "never");
+    return publish("valve/seized", seized ? "ON" : "OFF") && ok;
+}
+
 bool HaMqtt::publish_leak(const char* state, const char* reason, float episode_volume_m3,
                           uint32_t episode_seconds)
 {
@@ -604,7 +614,7 @@ bool HaMqtt::take_snapshot_request()
     }
     if (retry) {
         bool ok = true;
-        for (const char* suffix : {"valve/set", "valve/reset_fault", "leak/ack", "leak/enable", "leak/auto_close/set", "ota/set"}) {
+        for (const char* suffix : {"valve/set", "valve/reset_fault", "valve/exercise/run", "leak/ack", "leak/enable", "leak/auto_close/set", "ota/set"}) {
             char t[kTopicLen]; topic(t, sizeof(t), suffix);
             if (esp_mqtt_client_subscribe(client_, t, 1) < 0) ok = false;
         }
@@ -733,6 +743,14 @@ bool HaMqtt::publish_discovery()
         ",\"pl_on\":\"ON\",\"pl_off\":\"OFF\",\"dev_cla\":\"problem\",\"ent_cat\":\"diagnostic\"") && ok;
     ok = publish_entity("sensor", "valve_feedback", "Feedback valvola", "valve/feedback", nullptr,
         ",\"ic\":\"mdi:electric-switch\",\"ent_cat\":\"diagnostic\"") && ok;
+    // Esercizio anti-grippaggio: pulsante per eseguirlo subito, problema se la
+    // valvola non si e' mossa, esito dell'ultimo ciclo come diagnostica.
+    ok = publish_entity("button", "valve_exercise", "Esercita valvola", nullptr,
+        "valve/exercise/run", ",\"pl_prs\":\"PRESS\",\"ic\":\"mdi:valve\",\"ent_cat\":\"config\"") && ok;
+    ok = publish_entity("binary_sensor", "valve_seized", "Valvola bloccata", "valve/seized", nullptr,
+        ",\"pl_on\":\"ON\",\"pl_off\":\"OFF\",\"dev_cla\":\"problem\"") && ok;
+    ok = publish_entity("sensor", "valve_exercise_result", "Esito esercizio valvola", "valve/exercise", nullptr,
+        ",\"ic\":\"mdi:cog-refresh\",\"ent_cat\":\"diagnostic\"") && ok;
     ok = publish_entity("binary_sensor", "leak", "Allarme perdita", "leak/alarm", nullptr,
         ",\"pl_on\":\"ON\",\"pl_off\":\"OFF\",\"dev_cla\":\"problem\"") && ok;
     ok = publish_entity("button", "leak_ack", "Riconosci allarme", nullptr, "leak/ack",

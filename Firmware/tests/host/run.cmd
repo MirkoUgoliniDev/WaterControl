@@ -18,6 +18,8 @@ call :build valve_test tests\host\valve_test.cpp
 if errorlevel 1 goto failed
 call :build valve_feedback_test tests\host\valve_feedback_test.cpp
 if errorlevel 1 goto failed
+call :build valve_exercise_test tests\host\valve_exercise_test.cpp
+if errorlevel 1 goto failed
 call :build valve_concurrency_test tests\host\valve_concurrency_test.cpp
 if errorlevel 1 goto failed
 call :build control_regression_test tests\host\control_regression_test.cpp components\leak_guard\leak_guard.cpp
@@ -43,7 +45,7 @@ set "host_includes=/Itests\host\wifi_stubs"
 call :build wifi_lifecycle_test tests\host\wifi_lifecycle_test.cpp
 if errorlevel 1 goto failed
 pushd build\host-tests
-for %%T in (ota_test mqtt_test mqtt_teardown_test mqtt_identity_test valve_test valve_feedback_test valve_concurrency_test control_regression_test app_interlock_test app_command_queue_test parser_fuzz_test provisioning_input_test provisioning_handler_test config_store_test raii_lifecycle_test wifi_lifecycle_test) do (
+for %%T in (ota_test mqtt_test mqtt_teardown_test mqtt_identity_test valve_test valve_feedback_test valve_exercise_test valve_concurrency_test control_regression_test app_interlock_test app_command_queue_test parser_fuzz_test provisioning_input_test provisioning_handler_test config_store_test raii_lifecycle_test wifi_lifecycle_test) do (
     .\%%T.exe
     if errorlevel 1 goto test_failed
     if errorlevel -2147483648 if not errorlevel 0 goto test_failed

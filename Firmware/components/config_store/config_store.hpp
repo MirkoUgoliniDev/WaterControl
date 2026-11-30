@@ -100,6 +100,9 @@ struct WaterControlSettings {
     bool leak_auto_close = false;        // chiusura automatica della valvola
 
     bool valve_open_on_boot = false;     // se true apre la valvola all'avvio
+    // Esercizio anti-grippaggio: ogni quanti giorni chiudere parzialmente e
+    // riaprire la valvola (0 = disattivato, massimo 90).
+    uint32_t valve_exercise_days = 14;
 
     // Aggiornamento firmware: URL del manifest JSON
     // {"version":"1.1.0","url":"http://host/watercontrol.bin"}

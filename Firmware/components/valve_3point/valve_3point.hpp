@@ -75,15 +75,29 @@ constexpr bool feedback_fault(ValveFeedback feedback)
     return feedback == ValveFeedback::BothActive || feedback == ValveFeedback::NeitherActive;
 }
 
+// Esito dell'ultimo ciclo di esercizio (chiusura parziale e riapertura).
+enum class ValveExercise : uint8_t {
+    Never,    // nessun esercizio dall'avvio
+    Running,  // in corso
+    Ok,       // il micro ha commutato: la sfera si muove
+    Seized,   // il micro non ha commutato: valvola probabilmente bloccata
+    Aborted,  // interrotto (chiusura di emergenza, stop, timeout)
+};
+
 struct ValveSnapshot {
     ValveState state;
     ValveFeedback feedback;
     bool feedback_fault = false; // resta attivo durante l'assestamento del recupero
+    ValveExercise exercise = ValveExercise::Never;
+    // Vero dopo un esercizio senza movimento. Si azzera con un esercizio riuscito
+    // o con una manovra completa che fa commutare il micro.
+    bool seized = false;
 };
 
 const char* to_string(ValveState state);
 const char* to_string(ValveTarget target);
 const char* to_string(ValveFeedback feedback);
+const char* to_string(ValveExercise exercise);
 
 struct ValveConfig {
     // --- pin ---
@@ -108,6 +122,11 @@ struct ValveConfig {
     uint32_t settle_ms = 20;                // assestamento contatti fra K2 e K1
     uint32_t min_cycle_ms = 2000;           // pausa minima fra due manovre
     uint32_t feedback_settle_ms = 400;      // stabilita' coppia: filtro RC e commutazione
+    // Esercizio: durata massima della chiusura parziale. Da tutta aperta il micro
+    // commuta sotto l'80 % dopo circa aux_to_full_open_ms, piu' feedback_settle_ms
+    // di filtro; 5 s lasciano la sfera intorno a meta' corsa nel caso peggiore,
+    // senza mai chiudere l'acqua.
+    uint32_t exercise_close_max_ms = 5000;
 
     // --- task ---
     // 4096: la catena manovra -> set_state -> callback applicativa (snapshot di
@@ -146,6 +165,14 @@ public:
     esp_err_t open(bool force = false) { return request(ValveTarget::Open, force); }
     esp_err_t close(bool force = false) { return request(ValveTarget::Closed, force); }
 
+    // Ciclo di esercizio anti-grippaggio: chiusura parziale finche' il micro
+    // ausiliario commuta (sotto l'80 %), poi riapertura completa. Non bloccante.
+    // Accettato solo a valvola Open, ferma, con feedback a due ingressi sano e
+    // OpenSide; altrimenti ESP_ERR_INVALID_STATE (ESP_ERR_NOT_SUPPORTED senza
+    // micro). Non e' mai forzato: una richiesta forzata di chiusura lo
+    // interrompe, una ordinaria viene eseguita dopo.
+    esp_err_t exercise();
+
     // Interrompe la manovra in corso: toglie l'enable e lascia la valvola dove
     // si trova (l'attuatore non ha ritorno a molla). Lo stato diventa Unknown.
     esp_err_t stop();
@@ -178,7 +205,12 @@ private:
     void task_main();
 
     // forced = manovra di emergenza: salta la pausa fra cicli.
-    void run_manoeuvre(ValveTarget target, bool forced);
+    // after_exercise: la valvola e' a meta' corsa, uno stop prima dell'avvio
+    // lascia Unknown invece dello stato precedente.
+    void run_manoeuvre(ValveTarget target, bool forced, bool after_exercise = false);
+    // Chiusura parziale + riapertura; chiamata solo dal task della valvola.
+    void run_exercise();
+    void set_exercise(ValveExercise result, bool seized_known, bool seized);
     void drive_idle();  // sgancia enable e riporta il selettore a riposo
     void feed_watchdog();  // reset del TWDT, solo se il task e' iscritto
 
@@ -224,6 +256,11 @@ private:
     bool manoeuvre_active_ = false;
     bool reboot_reserved_ = false;
     ValveTarget pending_target_ = ValveTarget::Closed;
+    // La manovra accodata e' un esercizio (pending_target_ = Open). Qualunque
+    // request() o stop() lo sostituisce.
+    bool pending_exercise_ = false;
+    ValveExercise exercise_ = ValveExercise::Never;  // protetto da mutex_
+    bool seized_ = false;                            // protetto da mutex_
     // Direzione della manovra in corso, per decidere se una richiesta forzata
     // deve interromperla o puo' lasciarla finire.
     ValveTarget active_target_ = ValveTarget::Closed;

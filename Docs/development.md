@@ -76,6 +76,7 @@ python scripts/render_images.py 3d         # only the 3D renders (groups: 3d, co
 | PCB v0.1 (140 × 85 mm) | ✅ ERC/DRC/parity clean, ground pours and teardrops done, ready for prototype review |
 | Prototype bring-up | ⏳ pending: power-up, relay state at reset, PS1 thermal, Wi-Fi/relay transients |
 | GPIO15 provisioning button | ⏳ wired on the PCB, firmware handling to do |
+| Valve anti-seize exercise | ✅ implemented and host-tested; to validate on the real valve (partial-close time, micro-switch timing) |
 | Relays | ⚠️ VE-12H-K is a discontinued series (2020): check availability before ordering |
 | PS1 footprint holes | ⏳ 0.75 mm from the generated footprint, to verify against the Traco drawing |
 | Antenna hole Ø 8.5 mm | ⏳ provisional, to verify against the real connector |
