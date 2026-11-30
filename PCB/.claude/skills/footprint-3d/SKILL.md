@@ -32,7 +32,7 @@ che KiCad non distribuisce. Il controllo vero e' l'esistenza del file.
   al modello orfano `Relay_THT.3dshapes/Relay_DPDT_Omron_G2RL.step` con `(rotate (xyz 0 0 90))`:
   il bbox del modello (28,8 x 12,5 x 19,2 mm) combacia col contorno F.Fab del footprint ruotato.
   Attenzione al segno: con -90 il corpo finisce fuori dal bordo scheda.
-- PS1 (Traco TDN 5-2411WI): nessun modello esistente, ne' in KiCad ne' dal costruttore. Usato un
+- PS1 (storico, Traco TDN 5-2411WI, sostituito dal TEL 8-2411WI: modello in `CustomComponents/TRACO -TEL 8-2411WI`): nessun modello esistente, ne' in KiCad ne' dal costruttore. Usato un
   segnaposto generato con `tools/make_box_step.py` (13,2 x 9,1 x 10,2 mm dal datasheet) in
   `CustomComponents/TRACO-TDN5WI/`. Alternative con 3D vero valutate e scartate: Traco TEN 10
   (50,8 x 25,4 mm) e XP Power ITX1205SA (ingresso solo 9-18 V).

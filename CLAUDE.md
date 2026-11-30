@@ -11,7 +11,7 @@ che restano la fonte autorevole per il suo ambito:
 |---|---|---|
 | `Firmware/` | ESP-IDF 6.1, target `esp32s3`, C++ RAII | `Firmware/.claude/CLAUDE.md` |
 | `PCB/` | KiCad 10, schema gerarchico + PCB 140 x 85 mm | `PCB/.claude/CLAUDE.md`, `PCB/CLAUDE.md` |
-| `Docs/` | documentazione di sistema (per ora vuota) | — |
+| `Docs/` | documentazione di dettaglio (hardware, firmware, Home Assistant, sviluppo) e immagini del README | — |
 | `scripts/` | script di repository (GitHub) | — |
 
 Prima di lavorare in un sottoprogetto leggere il suo `CLAUDE.md` e il suo README
@@ -41,7 +41,8 @@ Regole:
   Se non è possibile, dirlo esplicitamente.
 - Per controllare l'allineamento usare l'agente `coerenza-fw-pcb` (sola lettura).
 - `GND` (logica) e `GNDPWR` (12 V) restano separati: sono i due lati dell'isolamento di PS1.
-- Valori dei componenti e tensioni seguono i datasheet in `Firmware/docs/{Rele,MOV,Valvola,RS485Module,DCDC,Contatore}`:
+- Valori dei componenti e tensioni seguono i datasheet in `Firmware/docs/{Rele,MOV,Valvola,RS485Module,DCDC,Contatore}`
+  (copie locali NON versionate, ignorate da `.gitignore`; link pubblici in `Docs/docLinks/README.md`):
   non cambiarli senza chiedere.
 
 ## Comandi rapidi

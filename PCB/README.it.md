@@ -78,7 +78,11 @@ sono i due lati dell'isolamento di PS1.
 | `/FB_APERTA`, `/FB_CHIUSA` | U4.4, R2.2, C3.1, U1.29 (IO7) / U5.4, R4.2, C4.1, U1.34 (IO8) |
 | `+3V3` (segue) | anche R2.1, R4.1 |
 
-`PE` è il riferimento del lato RS485 **isolato**: non va mai unito a `GND`. Tutti i GPIO
+`PE` è il riferimento del lato RS485 **isolato**: non va mai unito a `GND`. Il contatore Panda ha
+una sola massa (filo nero, su J2.5 `GNDPWR`), comune ad alimentazione e RS485: in installazione si mette
+un **ponticello esterno J2.3–J2.5** dentro la spina di J2, senza modifiche alla scheda: filo isolato
+0,25–0,5 mm² con puntalini (scavalca J2.4 a +12 V), puntalino doppio su J2.5. Dettagli e conseguenze
+se manca: `../Firmware/docs/hardware.md`, sezione Collegamenti RS485. Tutti i GPIO
 non collegati esternamente della devkit portano un flag "non connesso". Il pad 13
 (GPIO38) raggiunge già il LED integrato; i pad 12/11/10 sono NC per la PSRAM
 e non vanno riutilizzati. Per gli altri pin verificare prima i vincoli USB/console/strapping.
@@ -91,7 +95,7 @@ Segue `../Firmware/docs/Rele/README.md` e `../Firmware/docs/MOV/24V`:
   pin 1 NC = CHIUDI, 4 NO = APRI, 5 COM dal K2; bobina sui pin 2 (+12V) e 3.
 - **K2** **VE-12H-K** usato come SPST-NO: 5 COM = `L_FUS`, 4 NO = `MOTORE`, 1 NC libero. Abilita l'alimentazione
   del motore. Il firmware deve diseccitare K2, attendere, commutare K1, attendere, rieccitare K2.
-  La serie VE è fuori produzione dal 2020: verificare la reperibilità. Datasheet `../Firmware/docs/Rele/VE12H-K/datasheet.pdf`.
+  La serie VE è fuori produzione dal 2020: verificare la reperibilità. Datasheet: [`Docs/docLinks`](../Docs/docLinks/README.md) (copia locale non versionata in `../Firmware/docs/Rele/VE12H-K/`).
 - **U3** ULN2003A (DIP-16) **sul lato 12 V**: GND a `GNDPWR`, `COM` a +12 V (diodi di ricircolo interni:
   **non servono diodi di flyback esterni**), OUT1/OUT2 alle bobine. IN3..IN7 e OUT3..OUT7 non connessi.
 - **U6/U7** PC817 + **R7/R8** 680 Ω: GPIO5/6 → R → LED (circa 3 mA, lato `GND`); il transistor porta il +12 V
@@ -107,7 +111,7 @@ Segue `../Firmware/docs/Rele/README.md` e `../Firmware/docs/MOV/24V`:
 
 ### Feedback di posizione (optoisolato)
 
-Dal datasheet Caleffi 644 (`docs/Valvola/Caleffi/H0013625.pdf`, pag. 3 e 11-14): fili 1 Blu = comune,
+Dal datasheet Caleffi 644 (copia locale non versionata `docs/Valvola/Caleffi/H0013625.pdf`, pag. 3 e 11-14; link in [`Docs/docLinks`](../Docs/docLinks/README.md)): fili 1 Blu = comune,
 2 Nero = CHIUDI, 3 Marrone = APRI (con fine corsa interni che tolgono alimentazione al motore);
 fili 4 Rosso / 5 Bianco / 6 Verde = **microinterruttore ausiliario in scambio**, 0,8 A a 230 V, che si
 chiude a circa l'80 % di apertura. Alimentazione 24 V AC 8 VA (versioni 6442x4/6442x8, 6443x4/6443x8);

@@ -1543,7 +1543,7 @@
 (instances (project "WaterControl-PCB" (path "/042799f4-6386-4410-ba07-9959dfcce331/7d6314d6-3989-435b-a8ce-5b7a83e03a18" (reference "H4") (unit 1))))
 )
 (no_connect (at 157.48 129.54) (uuid "2205afeb-178b-56fd-9393-2dd4de38aba4"))
-(text "Alimentazione: 12 V DC su J1 -> F2 -> D4/C6/C7 -> PS1 TEL 8-2411WI isolato 1500 VDC -> +5V (ESP32, rele, modulo RS485)." (exclude_from_sim no) (at 40.00 40.00 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "af5c1a31-5ba6-561e-89b5-35e81de2bbaa"))
+(text "Alimentazione: 12 V DC su J1 -> F2 -> D4/C6/C7 -> PS1 TEL 8-2411WI isolato 1500 VDC -> +5V (ESP32, modulo RS485); i rele sono sul +12 V." (exclude_from_sim no) (at 40.00 40.00 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "af5c1a31-5ba6-561e-89b5-35e81de2bbaa"))
 (text "Il 12 V alimenta anche il contatore Panda (J2 poli 4/5): il suo ritorno e' GNDPWR, che NON va unito al GND logica." (exclude_from_sim no) (at 40.00 44.00 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "ac469fdd-b127-58f5-98e8-1a04e38cc62a"))
 (text "Bilancio 5 V stimato 0,75-0,80 A; PS1 TEL 8-2411WI: 5 V / 1,6 A (8 W). Verificare picchi sul prototipo." (exclude_from_sim no) (at 40.00 48.00 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "bf4dabd4-396a-5d94-a1be-f31ee245b98e"))
 (text "TEL 8WI: derating sopra 70 C (5%/C). Capacita carico max 680 uF. Il circuito valvola 24 VAC resta separato." (exclude_from_sim no) (at 40.00 52.00 0) (effects (font (size 1.5 1.5)) (justify left bottom)) (uuid "c2b40958-55a4-56c0-a6dc-10f9d301c011"))

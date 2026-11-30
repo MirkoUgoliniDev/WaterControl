@@ -55,7 +55,25 @@ Home Assistant / MQTT Broker
 - il modulo Waveshare TTL TO RS485 (C) gestisce automaticamente la direzione e non richiede DE / RE
 - A/B del bus RS485 collegati al contatore
 - terminazione 120 Ω se richiesta dal bus
-- collegare PE secondo lo schema di isolamento del modulo
+- cavo Panda a 4 fili sul morsetto estraibile J2 (Phoenix MC 1,5, 5 poli, passo 3,5 mm, bordo destro):
+
+  | Polo | Segnale | Filo |
+  |---|---|---|
+  | J2.1 | A+ | giallo |
+  | J2.2 | B- | verde |
+  | J2.3 | PE (massa lato bus del modulo RS485) | ponticello verso J2.5 |
+  | J2.4 | +12 V | rosso |
+  | J2.5 | 0 V (`GNDPWR`) | nero + ponticello |
+
+- il contatore ha una sola massa (filo nero), comune ad alimentazione e RS485: fare un
+  **ponticello J2.3 - J2.5** dentro la spina di J2, cosi' il lato bus del modulo ha lo stesso
+  riferimento del contatore. L'ESP32 resta isolato (PS1 verso il 12 V, modulo RS485 verso il bus).
+  - Spezzone di filo **isolato** 0,25-0,5 mm² (circa 7 mm fra i poli) con puntalini; scavalca J2.4
+    (+12 V): niente parti scoperte e niente jumper a passo 2,54 mm.
+  - In J2.5 entrano il nero del contatore e il ponticello: usare un **puntalino doppio** 2 x 0,5 mm².
+  - Senza ponticello il lato bus del modulo resta flottante rispetto al contatore: con cavo corto
+    di solito funziona, ma il modo comune non e' controllato (errori CRC/timeout con disturbi o cavi
+    lunghi, scarica dei transitori attraverso le protezioni del ricetrasmettitore).
 
 `UART_NUM_2` è instradata sui GPIO17/18 tramite `uart_set_pin()` e GPIO matrix:
 le etichette U1TXD/U1RXD del pinout indicano funzioni alternative, non un vincolo
@@ -91,7 +109,7 @@ Relè documentati in `docs/Rele/`:
 - K1: **Fujitsu/Takamisawa VE-12H-K** (SPDT, contatti 5 A NO / 3 A NC a 250 V AC);
 - K2: **Fujitsu/Takamisawa VE-12H-K**, usato solo il contatto NO.
 
-Datasheet in `docs/Rele/VE12H-K/datasheet.pdf`. La serie VE è fuori produzione dal 2020:
+Datasheet: link in [`Docs/docLinks`](../../Docs/docLinks/README.md) (copia locale non versionata in `docs/Rele/VE12H-K/`). La serie VE è fuori produzione dal 2020:
 verificare la disponibilità prima dell'ordine.
 
 Verificare sempre il rating del datasheet per carichi induttivi o motori: la
@@ -150,7 +168,7 @@ accesso al connettore RF e spazio per il pigtail nel contenitore.
 
 - Un solo alimentatore **12 V DC, ≥ 2 A**, su J1 della scheda.
 - Il 12 V alimenta il contatore Panda (J2 poli 4/5, rosso/nero) e, tramite il DC/DC **isolato**
-  Traco TDN 5-2411WI (5 V / 1 A, 1600 VDC), l'ESP32-S3, i relè e il modulo RS485.
+  Traco TEL 8-2411WI (5 V / 1,6 A, 1500 VDC), l'ESP32-S3 e il modulo RS485 (i relè sono sul 12 V).
 - I 5 V alimentano la devkit su P1.21 (U1.43); il regolatore onboard genera
   3,3 V su P1.1/P1.2. I GND della devkit sono P1.22 e P2.1/P2.21/P2.22.
 - Il ritorno del 12 V (`GNDPWR`) e la massa logica (`GND`) sono separati: non vanno mai uniti, altrimenti

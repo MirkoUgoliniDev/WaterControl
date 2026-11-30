@@ -24,7 +24,7 @@ schema o PCB: elenca fogli, reti, decisioni e verifiche.
 - Lo schema è **generato da script** (`tools/gen_control.py`, `tools/update_pcb.py`): ogni modifica va
   riportata anche negli script, altrimenti la rigenerazione la cancella.
 - `GND` (logica) e `GNDPWR` (12 V) non si uniscono mai: sono i due lati dell'isolamento di PS1.
-- Mappa GPIO = `../Firmware/main/main.cpp` (IO4 LED, IO5 K1, IO6 K2, IO7 FB_APERTA, IO8 FB_CHIUSA,
+- Mappa GPIO = `../Firmware/main/main.cpp` (IO38 LED WS2812B integrato U1.13, IO4 libero, IO5 K1, IO6 K2, IO7 FB_APERTA, IO8 FB_CHIUSA,
   IO15 pulsante, IO17/IO18 UART2 RS485). Non cambiarla senza allineare il firmware.
 - Tensioni e parti seguono i datasheet in `../Firmware/docs/{Rele,MOV,Valvola,RS485Module}`:
   non cambiare valori senza chiedere.

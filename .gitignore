@@ -24,3 +24,9 @@ desktop.ini
 
 # Copie di sicurezza create da KiCadGen
 *.kicadgen-backup
+
+# Documenti di terzi (datasheet, manuali, certificati, immagini dei produttori, fatture, contatti):
+# solo copia locale, mai pubblicati. I link alle fonti originali sono in Docs/docLinks/README.md
+Firmware/docs/**/*.pdf
+Firmware/docs/**/*.txt
+Firmware/docs/**/*.webp

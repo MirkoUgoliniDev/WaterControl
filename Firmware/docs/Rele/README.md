@@ -70,4 +70,5 @@ e la riattivazione di K2.
 
 Le descrizioni dei contatti sono disponibili nelle sottocartelle `SPDT/` e
 `SPST-NO/`; il datasheet del relè montato è `VE12H-K/datasheet.pdf`
-(`G5RL.pdf` resta come riferimento del relè usato in precedenza).
+(`G5RL.pdf` resta come riferimento del relè usato in precedenza). I PDF sono copie locali non versionate:
+i link alle fonti originali sono in [`Docs/docLinks`](../../../Docs/docLinks/README.md).
