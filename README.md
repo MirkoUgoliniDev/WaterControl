@@ -10,6 +10,7 @@ and reports to Home Assistant. Firmware and PCB in one repository.**
 ![KiCad](https://img.shields.io/badge/KiCad-10-314CB0?logo=kicad&logoColor=white)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-MQTT-41BDF5?logo=homeassistant&logoColor=white)
 ![Status](https://img.shields.io/badge/status-prototype%20v0.1-orange)
+![License](https://img.shields.io/badge/license-Apache--2.0%20%C2%B7%20CERN--OHL--P%20%C2%B7%20CC%20BY-green)
 
 <img src="Docs/images/pcb-3d.png" alt="WaterControl PCB, 3D render" width="760">
 
@@ -68,3 +69,13 @@ Bench bring-up is next. [Full roadmap](Docs/development.md#project-status-and-ro
 > [!CAUTION]
 > Prototype that controls the main water supply. Validate it on the bench before installing it, and
 > always keep a manual stop valve in the line.
+
+## License
+
+| Part | License |
+|---|---|
+| Firmware and scripts | [Apache-2.0](LICENSE) |
+| Hardware (`PCB/`) | [CERN-OHL-P v2](PCB/LICENSE) |
+| Documentation and images | [CC BY 4.0](Docs/LICENSE) |
+
+Copyright 2026 Mirko Ugolini. Details in [`NOTICE`](NOTICE).

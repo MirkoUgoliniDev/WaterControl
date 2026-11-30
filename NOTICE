@@ -1,0 +1,13 @@
+WaterControl
+Copyright 2026 Mirko Ugolini
+
+This repository contains three kinds of work under three licences:
+
+  Firmware/, scripts/ and all other source code   Apache License 2.0       (LICENSE)
+  PCB/ (schematics, PCB layout, libraries,       CERN-OHL-P v2            (PCB/LICENSE)
+       fabrication files)
+  Docs/ and README files (text and images)        CC BY 4.0                (Docs/LICENSE)
+
+Third-party software used by the firmware keeps its own licence: ESP-IDF, espressif/mqtt and
+espressif/led_strip (Apache-2.0), FreeRTOS (MIT), lwIP (BSD). Product names are trademarks of
+their owners. Manufacturer documents are not included; see Docs/docLinks/README.md.
