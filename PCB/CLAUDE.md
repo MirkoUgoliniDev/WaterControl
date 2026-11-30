@@ -13,7 +13,10 @@ e contatore a destra; garantire l'accessibilita USB dell'ESP32.
   C7 (40;71), ruotati -90 gradi; C9 (71,75;68). J1 (16;56,5), centro allineato a F2.
   Centri D4/C6/C7/PS1 allineati a y73,5; C8/C9 a x74,25. Conservare spazio sotto F2. Pin16 +Vin, 1 -Vin, 9 +Vout, 10 -Vout, 7/8 NC.
 - H5 antenna NPTH 8,5 mm provvisorio a (76;86,5), area libera 14 mm, senza sovrapporsi ai condensatori.
-- H6 passacavo NPTH 4 mm a (76;75,5), fuori dall'ingombro ESP32. Nessuna eccezione DRC H6/U1.
+- H6 passacavo del cavo d'antenna, NPTH 4 mm. Preferenza esplicita di Mirko, 2026-11-30: va messo **vicino al
+  connettore d'antenna (U.FL) del WROOM-1U**, subito a destra del bordo della devkit U1, a (77,6;41).
+  Fuori dall'ingombro di U1, nessuna eccezione DRC H6/U1. Non riportarlo vicino al foro antenna H5.
+  Le piste del fascio a destra di U1 (GND, GNDPWR, +12V, FB_APERTA) girano attorno al foro.
 - WEEE a (78,16). U2 (109,18,5), 180 gradi.
 - Blocco relè (2026-11-29): U6/U7 PC817 a (96,2;35,35)/(96,2;41), R7/R8 a (84;35,35)/(84;41) passo 7,62,
   U3 ULN2003A a (108,7;40,54) 0 gradi sul lato 12 V, C10 a (115,7;61,5), K1/K2 VE12H-K a (127,88;40,5)/(127,88;57,5).

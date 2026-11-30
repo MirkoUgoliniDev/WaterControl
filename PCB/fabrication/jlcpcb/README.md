@@ -17,7 +17,7 @@ Lo zip contiene 9 Gerber (RS-274X, estensioni Protel, senza attributi X2) e 2 fi
 | `WaterControl-PCB-F_Paste.gtp` / `-B_Paste.gbp` | pasta saldante: serve solo per uno stencil, c'è un solo componente SMD (D4) |
 | `WaterControl-PCB-Edge_Cuts.gm1` | contorno 140 x 85 mm, angoli raggiati R 3 mm |
 | `WaterControl-PCB-PTH.drl` | 216 fori metallizzati (200 pad + 16 via) |
-| `WaterControl-PCB-NPTH.drl` | 4 fori non metallizzati (2 x 2,7 mm portafusibili, 4 mm passacavo, 8,5 mm antenna) |
+| `WaterControl-PCB-NPTH.drl` | 4 fori non metallizzati (2 x 2,7 mm portafusibili, 4 mm passacavo del cavo d'antenna accanto a U1, 8,5 mm antenna) |
 
 `drill-maps/` contiene le mappe di foratura in PDF, solo per consultazione: non vanno caricate.
 
